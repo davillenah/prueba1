@@ -46,6 +46,11 @@
  },
  "cobre": {
   "tetrapolar_mm": {
+   "1.5": 11,
+   "2.5": 12,
+   "4": 15,
+   "6": 16,
+   "10": 18,
    "16": 22,
    "25/16": 27,
    "35/16": 29,
@@ -59,11 +64,18 @@
    "300/150": 59
   },
   "bipolar_mm": {
+   "1.5": 9.9,
+   "2.5": 10.8,
+   "4": 12.7,
+   "6": 13.7,
+   "10": 15.6,
    "16": 18.5,
    "25": 24.0,
    "35": 26.5
   },
   "unipolar_mm": {
+   "1.5": 7.6,
+   "2.5": 7.6,
    "4": 7.6,
    "6": 8.1,
    "10": 9.1,
@@ -122,5 +134,6 @@
    "500": 36,
    "630": 41
   }
- }
+ },
+ "nota_E125": "Cu tetrapolar/bipolar 1,5 a 10 mm² agregados de la misma hoja (pág. 3 y 4, leída 2026-12-17). Unipolar Cu 1,5 y 2,5 no existen en Sintenax Valio (desde 4): se toma el diámetro de 4 (lado seguro)."
 }

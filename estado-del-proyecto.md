@@ -20,7 +20,7 @@ hallazgo.log             cómo se determinó cada cosa (features para el harness
 | planta.dwg / techo.dwg (`01_entrada/planos-cliente/`) | Base del usuario; techo = planta + 500 m en X | Definido |
 | PTA-BLINDOBARRA | 219 polilíneas azules de la blindobarra, círculo "centro" | Definido (re-exportado hoy desde el DXF editado) |
 | PTA-TABLEROS | 11 tableros TS-CDM-01 a 11, uno por plataforma (v6, E-110); 01 a 05 puestos por el usuario | Todos ubicados por el usuario (E-111) |
-| PTA-BANDEJAS | Red de bandejas compartida (E-113): alimentación desde blindobarra y circuitos UE hasta el montante a terraza en una bandeja donde coinciden, un carril por recorrido; 121 m instalados (157 m si fueran separadas). Terraza en bandeja escalera, sin caños (E-117): UE 3x25/16 Al PVC; bandejas de 300 a 600, mínimo 300 (E-119); secciones verificadas con factor de escalera (E-118). Troncales UI dentro de la misma red, sin bandejas encimadas (E-115: 0 superposiciones, 7 T, 12 reducciones). Bandeja escalera Samet Smarttray (E-114) dibujada con curvas, T y reducciones; anchos 150 a 750 por diámetro de cable (bandejas_v6.py, 03_datos/bandejas-v6.json). Acometidas Al XLPE Retenax, cálculo propio en 04_calculo-bt-acometidas (03_datos/acometidas-v6.json) | PROVISORIO: sin aprobar |
+| PTA-BANDEJAS | Red de bandejas compartida (E-113): alimentación desde blindobarra y circuitos UE hasta el montante a terraza en una bandeja donde coinciden, un carril por recorrido; 121 m instalados (157 m si fueran separadas). Terraza en bandeja escalera, sin caños (E-117): UE 3x25/16 Al PVC; interiores Cu PVC 3x4 / 2x2,5 (E-125, cálculo 04_calculo-bt-interiores); bandejas de 300 a 600, mínimo 300 (E-119); secciones verificadas con factor de escalera (E-118). Troncales UI dentro de la misma red, sin bandejas encimadas (E-115: 0 superposiciones, 7 T, 12 reducciones). Bandeja escalera Samet Smarttray (E-114) dibujada con curvas, T y reducciones; anchos 150 a 750 por diámetro de cable (bandejas_v6.py, 03_datos/bandejas-v6.json). Acometidas Al XLPE Retenax, cálculo propio en 04_calculo-bt-acometidas (03_datos/acometidas-v6.json) | PROVISORIO: sin aprobar |
 | PTA-CANALIZACIONES | Tuberías en línea a 43 interiores (punto de alimentación) y 23 exteriores, rótulos UI/UE (sin cables) | PROVISORIO |
 | PTA-GRAL, PTA-TECHOS | Primera versión, hecha sobre la fuente equivocada | OBSOLETOS, en `99_archivo/obsoleto/` |
 
@@ -46,3 +46,8 @@ Los proyectos de prueba en los harness de dibujo y de baja tensión se eliminaro
 
 ## Siguiente
 Definir las bandejas (puntos 1 a 6) y recién entonces calcular con el harness de baja tensión, con datos reales.
+
+## Actualización 2026-12-17
+Proyecto consistente: cálculos (UE Al PVC 3x25/16, UI Cu PVC 3x4/2x4, mínimo 4 mm², W0 Al XLPE), bandejas escalera mín. 300 (terraza con tapa), plug-in con código de blindobarra del cliente en planos y unifilares, listado de cables 06_listados/listado-de-cables.xlsx. Mejoras pendientes del harness: resumen al final de errores-encontrados.log (E-115 a E-128).
+E-129: tableros repartidos en 9 blindobarras del cliente, ninguna pasa 400 A con la carga HVAC (03_datos/blindobarras-cliente.json, mejoras-harness/asignacion_blindobarras_v6.py, se corre antes de canalizaciones_v6).
+E-130: rótulos de los 6 planos de planta como MULTILEADER con el estilo del ejemplo del usuario (Planta Electrica.dwg, capa Multileader_ejemplo); mejoras-harness/multileader_v6.py corre al final.

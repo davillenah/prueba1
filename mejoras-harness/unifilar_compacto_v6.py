@@ -19,8 +19,8 @@ LIM = 400
 PER = 18              # circuits per sheet (compact layout, as the client model XXXX-111)
 PITCH = 29.0          # one spacing for every circuit (equal table columns): two RCCBs side by side need 28 mm (12.5 right + 15.5 left)
 SW = 450              # sheets side by side in the model space
-fe = {f["circuit"]: f for f in json.load(open(B + "feeder-sizing/results.json", encoding="utf-8"))["feeders"]}
-vd = {v["circuit"]: v for v in json.load(open(B + "voltage-drop/results.json", encoding="utf-8"))["circuits"]}
+fe = {f["circuit"]: f for f in json.load(open(PR + "/03_datos/resultados-circuitos-v6.json", encoding="utf-8"))["feeders"]}   # E-125: UE Al, UI Cu
+vd = {v["circuit"]: v for v in json.load(open(PR + "/03_datos/resultados-circuitos-v6.json", encoding="utf-8"))["drops"]}
 # feeders from the busway: Al XLPE, own calculation (acometidas_v6.py, E-114)
 inc = {i["circuit"]: i for i in json.load(open(PR + "/04_calculo-bt-acometidas/.lvharness/build/board-incomers/results.json", encoding="utf-8"))["incomers"]}
 aco = {a["tablero"]: a for a in json.load(open(PR + "/03_datos/acometidas-v6.json", encoding="utf-8"))["acometidas"]}

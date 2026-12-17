@@ -1075,3 +1075,132 @@ Para mejorar el harness:
   LBS 4P (sin SW), FI (sin FUSE), RST (sin H), TSH (sin SPD), TI (sin CT); medidor: sin TAG "PM5000" ni etiqueta "AR"
   (queda la "AR" dentro del recuadro) y al lado "MEDIDOR DE ENERGÍA / tipo PM5000". 11 DWG ida y vuelta ok.
   Mejora para el harness: los bloques de 291-dwg-module no deberían traer un texto fijo de tipo junto al atributo TAG.
+
+[2026-12-17] E-124 - "Caja de derivación" -> "Plug-in a blindobarra" (pedido del usuario)
+  PTA-BANDEJAS: rótulo de cada conexión "PLUG-IN A BLINDOBARRA <código>" / "Alimentación TS-CDM-xx". Ningún plano de planta
+  dice ya "derivación" (verificado en los 7 DXF). listado_cables_v6.py: "Blindobarra <código> (plug-in)"; el xlsx no se
+  regeneró porque estaba abierto en Excel: correr de nuevo listado_cables_v6.py al cerrarlo. 6 DWG ida y vuelta ok.
+
+[2026-12-17] E-125 - Circuitos de unidades interiores en Cu PVC (decisión del usuario)
+  El harness usa un solo material para todo el proyecto (design-basis conductor_material). Nuevo
+  mejoras-harness/interiores_cu_v6.py: cálculo propio 04_calculo-bt-interiores (Cu PVC, solo los 46 circuitos UI, mismos
+  recorridos y protecciones); une resultados en 03_datos/resultados-circuitos-v6.json (UE de 04_calculo-bt en Al, UI en Cu).
+  unifilar_compacto_v6, bandejas_v6, listado_cables_v6 y verificacion_escalera_v6 leen ese archivo (verificación con la
+  grilla de cada material). Diámetros Cu 1,5-10 mm² agregados de la hoja Sintenax Valio (pág. 3-4); unipolar Cu 1,5/2,5
+  no existe en esa línea: diámetro de 4 mm² (lado seguro).
+  Resultado: UI 44 x 3x4 Cu PVC + PE 4 (In 20 A, Iz mín 21,9 A) y 2 x 2x2,5 Cu PVC + PE 2,5 (TS-11, In 10 A);
+  UE sin cambio (66 x 3x25/16 Al, 3 x 16 Al). Caída máx 0,8 %; verificación escalera sin cambios; bandejas sin cambio de ancho
+  (UI 300, ocupación 10 %). 11 unifilares verificados (69 Al / 46 Cu); 17 DWG ida y vuelta ok.
+  El listado xlsx no se regeneró: el archivo está abierto en Excel.
+  Nota: 04_calculo-bt sigue calculando los UI en Al (no se usa); su memoria del harness no refleja el Cu.
+  Mejora para el harness: material y aislación por circuito (o por grupo), no uno solo por proyecto.
+
+[2026-12-17] E-126 - Sección mínima de cable 4 mm² (decisión del usuario)
+  El harness aplica un mínimo de proyecto solo a circuitos de iluminación y tomas (design-basis min_section_lighting/
+  sockets); los circuitos HVAC (kind hvac, specific_use) toman el mínimo de la norma (2,5 Cu). Se aplica en
+  interiores_cu_v6.py sobre los resultados: sección llevada a 4 mm² (neutro y PE también), Iz = tabla 771.16.III x los
+  factores que dio el harness para ese circuito, resistencia y caída escaladas con r20 de conductor-resistance.json.
+  Cambian solo 11-W04 y 11-W05 (FXMQ, monofásicos): 2x2,5 -> 2x4 Cu PVC + PE 4, Iz 26 A, caída 0,24 / 0,17 %.
+  Todos los cables quedan >= 4 mm² (UI 3x4 Cu, UE 3x25/16 y 3x16 Al, W0 >= 16 Al). Verificación escalera sin cambios.
+  Mejora para el harness: mínimo de sección del proyecto para todo tipo de circuito (no solo iluminación/tomas).
+
+[2026-12-17] E-127 - Bandejas de terraza con tapa (decisión del usuario)
+  PTA-TERRAZA: rótulo de cada troncal "BE <ancho>x<ala> CON TAPA - CIRCUITOS UE TS-CDM-xx (terraza)" y
+  "Ramales BE 300 con tapa a cada módulo" (11 rótulos). Listado: nota de tapa y de mínimo 4 mm².
+  El cálculo mantiene el factor solar 0,85 en la terraza (lado seguro; con tapa podría tomarse 1,0).
+  17 DWG ida y vuelta ok. El listado xlsx sigue sin regenerarse: el archivo está abierto en Excel.
+  Mejora para el harness: tapa de bandeja como dato del tramo (código de tapa del catálogo Samet y factor solar).
+
+[2026-12-17] E-128 - Listado de cables regenerado (Excel cerrado por el usuario)
+  06_listados/listado-de-cables.xlsx con todo lo de E-124 a E-127: "Blindobarra <código> (plug-in)", UI en Cu PVC (3x4 / 2x4),
+  mínimo 4 mm², notas de tapa en terraza y mínimo. Hoja Cantidades: PE como "PE unipolar" (antes decía "Cu Cu").
+  Cantidades sin reserva: 3x25/16 Al PVC 1533,0 m; 3x16 Al PVC 50,7 m; 3x4 Cu PVC 392,7 m; 2x4 Cu PVC 13,8 m;
+  W0 Al XLPE 3x185/95 138,2 m, 3x300/150 26,5 m, 3x70/35 28,1 m, 4x16 12,8 m; PE Cu 1x16 1596,5 m, 1x4 406,5 m,
+  1x95 138,2 m, 1x35 28,1 m, 1x150 26,5 m.
+
+=== RESUMEN DE SESIÓN 2026-12-17 (E-115 a E-128) - para aplicar las mejoras al harness en otra sesión ===
+  Estado del proyecto: cálculos, bandejas, planos (planta y terraza), 11 unifilares y listado regenerados y consistentes;
+  17 DWG exportados con ida y vuelta sin diferencias. Harness (291-lv-module, 291-dwg-module) SIN TOCAR.
+  Cadena de scripts del proyecto (mejoras-harness/), en este orden:
+    asignacion_blindobarras_v6 (E-129) -> canalizaciones_v6 -> bt_inputs_v6 -> rcd_assign -> lvharness run 04_calculo-bt -> interiores_cu_v6 -> acometidas_v6
+    -> bandejas_v6 -> canalizaciones_v6 (x2) -> sistemas_v6 -> declutter_xref (planta y terraza) -> unifilar_compacto_v6
+    -> verificacion_escalera_v6 -> listado_cables_v6 -> multileader_v6 (E-130, planos de planta) -> export DWG.
+  Mejoras pendientes para el harness (detalle en cada E-xxx):
+    1. LV feeder-sizing: tipo de tramo "tray_ladder" (fila 5 de 771.16.IV) (E-118).
+    2. LV: material y aislación por circuito o grupo, no uno por proyecto (E-114 acometidas XLPE, E-125 interiores Cu).
+    3. LV: sección mínima de proyecto para todo tipo de circuito (E-126).
+    4. LV cable-list: incluir acometidas, PE unipolar aparte, recorrido y origen (blindobarra) (E-121).
+    5. LV: chequeo de carga por blindobarra (E-120; L1 A C5 A/E11 = 601 A y L1 A C6 E/J12 = 896 A sobre 400 A,
+       el usuario lo ve con el cliente).
+    6. Bandejas: red única (UI, UE, alimentación) desde el inicio, fusión de grilla, chequeo de superposición como prueba,
+       ancho mínimo como criterio de design-basis, reducciones laterales RIS/RDS, tapa como dato del tramo (E-115, E-119, E-127).
+    7. DWG module, bloques: lv_rccb trae "\U+0394" en vez de Δ; textos fijos de tipo (PE, CABLE OUT, SW, FUSE, H, SPD, CT, AR)
+       repetidos junto al TAG (E-122, E-123); separar notas internas de notas de plano.
+    8. Lectura de planos de cliente con texto como geometría PDF (OCR) (E-120).
+    9. Investigación de bandejas para migrar: investigacion-bandejas/ (faltan convenciones de planta y medidas de accesorios Samet).
+
+[2026-12-17] E-129 - Tableros repartidos en blindobarras sin pasar 400 A (decisión del usuario)
+  Pedido: "debemos usar diferentes blindobarras para no exceder los 400A de cada una". Antes cada alimentación iba a la
+  primera blindobarra que alcanzaba su recorrido: L1 A C5 400 A/E11 = 601 A y L1 A C6 400 E/J12 = 896 A.
+  Se leyeron en imagen los 20 tramos de blindobarra de Planta Electrica.dwg (texto como geometría PDF):
+    norte L1 A C8 400 E/J14, L1 B C12 400 A/D14; filas 12..5 L1 A C3/C5/C6/C7 400 (A/E, B/E, E/J);
+    sur (lejos de los tableros) L1 B C11 630 A/D4, L1 B C16 630 D/G4, L1 B C13 630 B/F2 y A/H2.
+  Nuevo mejoras-harness/asignacion_blindobarras_v6.py: búsqueda exacta (ramificación y poda sobre las 6 blindobarras más
+  cercanas de cada tablero) de la asignación con menor recorrido total y suma de Ib HVAC <= nominal de cada blindobarra
+  (nominal leído del código). Escribe 03_datos/blindobarras-cliente.json (los 20 tramos, nominal, tableros, Ib HVAC).
+  Resultado (Ib HVAC / 400 A):
+    E/J14 (C8) TS-07 + TS-11 294,6 | A/D14 (L1 B C12) TS-03 240,4 | E/J12 (C6) TS-09 360,6 | A/E11 (C5) TS-04 + TS-06 360,6 |
+    E/J11 (C6) TS-10 360,6 | B/E10 (C3) TS-08 240,4 | B/E9 (C3) TS-05 240,4 | E/J9 (C7) TS-02 360,6 | A/E5-6 (C3) TS-01 240,4.
+    Ninguna pasa 400 A. Cambian TS-03, TS-05, TS-06 (sigue en A/E11), TS-07, TS-08, TS-11.
+  canalizaciones_v6: cada alimentación termina en la blindobarra asignada (on_busway por tablero). Corregido además:
+    - la fila de la grilla de la blindobarra se busca por índice: E-115 fusiona líneas a < 0,30 m y la de E/J14 (-1753,38)
+      quedaba con el valor del tablero TS-03 (-1753,65), por eso TS-03 nunca podía conectarse a la blindobarra que tiene
+      al lado; el plug-in se dibuja sobre la blindobarra real con un tramo corto de bandeja;
+    - dos plug-in en el extremo de una blindobarra se ponen hacia adentro, no fuera de ella;
+    - label(): un rótulo nuevo nunca nace encima de otro (declutter_xref asigna los textos a la repisa más cercana y dos
+      rótulos en el mismo punto se mezclaban y quedaban superpuestos). 0 textos superpuestos en los 6 planos.
+  Acometidas W0 (Al XLPE) recalculadas por el harness con los largos nuevos: TS-11 pasa de 4x16 a 3x50/25 (31,3 m, 63 A);
+  TS-08 38,5 m, TS-05 26,1 m, TS-03 18,4 m, TS-07 6,6 m; las demás secciones sin cambio. Circuitos sin cambios.
+  Unifilares, plano de bandejas, listado de cables y 17 DWG (ida y vuelta ok) regenerados.
+  ATENCIÓN: la asignación solo cuenta la carga HVAC; si el cliente ya tiene otras cargas en esas blindobarras hay que sumarlas.
+  Mejora para el harness: módulo de asignación de tableros a fuentes (blindobarras/tableros) con capacidad, y el chequeo de
+  carga por fuente (ya pedido en E-120); la grilla de ruteo no debe fusionar líneas de fuentes (blindobarras) con otras.
+
+[2026-12-17] E-130 - Rótulos de planta como MULTILEADER, estilo del ejemplo del usuario
+  Pedido: "en la Planta Electrica, te puse un multileader que es capa Multileader_ejemplo, así quiero que queden los comentarios".
+  Ejemplo leído (01_entrada/planos-cliente/Planta Electrica.dwg, handle A6AFD): MULTILEADER estilo Standard, línea recta
+  sin flecha (_None), descanso horizontal (dogleg), separación 0,15, MTEXT Arial Narrow negrita altura 0,15, enganche
+  "base de la primera línea con subrayado" a ambos lados (1ª línea sobre el descanso, subrayada; las demás debajo).
+  Nuevo mejoras-harness/multileader_v6.py (último paso de la cadena, después de declutter_xref): cada rótulo (polilínea
+  guía + TEXT) pasa a un MULTILEADER en la misma capa 291-E-ANNO-IDEN, apuntando al mismo objeto, descanso en el mismo
+  lugar y texto del mismo lado. Colores por capa (el ejemplo usa ByBlock sobre entidad ByBlock = color 7; la capa ANNO es 7:
+  igual aspecto); los rótulos de sistemas conservan su color dentro del texto (\C<aci>). Se puede volver a correr.
+  canalizaciones_v6 y sistemas_v6: altura de rótulo 0,4 -> 0,15 y ancho medido con Arial Narrow negrita, para que
+  declutter_xref acomode con el tamaño real. declutter_xref: los MULTILEADER ya convertidos (PTA-TABLEROS, que no se
+  regenera) cuentan como obstáculos fijos. PTA-TABLEROS: textos llevados a 0,15 antes de convertir (respaldo
+  99_archivo/.../PTA-TABLEROS.antes-E130.dxf).
+  Resultado: 187 multileaders (TABLEROS 11, CANALIZACIONES 57, BANDEJAS 52, SISTEMAS-TM 11, TERRAZA 45, SISTEMAS-TM-TERRAZA 11),
+  0 textos superpuestos (medidos con Arial Narrow negrita), 6 DWG ida y vuelta ok con la misma cantidad de MULTILEADER.
+  Nota de verificación: el bbox de ezdxf para el MTEXT de un multileader con ancho 0 sale angosto y alto (da falsos
+  solapes); medir con el ancho de la fuente.
+  Mejora para el harness (291-dwg-module): rótulos como MULTILEADER con estilo de anotación configurable por proyecto
+  (fuente, altura, flecha, descanso, enganche), y el ordenador de rótulos trabajando sobre MULTILEADER directamente.
+
+[2026-12-17] E-131 - Verificación de carga por blindobarra (pedido del usuario: máximo 400 A en cada BB)
+  Verificado sobre los archivos finales (blindobarras-cliente.json, canalizaciones-v6.json, acometidas-v6.json, unifilares):
+    Blindobarra          Tableros     Ib HVAC   Suma In protecciones
+    L1 A C8 400 E/J14    TS-07+TS-11  294,6 A   313 A
+    L1 B C12 400 A/D14   TS-03        240,4 A   250 A
+    L1 A C6 400 E/J12    TS-09        360,6 A   400 A
+    L1 A C5 400 A/E11    TS-04+TS-06  360,6 A   375 A
+    L1 A C6 400 E/J11    TS-10        360,6 A   400 A
+    L1 A C3 400 B/E10    TS-08        240,4 A   250 A
+    L1 A C3 400 B/E9     TS-05        240,4 A   250 A
+    L1 A C7 400 E/J9     TS-02        360,6 A   400 A
+    L1 A C3 400 A/E5-6   TS-01        240,4 A   250 A
+  Ninguna pasa 400 A por Ib ni por suma de interruptores de cabecera. Cada plug-in está sobre su blindobarra en
+  PTA-BANDEJAS y los 11 unifilares muestran el código correcto. Libres: E/J10, A/E8, E/J8, A/E7, E/J7, E/J6 (400 A) y
+  las 630 A del sur (C11, C16, C13).
+  Margen menor: E/J12, E/J11, E/J9 y A/E11 al 90 % (360,6/400 A).
+  Solo carga HVAC: si el cliente tiene otras cargas en estas blindobarras hay que sumarlas.
+  Mejora para el harness: verificación automática de carga por fuente (Ib y suma de In) como prueba de entrega.

@@ -16,8 +16,8 @@ from ezdxf.fonts import fonts
 from scipy.optimize import linear_sum_assignment
 
 PR = sys.argv[1]; D = PR + "/02_planos/"; DAT = PR + "/03_datos/"
-W = 0.15; DX = 500.0; H = 0.4; MARGIN = 0.10
-font = fonts.make_font("arial.ttf", 1.0)
+W = 0.15; DX = 500.0; H = 0.15; MARGIN = 0.10   # E-130: label text 0.15 as the user sample multileader
+font = fonts.make_font("arialnb.ttf", 1.0)   # E-130: Arial Narrow bold, the font of the multileaders
 L_TRAY, L_JBOX, L_FEED, L_CNDT, L_CABL, L_EQPM, L_ANNO = ("291-E-CABL-TRAY-N", "291-E-POWR-JBOX-N", "291-E-POWR-FEED-N",
                                                         "291-E-POWR-CNDT-N", "291-E-POWR-CABL-N", "291-E-POWR-EQPM-N", "291-E-ANNO-IDEN")
 # platforms: outlines of the client layers PLATAFORMA PROPUESTA, PLATAFORMAS EXISTENTES and CORTINA DE AIRE + PLATAFORMA EXISTENTE
@@ -60,8 +60,17 @@ def rect(a, b, w=None):
     return [(min(a[0], b[0]), a[1] - w / 2), (max(a[0], b[0]), a[1] - w / 2), (max(a[0], b[0]), a[1] + w / 2), (min(a[0], b[0]), a[1] + w / 2)]
 
 
+SHELVES = {}   # E-129: label boxes already placed per layout; a new label never starts on top of one (declutter_xref tells the texts
+              # of two labels apart by where their shelf is, so two labels born at the same point got mixed and stayed overlapped)
+
+
 def label(msp, x, y, lines, dx=2.0, dy=-1.6):
     w = max(font.text_width(s) for s in lines) * H + 0.2; ex, ey = x + dx, y + dy
+    hgt = len(lines) * (H + 0.15) + 0.3; taken = SHELVES.setdefault(id(msp), [])
+    box = lambda yy: ((ex if dx >= 0 else ex - w), yy - hgt, (ex + w if dx >= 0 else ex), yy + H + 0.2)
+    while any(min(box(ey)[2], o[2]) > max(box(ey)[0], o[0]) and min(box(ey)[3], o[3]) > max(box(ey)[1], o[1]) for o in taken):
+        ey -= hgt + 0.2
+    taken.append(box(ey))
     shelf = [(ex, ey), (ex + w, ey)] if dx >= 0 else [(ex, ey), (ex - w, ey)]
     msp.add_lwpolyline([(x, y)] + shelf, dxfattribs={"layer": L_ANNO})
     x0 = ex if dx >= 0 else ex - w
@@ -340,8 +349,16 @@ for bid, ls in UI_LINES.items():
     for p_, q_ in ls: add_tray(p_, q_, w=UIW.get(bid, (300, 65))[0] / 1000)
 
 
-def on_busway(i, j):
-    return any(abs(YS[j] - y) < 2e-3 and x0 - 2e-3 <= XS[i] <= x1 + 2e-3 for x0, x1, y in RUNS)
+# E-129: each feeder ends on the busway it was assigned (asignacion_blindobarras_v6.py, sum of Ib <= rating). The run is found
+# by its grid row index, not by its y value: a busway line merged with a board line 0.3 m away keeps the board's value.
+BBRUN = {t: (b_["x_desde_m"], b_["x_hasta_m"], b_["y_proyecto_m"]) for b_ in json.load(open(DAT + "blindobarras-cliente.json", encoding="utf-8"))["blindobarras"] for t in b_["tableros"]}
+RUN_OF = {bid: min(RUNS, key=lambda r: abs(r[2] - BBRUN[bid][2]) + abs(r[0] - BBRUN[bid][0]) + abs(r[1] - BBRUN[bid][1])) for bid in boards}
+assert all(abs(RUN_OF[b][2] - BBRUN[b][2]) < 0.05 for b in boards), "assigned busway not found in PTA-BLINDOBARRA"
+
+
+def on_busway(i, j, bid):
+    x0, x1, y = RUN_OF[bid]
+    return j == YI[round(y, 3)] and x0 - 2e-3 <= XS[i] <= x1 + 2e-3
 
 
 used = defaultdict(set)   # edge ((i, j), (i2, j2)) sorted -> connection ids
@@ -349,7 +366,7 @@ used = defaultdict(set)   # edge ((i, j), (i2, j2)) sorted -> connection ids
 
 def route(cid):
     c = conns[cid]; s = (XI[c["start"][0]], YI[c["start"][1]])
-    goal = (lambda n: n == (XI[c["end"][0]], YI[c["end"][1]])) if c["end"] else (lambda n: on_busway(*n))
+    goal = (lambda n: n == (XI[c["end"][0]], YI[c["end"][1]])) if c["end"] else (lambda n: on_busway(*n, c["board"]))
     pq = [(0.0, s, None)]; best = {(s, None): 0.0}; prev = {}
     while pq:
         d, n, dr = heapq.heappop(pq)
@@ -484,7 +501,7 @@ for bid, b in boards.items():
         if abs(U[1] - R3[1]) > 1e-3: TSEGS.append(((U[0], R3[1]), U, 0.30))   # branch: one module, project minimum 300 mm (E-119)
         Lr = max(Lr, abs(R[0] - U[0]) + abs(R[1] - U[1]))
         tm.add_circle(U, 0.15, dxfattribs={"layer": L_EQPM})
-    label(tm, (R3[0] + max(xs_, key=lambda v: abs(v - R3[0]))) / 2, R3[1], [f"BE {rw[0]}x{rw[1]} - CIRCUITOS UE {bid} (terraza)", "Ramales BE 300 a cada módulo"], dx=1.5, dy=-2.4)
+    label(tm, (R3[0] + max(xs_, key=lambda v: abs(v - R3[0]))) / 2, R3[1], [f"BE {rw[0]}x{rw[1]} CON TAPA - CIRCUITOS UE {bid} (terraza)", "Ramales BE 300 con tapa a cada módulo"], dx=1.5, dy=-2.4)
     for u in us:
         x0_ = min(m["punto_terraza"][0] for m in u["modulos"]); y0_ = max(m["punto_terraza"][1] for m in u["modulos"])
         label(tm, x0_, y0_, [f"{u['id']} {u['modelo']} ({bid}, {u['plataforma']})", "LBS a pie de máquina por módulo"], dx=-1.5, dy=1.4)
@@ -495,9 +512,13 @@ for bid, b in boards.items():
 alim = []; taps = defaultdict(int)
 for bid, b in boards.items():
     cid = "ALIM " + bid; tap = P(paths[cid][-1]); k_ = taps[tap]; taps[tap] += 1
+    x0r, x1r, yr = RUN_OF[bid]
     tx = tap[0] + 0.6 * k_   # boxes side by side when several feeders reach the busway at the same point
+    if tx + 0.25 > x1r: tx = tap[0] - 0.6 * k_ - (0.25 if k_ == 0 else 0)   # E-129: never past the end of the busway
+    if abs(tap[1] - yr) > 1e-3:   # E-129: the grid line merged with a board line; the box sits on the real busway, tray closes the gap
+        add_tray((tap[0], tap[1]), (tap[0], yr), w=0.3); tap = (tap[0], yr)
     bm.add_lwpolyline([(tx - 0.25, tap[1] - 0.2), (tx + 0.25, tap[1] - 0.2), (tx + 0.25, tap[1] + 0.2), (tx - 0.25, tap[1] + 0.2)], close=True, dxfattribs={"layer": L_JBOX})
-    label(bm, tx, tap[1], [f"CAJA DE DERIVACIÓN {bid}", f"Blindobarra {BBC.get(bid, '')}"], dx=1.5, dy=1.2)   # E-121: client busway code
+    label(bm, tx, tap[1], [f"PLUG-IN A BLINDOBARRA {BBC.get(bid, '')}", f"Alimentación {bid}"], dx=1.5, dy=1.2)   # E-121: client busway code
     pc = pieces(cid)
     alim.append({"tablero": bid, "ib_a": b["ib_a"], "caja_derivacion": [round(tx, 2), round(tap[1], 2)], "distancia_directa_m": round(math.dist(tap, conns[cid]["start"]), 2),
                  "bandeja": segs_of_path(cid), "largo_bandeja_m": round(sum(p["largo_m"] for p in pc), 2), "tramos": pc})

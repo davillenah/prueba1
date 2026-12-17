@@ -139,7 +139,10 @@ for f, d in docs.items():
     own_text_boxes += [ebox(t) for t in texts if t.dxf.handle not in used]
     lh = {pl.dxf.handle for pl, _ in leaders}
     for e in ms:
-        if e.dxftype() == "CIRCLE":
+        if e.dxftype() == "MULTILEADER":   # E-130: a label already turned into a multileader stays where it is, as an obstacle
+            b = ebox(e)
+            if b: own_text_boxes.append(b)
+        elif e.dxftype() == "CIRCLE":
             c, r = e.dxf.center, e.dxf.radius
             own_circles.append([c.x - r, c.y - r, c.x + r, c.y + r])
         elif e.dxftype() == "HATCH":   # E-110: platform/system fills of a movable file are places text must not sit on

@@ -311,18 +311,18 @@
     -1803.045
    ],
    "hasta": [
-    6614.38,
-    -1798.797
+    6617.93,
+    -1803.045
    ],
-   "largo_m": 4.25,
+   "largo_m": 3.55,
    "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-90",
-   "ancho_mm": 300,
+   "codigo": "TRES-450-90",
+   "ancho_mm": 450,
    "alto_mm": 90,
    "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 66,
-   "ocupacion_pct": 9.4,
+   "ancho_necesario_mm": 373,
+   "ocupacion_pct": 17.1,
    "limite_pct": 40,
    "carriles": [
     {
@@ -332,30 +332,7 @@
      "detalle": [
       "Al XLPE 185/95 + PE 95 Cu"
      ]
-    }
-   ]
-  },
-  {
-   "id": "BR-11",
-   "desde": [
-    6614.38,
-    -1803.045
-   ],
-   "hasta": [
-    6617.93,
-    -1803.045
-   ],
-   "largo_m": 3.55,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 210,
-   "ocupacion_pct": 25.9,
-   "limite_pct": 40,
-   "carriles": [
+    },
     {
      "recorrido": "Circuitos UE TS-CDM-08",
      "cables": 12,
@@ -367,7 +344,7 @@
    ]
   },
   {
-   "id": "BR-12",
+   "id": "BR-11",
    "desde": [
     6616.91,
     -1798.797
@@ -406,7 +383,7 @@
    ]
   },
   {
-   "id": "BR-13",
+   "id": "BR-12",
    "desde": [
     6616.91,
     -1797.28
@@ -453,7 +430,7 @@
    ]
   },
   {
-   "id": "BR-14",
+   "id": "BR-13",
    "desde": [
     6616.91,
     -1789.726
@@ -484,7 +461,7 @@
    ]
   },
   {
-   "id": "BR-15",
+   "id": "BR-14",
    "desde": [
     6617.93,
     -1803.38
@@ -515,6 +492,37 @@
    ]
   },
   {
+   "id": "BR-15",
+   "desde": [
+    6617.93,
+    -1803.045
+   ],
+   "hasta": [
+    6620.8,
+    -1803.045
+   ],
+   "largo_m": 2.87,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-08",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    }
+   ]
+  },
+  {
    "id": "BR-16",
    "desde": [
     6620.8,
@@ -522,9 +530,9 @@
    ],
    "hasta": [
     6620.8,
-    -1818.1
+    -1813.6
    ],
-   "largo_m": 2.33,
+   "largo_m": 6.83,
    "tipo": "escalera Samet Smarttray",
    "codigo": "TRES-450-90",
    "ancho_mm": 450,
@@ -536,7 +544,7 @@
    "limite_pct": 40,
    "carriles": [
     {
-     "recorrido": "Alimentación TS-CDM-05",
+     "recorrido": "Alimentación TS-CDM-08",
      "cables": 2,
      "ancho_mm": 66,
      "detalle": [
@@ -557,29 +565,37 @@
    "id": "BR-17",
    "desde": [
     6620.8,
-    -1818.1
+    -1820.428
    ],
    "hasta": [
-    6620.8,
-    -1813.6
+    6629.156,
+    -1820.428
    ],
-   "largo_m": 4.5,
+   "largo_m": 8.36,
    "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-65",
+   "codigo": "TRES-300-90",
    "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 210,
-   "ocupacion_pct": 25.9,
+   "ancho_necesario_mm": 229,
+   "ocupacion_pct": 18.8,
    "limite_pct": 40,
    "carriles": [
     {
-     "recorrido": "Circuitos UE TS-CDM-05",
-     "cables": 12,
-     "ancho_mm": 210,
+     "recorrido": "Alimentación TS-CDM-05",
+     "cables": 2,
+     "ancho_mm": 66,
      "detalle": [
-      "6 x aluminio 25/16 + PE 16 Cu"
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    },
+    {
+     "recorrido": "Alimentación TS-CDM-08",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
      ]
     }
    ]
@@ -588,13 +604,44 @@
    "id": "BR-18",
    "desde": [
     6620.8,
-    -1818.1
+    -1813.6
+   ],
+   "hasta": [
+    6620.8,
+    -1803.045
+   ],
+   "largo_m": 10.55,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-08",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-19",
+   "desde": [
+    6629.156,
+    -1827.354
    ],
    "hasta": [
     6629.156,
-    -1818.1
+    -1820.428
    ],
-   "largo_m": 8.36,
+   "largo_m": 6.93,
    "tipo": "escalera Samet Smarttray",
    "codigo": "TRES-300-90",
    "ancho_mm": 300,
@@ -616,47 +663,16 @@
    ]
   },
   {
-   "id": "BR-19",
-   "desde": [
-    6668.073,
-    -1788.138
-   ],
-   "hasta": [
-    6668.073,
-    -1756.37
-   ],
-   "largo_m": 31.77,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-90",
-   "ancho_mm": 300,
-   "alto_mm": 90,
-   "alto_util_mm": 70,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 66,
-   "ocupacion_pct": 9.4,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-03",
-     "cables": 2,
-     "ancho_mm": 66,
-     "detalle": [
-      "Al XLPE 185/95 + PE 95 Cu"
-     ]
-    }
-   ]
-  },
-  {
    "id": "BR-20",
    "desde": [
-    6668.073,
-    -1788.138
+    6629.156,
+    -1820.428
    ],
    "hasta": [
-    6668.399,
-    -1788.138
+    6629.156,
+    -1818.1
    ],
-   "largo_m": 0.33,
+   "largo_m": 2.33,
    "tipo": "escalera Samet Smarttray",
    "codigo": "TRES-300-90",
    "ancho_mm": 300,
@@ -668,7 +684,7 @@
    "limite_pct": 40,
    "carriles": [
     {
-     "recorrido": "Alimentación TS-CDM-03",
+     "recorrido": "Alimentación TS-CDM-08",
      "cables": 2,
      "ancho_mm": 66,
      "detalle": [
@@ -680,22 +696,22 @@
   {
    "id": "BR-21",
    "desde": [
-    6668.073,
-    -1756.37
+    6653.683,
+    -1753.651
    ],
    "hasta": [
     6668.073,
     -1753.651
    ],
-   "largo_m": 2.72,
+   "largo_m": 14.39,
    "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-450-90",
-   "ancho_mm": 450,
+   "codigo": "TRES-300-90",
+   "ancho_mm": 300,
    "alto_mm": 90,
    "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 373,
-   "ocupacion_pct": 17.1,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
    "limite_pct": 40,
    "carriles": [
     {
@@ -705,7 +721,30 @@
      "detalle": [
       "Al XLPE 185/95 + PE 95 Cu"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "BR-22",
+   "desde": [
+    6668.073,
+    -1756.37
+   ],
+   "hasta": [
+    6668.073,
+    -1753.651
+   ],
+   "largo_m": 2.72,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 210,
+   "ocupacion_pct": 25.9,
+   "limite_pct": 40,
+   "carriles": [
     {
      "recorrido": "Circuitos UE TS-CDM-03",
      "cables": 12,
@@ -717,7 +756,7 @@
    ]
   },
   {
-   "id": "BR-22",
+   "id": "BR-23",
    "desde": [
     6668.073,
     -1756.37
@@ -748,7 +787,7 @@
    ]
   },
   {
-   "id": "BR-23",
+   "id": "BR-24",
    "desde": [
     6684.0,
     -1788.138
@@ -779,7 +818,7 @@
    ]
   },
   {
-   "id": "BR-24",
+   "id": "BR-25",
    "desde": [
     6684.0,
     -1785.45
@@ -810,7 +849,7 @@
    ]
   },
   {
-   "id": "BR-25",
+   "id": "BR-26",
    "desde": [
     6684.0,
     -1784.06
@@ -841,7 +880,7 @@
    ]
   },
   {
-   "id": "BR-26",
+   "id": "BR-27",
    "desde": [
     6690.305,
     -1785.45
@@ -872,7 +911,7 @@
    ]
   },
   {
-   "id": "BR-27",
+   "id": "BR-28",
    "desde": [
     6700.81,
     -1802.105
@@ -903,7 +942,7 @@
    ]
   },
   {
-   "id": "BR-28",
+   "id": "BR-29",
    "desde": [
     6702.068,
     -1803.045
@@ -942,7 +981,7 @@
    ]
   },
   {
-   "id": "BR-29",
+   "id": "BR-30",
    "desde": [
     6702.068,
     -1802.105
@@ -973,81 +1012,26 @@
    ]
   },
   {
-   "id": "BR-30",
-   "desde": [
-    6721.478,
-    -1788.138
-   ],
-   "hasta": [
-    6721.478,
-    -1781.6
-   ],
-   "largo_m": 6.54,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-90",
-   "ancho_mm": 300,
-   "alto_mm": 90,
-   "alto_util_mm": 70,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 195,
-   "ocupacion_pct": 11.6,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-07",
-     "cables": 2,
-     "ancho_mm": 66,
-     "detalle": [
-      "Al XLPE 185/95 + PE 95 Cu"
-     ]
-    },
-    {
-     "recorrido": "Alimentación TS-CDM-11",
-     "cables": 2,
-     "ancho_mm": 32,
-     "detalle": [
-      "Al XLPE 16 + PE 16 Cu"
-     ]
-    }
-   ]
-  },
-  {
    "id": "BR-31",
    "desde": [
     6721.478,
     -1781.6
    ],
    "hasta": [
-    6721.478,
-    -1780.303
+    6722.386,
+    -1781.6
    ],
-   "largo_m": 1.3,
+   "largo_m": 0.91,
    "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-450-90",
-   "ancho_mm": 450,
-   "alto_mm": 90,
-   "alto_util_mm": 70,
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 340,
-   "ocupacion_pct": 12.1,
+   "ancho_necesario_mm": 96,
+   "ocupacion_pct": 10.4,
    "limite_pct": 40,
    "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-07",
-     "cables": 2,
-     "ancho_mm": 66,
-     "detalle": [
-      "Al XLPE 185/95 + PE 95 Cu"
-     ]
-    },
-    {
-     "recorrido": "Alimentación TS-CDM-11",
-     "cables": 2,
-     "ancho_mm": 32,
-     "detalle": [
-      "Al XLPE 16 + PE 16 Cu"
-     ]
-    },
     {
      "recorrido": "Circuitos UE TS-CDM-11",
      "cables": 6,
@@ -1062,83 +1046,13 @@
    "id": "BR-32",
    "desde": [
     6721.478,
-    -1780.303
-   ],
-   "hasta": [
-    6721.478,
-    -1756.37
-   ],
-   "largo_m": 23.93,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-90",
-   "ancho_mm": 300,
-   "alto_mm": 90,
-   "alto_util_mm": 70,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 66,
-   "ocupacion_pct": 9.4,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-07",
-     "cables": 2,
-     "ancho_mm": 66,
-     "detalle": [
-      "Al XLPE 185/95 + PE 95 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-33",
-   "desde": [
-    6721.478,
-    -1780.303
+    -1754.739
    ],
    "hasta": [
     6722.386,
-    -1780.303
-   ],
-   "largo_m": 0.91,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 177,
-   "ocupacion_pct": 13.9,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-11",
-     "cables": 2,
-     "ancho_mm": 32,
-     "detalle": [
-      "Al XLPE 16 + PE 16 Cu"
-     ]
-    },
-    {
-     "recorrido": "Circuitos UE TS-CDM-11",
-     "cables": 6,
-     "ancho_mm": 96,
-     "detalle": [
-      "3 x aluminio 16 + PE 16 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-34",
-   "desde": [
-    6721.478,
-    -1756.37
-   ],
-   "hasta": [
-    6721.478,
     -1754.739
    ],
-   "largo_m": 1.63,
+   "largo_m": 0.91,
    "tipo": "escalera Samet Smarttray",
    "codigo": "TRES-450-90",
    "ancho_mm": 450,
@@ -1168,38 +1082,7 @@
    ]
   },
   {
-   "id": "BR-35",
-   "desde": [
-    6721.478,
-    -1756.37
-   ],
-   "hasta": [
-    6722.386,
-    -1756.37
-   ],
-   "largo_m": 0.91,
-   "tipo": "escalera Samet Smarttray",
-   "codigo": "TRES-300-65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 210,
-   "ocupacion_pct": 25.9,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Circuitos UE TS-CDM-07",
-     "cables": 12,
-     "ancho_mm": 210,
-     "detalle": [
-      "6 x aluminio 25/16 + PE 16 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-36",
+   "id": "BR-33",
    "desde": [
     6722.386,
     -1831.8
@@ -1230,7 +1113,131 @@
    ]
   },
   {
+   "id": "BR-34",
+   "desde": [
+    6722.386,
+    -1781.6
+   ],
+   "hasta": [
+    6722.386,
+    -1780.303
+   ],
+   "largo_m": 1.3,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 96,
+   "ocupacion_pct": 10.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Circuitos UE TS-CDM-11",
+     "cables": 6,
+     "ancho_mm": 96,
+     "detalle": [
+      "3 x aluminio 16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-35",
+   "desde": [
+    6722.386,
+    -1780.303
+   ],
+   "hasta": [
+    6722.993,
+    -1780.303
+   ],
+   "largo_m": 0.61,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 40,
+   "ocupacion_pct": 5.9,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-11",
+     "cables": 2,
+     "ancho_mm": 40,
+     "detalle": [
+      "Al XLPE 50/25 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-36",
+   "desde": [
+    6722.386,
+    -1756.37
+   ],
+   "hasta": [
+    6722.386,
+    -1754.739
+   ],
+   "largo_m": 1.63,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 210,
+   "ocupacion_pct": 25.9,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Circuitos UE TS-CDM-07",
+     "cables": 12,
+     "ancho_mm": 210,
+     "detalle": [
+      "6 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
    "id": "BR-37",
+   "desde": [
+    6722.386,
+    -1754.739
+   ],
+   "hasta": [
+    6722.993,
+    -1754.739
+   ],
+   "largo_m": 0.61,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-07",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-38",
    "desde": [
     6722.993,
     -1827.354
@@ -1261,7 +1268,77 @@
    ]
   },
   {
-   "id": "BR-38",
+   "id": "BR-39",
+   "desde": [
+    6722.993,
+    -1780.303
+   ],
+   "hasta": [
+    6722.993,
+    -1754.739
+   ],
+   "largo_m": 25.56,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 40,
+   "ocupacion_pct": 5.9,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-11",
+     "cables": 2,
+     "ancho_mm": 40,
+     "detalle": [
+      "Al XLPE 50/25 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-40",
+   "desde": [
+    6722.993,
+    -1754.739
+   ],
+   "hasta": [
+    6722.993,
+    -1753.651
+   ],
+   "largo_m": 1.09,
+   "tipo": "escalera Samet Smarttray",
+   "codigo": "TRES-300-90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 203,
+   "ocupacion_pct": 13.1,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-07",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    },
+    {
+     "recorrido": "Alimentación TS-CDM-11",
+     "cables": 2,
+     "ancho_mm": 40,
+     "detalle": [
+      "Al XLPE 50/25 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-41",
    "desde": [
     6723.87,
     -1834.04
@@ -1300,7 +1377,7 @@
    ]
   },
   {
-   "id": "BR-39",
+   "id": "BR-42",
    "desde": [
     6723.87,
     -1831.8
@@ -1595,16 +1672,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-01",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1617,16 +1694,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 192,
-   "ocupacion_pct": 20.8,
+   "ancho_necesario_mm": 136,
+   "ocupacion_pct": 10.1,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-02",
      "cables": 12,
-     "ancho_mm": 192,
+     "ancho_mm": 136,
      "detalle": [
-      "6 x aluminio 16 + PE 16 Cu"
+      "6 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1639,16 +1716,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-03",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1661,16 +1738,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-04",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1683,16 +1760,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-05",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1705,16 +1782,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 64,
-   "ocupacion_pct": 6.9,
+   "ancho_necesario_mm": 45,
+   "ocupacion_pct": 3.4,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-06",
      "cables": 4,
-     "ancho_mm": 64,
+     "ancho_mm": 45,
      "detalle": [
-      "2 x aluminio 16 + PE 16 Cu"
+      "2 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1727,16 +1804,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-07",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1749,16 +1826,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 128,
-   "ocupacion_pct": 13.9,
+   "ancho_necesario_mm": 90,
+   "ocupacion_pct": 6.7,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-08",
      "cables": 8,
-     "ancho_mm": 128,
+     "ancho_mm": 90,
      "detalle": [
-      "4 x aluminio 16 + PE 16 Cu"
+      "4 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1771,16 +1848,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 192,
-   "ocupacion_pct": 20.8,
+   "ancho_necesario_mm": 136,
+   "ocupacion_pct": 10.1,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-09",
      "cables": 12,
-     "ancho_mm": 192,
+     "ancho_mm": 136,
      "detalle": [
-      "6 x aluminio 16 + PE 16 Cu"
+      "6 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1793,16 +1870,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 192,
-   "ocupacion_pct": 20.8,
+   "ancho_necesario_mm": 136,
+   "ocupacion_pct": 10.1,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-10",
      "cables": 12,
-     "ancho_mm": 192,
+     "ancho_mm": 136,
      "detalle": [
-      "6 x aluminio 16 + PE 16 Cu"
+      "6 x cobre 4 + PE 4 Cu"
      ]
     }
    ]
@@ -1815,16 +1892,16 @@
    "alto_mm": 65,
    "alto_util_mm": 44,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 58,
-   "ocupacion_pct": 5.5,
+   "ancho_necesario_mm": 41,
+   "ocupacion_pct": 2.6,
    "limite_pct": 40,
    "carriles": [
     {
      "recorrido": "Circuitos UI TS-CDM-11",
      "cables": 4,
-     "ancho_mm": 58,
+     "ancho_mm": 41,
      "detalle": [
-      "2 x aluminio 16 + PE 16 Cu"
+      "2 x cobre 4 + PE 4 Cu"
      ]
     }
    ]

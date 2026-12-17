@@ -24,7 +24,7 @@ ALAS = sorted((r["ala"], r["inner_height_mm"]) for r in TRAY["rail_profiles"] if
 can = json.load(open(DAT + "canalizaciones-v6.json", encoding="utf-8"))
 dia = json.load(open(DAT + "cables-diametros-prysmian.json", encoding="utf-8"))
 limit = json.load(open(PR + "/04_calculo-bt/inputs/design-basis.json", encoding="utf-8"))["criteria"]["raceway_fill_max_pct"]
-fs = {f["circuit"]: f for f in json.load(open(B + "feeder-sizing/results.json", encoding="utf-8"))["feeders"]}
+fs = {f["circuit"]: f for f in json.load(open(PR + "/03_datos/resultados-circuitos-v6.json", encoding="utf-8"))["feeders"]}   # E-125: UE Al, UI Cu
 inc = {f["circuit"]: f for f in json.load(open(PR + "/04_calculo-bt-acometidas/.lvharness/build/board-incomers/results.json", encoding="utf-8"))["incomers"]}
 aco = {a["tablero"]: a for a in json.load(open(DAT + "acometidas-v6.json", encoding="utf-8"))["acometidas"]}   # E-114: Al XLPE
 rows = json.load(open(DAT + "circuitos-tableros.json", encoding="utf-8"))["circuitos"]

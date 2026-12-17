@@ -12,9 +12,10 @@ from openpyxl.utils import get_column_letter
 PR = sys.argv[1]; D = PR + "/03_datos/"; B = PR + "/04_calculo-bt/.lvharness/build/"
 J = lambda p: json.load(open(p, encoding="utf-8"))
 rows = J(D + "circuitos-tableros.json")["circuitos"]
-fe = {f["circuit"]: f for f in J(B + "feeder-sizing/results.json")["feeders"]}
-vd = {v["circuit"]: v for v in J(B + "voltage-drop/results.json")["circuits"]}
-fin = {f["circuit"]: f for f in J(PR + "/04_calculo-bt/inputs/feeder-sizing.json")["feeders"]}
+RC = J(D + "resultados-circuitos-v6.json")   # E-125: UE Al, UI Cu
+fe = {f["circuit"]: f for f in RC["feeders"]}
+vd = {v["circuit"]: v for v in RC["drops"]}
+fin = {f["circuit"]: f for f in RC["inputs"]}
 pw = {c["id"]: c["power_w"] for b in J(PR + "/04_calculo-bt/inputs/load-schedule.json")["boards"] for c in b["circuits"]}
 inc = {i["board"]: i for i in J(PR + "/04_calculo-bt-acometidas/.lvharness/build/board-incomers/results.json")["incomers"]}
 aco = {a["tablero"]: a for a in J(D + "acometidas-v6.json")["acometidas"]}
@@ -46,7 +47,7 @@ for bid in sorted(tab):
     du = 100 * math.sqrt(3) * a["ib_a"] * a["largo_m"] / 1000 * r / U
     core = f"3x{a['cable_catalogo']}" if "/" in a["cable_catalogo"] else f"4x{a['cable_catalogo']}"
     bc = [r_ for r_ in rows if r_["tablero"] == bid]
-    feeders.append(dict(id=f"{bid}-W0", desde=f"Blindobarra {BB[bid]} (caja de derivación)", hasta=f"{bid} (plataforma {tab[bid]['plataforma']})",
+    feeders.append(dict(id=f"{bid}-W0", desde=f"Blindobarra {BB[bid]} (plug-in)", hasta=f"{bid} (plataforma {tab[bid]['plataforma']})",
                         carga=f"{len(bc)} circuitos HVAC", p_kw=round(sum(pw[r_['circuito']] for r_ in bc) / 1000, 1), fases="RST", ib=round(a["ib_a"], 1),
                         prot=f"MCCB {a['proteccion_a']} A", dif="", cable=core, ais="Al XLPE", pe=f"1x{g(a['pe_mm2'])} Cu",
                         largo=round(a["largo_m"], 1), ruta=f"bandeja escalera {a['largo_m']:.1f} m", iz=round(a["iz_a"], 1), du=round(du, 2)))
@@ -95,7 +96,7 @@ sheet(ws, ["Cable", "Desde", "Hasta", "Carga", "P [kW]", "Fases", "Ib [A]", "Pro
 ws = wb.create_sheet("Cantidades")
 q = defaultdict(float)
 for x in feeders + circuits:
-    q[(x["cable"], x["ais"])] += x["largo"]; q[(x["pe"], "Cu (PE, unipolar)")] += x["largo"]
+    q[(x["cable"], x["ais"])] += x["largo"]; q[(x["pe"], "PE unipolar")] += x["largo"]
 data = [[k[0], k[1], round(v, 1), round(v * 1.10, 1)] for k, v in sorted(q.items(), key=lambda t: (t[0][1], t[0][0]))]
 sheet(ws, ["Cable [mm²]", "Material / aislación", "Largo calculado [m]", "Largo a proveer +10 % [m]"], data, [16, 22, 18, 22])
 ws.append([]); ws.append(["Largos de cálculo: recorrido por bandeja + 2 m por extremo (W0) o + reserva de conexión (circuitos). El +10 % es reserva de compra."])
@@ -103,10 +104,12 @@ ws.append([]); ws.append(["Largos de cálculo: recorrido por bandeja + 2 m por e
 ws = wb.create_sheet("Notas")
 for t in ["Listado de cables - HVAC CDM Logística (tableros TS-CDM-01 a 11).",
           "Cálculo: 291-lv-module, AEA 90364-7-771, ambiente 40 °C; secciones verificadas con bandeja escalera (fila 5 de 771.16.IV).",
-          "Circuitos: Al PVC multipolar + PE Cu unipolar aparte. Acometidas W0: Al XLPE multipolar + PE Cu unipolar.",
+          "Circuitos de unidades exteriores: Al PVC multipolar; de unidades interiores: Cu PVC multipolar; PE Cu unipolar aparte. Acometidas W0: Al XLPE multipolar + PE Cu unipolar.",
           "Protección de cada circuito: MCB en tablero + LBS a pie de máquina. Diferenciales: ver columna; UE tipo B 300 mA, UI tipo A 30 mA.",
           "Caída de W0 calculada con la sección instalada; caída total = W0 + circuito. No incluye la caída de la blindobarra.",
-          "Blindobarras: código del plano del cliente (Planta Eléctrica)."]:
+          "Blindobarras: código del plano del cliente (Planta Eléctrica).",
+          "Sección mínima de todos los cables: 4 mm² (criterio del proyecto).",
+          "Terraza: bandejas escalera con tapa (troncales y ramales a cada módulo)."]:
     ws.append([t])
 ws.column_dimensions["A"].width = 120
 import os

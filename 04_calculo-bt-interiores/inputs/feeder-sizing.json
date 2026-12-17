@@ -1,0 +1,1384 @@
+{
+ "feeders": [
+  {
+   "circuit": "01-W07",
+   "section_type": "specific_use",
+   "length_m": 5.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.38,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.2,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "01-W08",
+   "section_type": "specific_use",
+   "length_m": 6.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.35,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "01-W09",
+   "section_type": "specific_use",
+   "length_m": 8.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.31,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "01-W10",
+   "section_type": "specific_use",
+   "length_m": 9.7,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.88,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W10",
+   "section_type": "specific_use",
+   "length_m": 8.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.22,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 5.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W11",
+   "section_type": "specific_use",
+   "length_m": 9.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.09,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 5.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W12",
+   "section_type": "specific_use",
+   "length_m": 12.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.09,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 5.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W13",
+   "section_type": "specific_use",
+   "length_m": 14.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 9.06,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 5.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W14",
+   "section_type": "specific_use",
+   "length_m": 14.3,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 9.53,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 4.8,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "02-W15",
+   "section_type": "specific_use",
+   "length_m": 12.3,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 9.68,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.6,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "03-W07",
+   "section_type": "specific_use",
+   "length_m": 6.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.06,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "03-W08",
+   "section_type": "specific_use",
+   "length_m": 7.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.63,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "03-W09",
+   "section_type": "specific_use",
+   "length_m": 9.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.61,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "03-W10",
+   "section_type": "specific_use",
+   "length_m": 11.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 8.17,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "04-W07",
+   "section_type": "specific_use",
+   "length_m": 11.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 8.47,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "04-W08",
+   "section_type": "specific_use",
+   "length_m": 9.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.9,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "04-W09",
+   "section_type": "specific_use",
+   "length_m": 7.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.94,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "04-W10",
+   "section_type": "specific_use",
+   "length_m": 6.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.37,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "05-W07",
+   "section_type": "specific_use",
+   "length_m": 11.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 8.48,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "05-W08",
+   "section_type": "specific_use",
+   "length_m": 9.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.91,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "05-W09",
+   "section_type": "specific_use",
+   "length_m": 7.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.94,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "05-W10",
+   "section_type": "specific_use",
+   "length_m": 6.4,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.38,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "06-W04",
+   "section_type": "specific_use",
+   "length_m": 11.4,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 8.53,
+     "circuits": 2,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.9,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "06-W05",
+   "section_type": "specific_use",
+   "length_m": 6.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.59,
+     "circuits": 2,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.9,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "07-W07",
+   "section_type": "specific_use",
+   "length_m": 5.9,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.73,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.2,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "07-W08",
+   "section_type": "specific_use",
+   "length_m": 7.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.29,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.2,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "07-W09",
+   "section_type": "specific_use",
+   "length_m": 9.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.26,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "07-W10",
+   "section_type": "specific_use",
+   "length_m": 11.4,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.82,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.6,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "08-W07",
+   "section_type": "specific_use",
+   "length_m": 5.7,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.55,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "08-W08",
+   "section_type": "specific_use",
+   "length_m": 7.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.11,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "08-W09",
+   "section_type": "specific_use",
+   "length_m": 9.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.08,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "08-W10",
+   "section_type": "specific_use",
+   "length_m": 10.8,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.65,
+     "circuits": 4,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W10",
+   "section_type": "specific_use",
+   "length_m": 6.7,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.23,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.5,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W11",
+   "section_type": "specific_use",
+   "length_m": 6.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.48,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.5,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W12",
+   "section_type": "specific_use",
+   "length_m": 6.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.05,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W13",
+   "section_type": "specific_use",
+   "length_m": 9.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.62,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.5,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W14",
+   "section_type": "specific_use",
+   "length_m": 9.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.19,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.0,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "09-W15",
+   "section_type": "specific_use",
+   "length_m": 10.7,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.19,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.5,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W10",
+   "section_type": "specific_use",
+   "length_m": 6.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.8,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W11",
+   "section_type": "specific_use",
+   "length_m": 8.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.37,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W12",
+   "section_type": "specific_use",
+   "length_m": 8.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.94,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W13",
+   "section_type": "specific_use",
+   "length_m": 10.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.34,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W14",
+   "section_type": "specific_use",
+   "length_m": 11.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.91,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 3.7,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "10-W15",
+   "section_type": "specific_use",
+   "length_m": 9.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 20,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 7.51,
+     "circuits": 6,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "11-W04",
+   "section_type": "specific_use",
+   "length_m": 8.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 10,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.86,
+     "circuits": 2,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  },
+  {
+   "circuit": "11-W05",
+   "section_type": "specific_use",
+   "length_m": 5.8,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 10,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "sun_exposed": false,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 3.72,
+     "circuits": 2,
+     "ambient_c": 40
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 2.1,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ]
+  }
+ ]
+}

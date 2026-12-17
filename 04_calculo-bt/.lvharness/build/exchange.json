@@ -1837,7 +1837,7 @@
     "id": "feeder-sizing",
     "version": "1.0.0"
    },
-   "revision": "4c712718fd024d88c233cec3614b1f38ca7f6ebe8b6ddd943c139737ab450d40",
+   "revision": "c9fcefcac626bcfa08a70af6bde0db73ce376be57c8ef3a73b003e3829dbdd0f",
    "outputs": [
     {
      "name": "feeders.sections",
@@ -2395,7 +2395,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 31.000670769855592,
-       "length_m": 31.55,
+       "length_m": 31.549999999999997,
        "method": "E",
        "section_mm2": 25.0,
        "pe_mm2": 16,
@@ -4201,7 +4201,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 16.100475796322275,
-       "length_m": 15.610000000000001,
+       "length_m": 15.61,
        "method": "E",
        "section_mm2": 16.0,
        "pe_mm2": 16.0,
@@ -4273,7 +4273,7 @@
     "id": "voltage-drop",
     "version": "1.0.0"
    },
-   "revision": "89ca91fa6f218e6db8a164d7278c1cb32e856385bd3677b95b0fefd24625702c",
+   "revision": "7f9ba04cb3d6feac3bc9a4bae9b7e9d0c80fed2b9d045f130c15426d803653dc",
    "outputs": [
     {
      "name": "voltage_drop.circuits",
@@ -4594,7 +4594,7 @@
        "circuit": "03-W02",
        "phases": 3,
        "ib_a": 31.000670769855592,
-       "length_m": 31.55,
+       "length_m": 31.549999999999997,
        "section_mm2": 25.0,
        "power_factor": 1.0,
        "drop_v": 2.4425086083157894,
@@ -5626,11 +5626,11 @@
        "circuit": "11-W03",
        "phases": 3,
        "ib_a": 16.100475796322275,
-       "length_m": 15.610000000000001,
+       "length_m": 15.61,
        "section_mm2": 16.0,
        "power_factor": 1.0,
-       "drop_v": 0.9989859567422368,
-       "drop_pct": 0.2628910412479571,
+       "drop_v": 0.9989859567422367,
+       "drop_pct": 0.26289104124795704,
        "limit_pct": 3,
        "complies": true
       },

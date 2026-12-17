@@ -9,16 +9,17 @@ import json, sys
 
 PR, LV = sys.argv[1], sys.argv[2]
 T = LV + "/knowledge/standards/aea-90364/tables/"
-amp = next(g for g in json.load(open(T + "771-16-III-admissible-current.json", encoding="utf-8"))["grids"] if g["name"] == "pvc_b2ce_aluminium")
+AMP = {g["name"]: g for g in json.load(open(T + "771-16-III-admissible-current.json", encoding="utf-8"))["grids"]}
 air = {r[0]: r for r in json.load(open(T + "771-16-IV-grouping-air.json", encoding="utf-8"))["grids"][0]["rows"]}
 cond = {r[0]: r[2] for r in json.load(open(T + "771-16-II-b-grouping-conduit.json", encoding="utf-8"))["grids"][0]["rows"]}
 rules = json.load(open(T + "771-16-method-rules.json", encoding="utf-8"))
 SOLAR = 0.85   # 771-16-method-rules.json "solar_radiation"
 B = PR + "/04_calculo-bt/.lvharness/build/"
-res = {f["circuit"]: f for f in json.load(open(B + "feeder-sizing/results.json", encoding="utf-8"))["feeders"]}
-inp = {f["circuit"]: f for f in json.load(open(PR + "/04_calculo-bt/inputs/feeder-sizing.json", encoding="utf-8"))["feeders"]}
+RC = json.load(open(PR + "/03_datos/resultados-circuitos-v6.json", encoding="utf-8"))   # E-125
+res = {f["circuit"]: f for f in RC["feeders"]}
+inp = {f["circuit"]: f for f in RC["inputs"]}
 MIN = 16.0   # aluminium minimum (harness result "minimum_mm2")
-col = lambda m, ph: amp["columns"].index(f"{m}_{'3x' if ph == 3 else '2x'}")
+col = lambda m, ph: amp["columns"].index(f"{m}_{'3x' if ph == 3 else '2x'}")   # amp: grid of the circuit material
 
 
 def ladder(n):
@@ -33,7 +34,7 @@ def conduit(n, ph):
 
 out, changes = [], []
 for cid, f in res.items():
-    ph = f["phases"]; In = f["protection_in_a"]; sun = SOLAR if inp[cid].get("sun_exposed") else 1.0
+    amp = AMP["pvc_b2ce_" + f["material"]]; ph = f["phases"]; In = f["protection_in_a"]; sun = SOLAR if inp[cid].get("sun_exposed") else 1.0
     segs = []
     for s in inp[cid]["route"]:
         if s["kind"].startswith("tray"):
@@ -43,7 +44,7 @@ for cid, f in res.items():
     best = None
     for row in amp["rows"]:
         S = row[0]
-        if S < max(MIN, f["minimum_mm2"]): continue
+        if S < f["minimum_mm2"]: continue
         iz = min(row[col(m, ph)] * k * sun for m, k, _ in segs)
         if iz >= In:
             best = (S, iz); break

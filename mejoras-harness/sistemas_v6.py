@@ -10,7 +10,8 @@ import json, sys, ezdxf
 from ezdxf.fonts import fonts
 
 PR = sys.argv[1]; D = PR + "/02_planos/"; DAT = PR + "/03_datos/"
-font = fonts.make_font("arial.ttf", 1.0); H = 0.4; ANNO = "291-E-ANNO-IDEN"
+font = fonts.make_font("arialnb.ttf", 1.0); H = 0.15;   # E-130: as the user sample multileader
+ANNO = "291-E-ANNO-IDEN"
 COL = [1, 3, 8, 6, 22, 30, 5, 40, 150, 210, 4]
 tab = json.load(open(DAT + "tableros-TS-CDM.json", encoding="utf-8"))["tableros"]
 can = json.load(open(DAT + "canalizaciones-v6.json", encoding="utf-8"))
