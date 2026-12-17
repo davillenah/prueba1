@@ -1,0 +1,27 @@
+# Archivos basura: no se suben (pedido del usuario 2026-12-17, E-133)
+# Respaldos automáticos de CAD y otros programas
+*.bak
+*.BAK
+*.sv$
+*.ac$
+*.old
+*.tmp
+*.temp
+~*.tmp
+# Bloqueos (AutoCAD .dwl/.dwl2, Open CAD Studio .ocs.lock, LibreOffice .~lock)
+*.lock
+*.dwl
+*.dwl2
+.~lock*
+# Archivos con $ (bloqueos de Office ~$..., temporales de CAD)
+*$*
+# Python
+__pycache__/
+*.pyc
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Librería CAD de fabricante descomprimida (el .rar va por LFS)
+Libreria CAD 2021/

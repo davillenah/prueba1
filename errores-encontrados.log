@@ -1204,3 +1204,26 @@ Para mejorar el harness:
   Margen menor: E/J12, E/J11, E/J9 y A/E11 al 90 % (360,6/400 A).
   Solo carga HVAC: si el cliente tiene otras cargas en estas blindobarras hay que sumarlas.
   Mejora para el harness: verificación automática de carga por fuente (Ib y suma de In) como prueba de entrega.
+
+[2026-12-17] E-132 - Repositorio git + LFS del proyecto: verificación y recuperación
+  El usuario creó un repositorio git con LFS (remoto github davillenah/prueba1, rama main; LFS para *.pdf *.dwg *.dxf *.png).
+  Verificado antes del borrado: 321 archivos en LFS, ninguno quedó como puntero en la carpeta, git lfs fsck OK, DXF legibles.
+  El .git se borró por error y se volvió a copiar uno vacío (solo config y HEAD, sin commits ni objetos LFS).
+  Recuperado sin tocar archivos de trabajo: git fetch origin (main = d769d17), git reset --mixed origin/main (solo índice),
+  git lfs install --local (hooks pre-push, post-checkout, post-commit, post-merge), git lfs fetch origin main.
+  Resultado: 4 commits presentes, 321 objetos LFS descargados, git lfs fsck OK, carpeta idéntica al último commit.
+  Comprobación funcional: 25 DXF de 02_planos legibles (planos de planta con sus multileaders: CANALIZACIONES 57,
+  BANDEJAS 52, TERRAZA 45, TABLEROS 11, SISTEMAS-TM 11, SISTEMAS-TM-TERRAZA 11) y todos los scripts *_v6.py compilan.
+  Observaciones: "Libreria CAD 2021.rar" (80 MB) está en git normal, no en LFS (GitHub avisa desde 50 MB, rechaza desde
+  100 MB); *.xlsx y *.rar no están en .gitattributes; mejoras-harness/__pycache__/ sin .gitignore; el commit 2f58303 incluyó
+  01_entrada/planos-cliente/Planta Electrica.bak. Sin commits ni push por Claude.
+
+[2026-12-17] E-133 - Git: no subir archivos basura (pedido del usuario)
+  Nuevo .gitignore: *.bak/*.BAK, *.sv$, *.ac$, *.old, *.tmp, *.temp, bloqueos (*.lock incl. .ocs.lock, *.dwl, *.dwl2,
+  .~lock*), todo archivo con $ (bloqueos de Office ~$...), __pycache__/ y *.pyc, Thumbs.db, desktop.ini, .DS_Store.
+  Quitados del repositorio (git rm --cached, siguen en disco) los 14 .bak que estaban versionados
+  (planos-cliente/Planta Electrica.bak, 02_planos/*.bak y 99_archivo/respaldos/*.bak).
+  .gitattributes: *.rar, *.zip y *.xlsx pasan a LFS; "Libreria CAD 2021.rar" (80 MB) y listado-de-cables.xlsx re-agregados
+  como LFS en el índice. El .rar viejo sigue en el historial como archivo normal (los commits ya subidos no se reescriben).
+  Cambios en el índice, sin commit ni push. Sin seguimiento: "Libreria CAD 2021/" y "06 - Accesorios/" (descompresión del .rar).
+  E-133b: por pedido del usuario se ignora también la carpeta "Libreria CAD 2021/" (.gitignore); commit y push a origin/main.
