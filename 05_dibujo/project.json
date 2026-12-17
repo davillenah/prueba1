@@ -1,0 +1,14 @@
+{
+ "id": "es-ford-cdm-logistica-hvac",
+ "discipline": "drawing",
+ "system_type": "industrial",
+ "modules": [
+  "design-basis",
+  "single-line-diagram"
+ ],
+ "publish": {},
+ "synthetic_data": false,
+ "imports": [
+  "imports/low-voltage.json"
+ ]
+}

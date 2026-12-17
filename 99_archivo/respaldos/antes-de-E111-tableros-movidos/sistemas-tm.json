@@ -1,0 +1,177 @@
+{
+ "nota": "Colores por archivo TM para revisar la organización. Fuente: DWG TM del 16-12 y archivos .xml de TM.",
+ "grupos": [
+  {
+   "archivo_tm": "CDM_HVAC_A5-B7",
+   "color_aci": 1,
+   "capa": "TM-CDM_HVAC_A5-B7",
+   "tm": "TM: 3 x RXYQ50THY1 + 6 FXVQ500NY16",
+   "nota": "DWG: faltan 1 UE (3 modulos) y 2 UI",
+   "sistemas_dwg": 2,
+   "plataformas": [
+    [
+     6611.93,
+     -1872.14,
+     6614.43,
+     -1865.2
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM_HVAC_H7-J9",
+   "color_aci": 3,
+   "capa": "TM-CDM_HVAC_H7-J9",
+   "tm": "TM: 3 x RXYQ50THY1 + 6 FXVQ500NY16",
+   "nota": "DWG: coincide",
+   "sistemas_dwg": 3,
+   "plataformas": [
+    [
+     6719.54,
+     -1842.9,
+     6724.02,
+     -1832.94
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM_HVAC_G15-J15,5",
+   "color_aci": 5,
+   "capa": "TM-CDM_HVAC_G15-J15,5",
+   "tm": "TM: 2 x RXYQ46THY1 + 4 FXVQ500NY16",
+   "nota": "DWG: coincide (solo grupo derecho J/14,4)",
+   "sistemas_dwg": 2,
+   "plataformas": [
+    [
+     6721.18,
+     -1754.89,
+     6724.02,
+     -1746.77
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "POR DETERMINAR (E14,2)",
+   "color_aci": 8,
+   "capa": "TM-POR_DETERMINAR_E14,2_",
+   "tm": "Sin archivo TM: 2 sistemas y 4 UI en DWG",
+   "nota": "",
+   "sistemas_dwg": 2,
+   "plataformas": [
+    [
+     6667.92,
+     -1755.85,
+     6675.92,
+     -1753.35
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM_HVAC_A11",
+   "color_aci": 30,
+   "capa": "TM-CDM_HVAC_A11",
+   "tm": "TM: RXYQ50THY1 + RXYQ26THY1 + 3 FXVQ500NY16",
+   "nota": "DWG: faltan 1 UI y el RXYQ26THY1 (3 modulos)",
+   "sistemas_dwg": 1,
+   "plataformas": [
+    [
+     6611.83,
+     -1785.54,
+     6614.33,
+     -1777.46
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM_HVAC_A12-B12,5",
+   "color_aci": 6,
+   "capa": "TM-CDM_HVAC_A12-B12,5",
+   "tm": "TM: 3 x RXYQ46THY1 + 6 FXVQ500NY16",
+   "nota": "4 UI en A/11,6 y 2 UI en A/10,8; 1 de las 4 UE es de A9,5-B10,5",
+   "sistemas_dwg": 4,
+   "plataformas": [
+    [
+     6611.83,
+     -1797.66,
+     6614.33,
+     -1789.58
+    ],
+    [
+     6611.83,
+     -1806.8,
+     6614.53,
+     -1801.99
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM_HVAC_A9,5-B10,5 (archivo xCDM_...)",
+   "color_aci": 22,
+   "capa": "TM-CDM_HVAC_A9,5-B10,5_archivo_xCDM__",
+   "tm": "TM: 3 x RXYQ46THY1 + 6 FXVQ500NY16",
+   "nota": "4 UI en A/10,0 y 2 UI en A/10,8",
+   "sistemas_dwg": 2,
+   "plataformas": [
+    [
+     6611.83,
+     -1820.58,
+     6614.53,
+     -1812.76
+    ],
+    [
+     6611.83,
+     -1810.07,
+     6614.53,
+     -1806.8
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "CDM-HVAC_Cortina_de_Aire",
+   "color_aci": 4,
+   "capa": "TM-CDM-HVAC_Cortina_de_Aire",
+   "tm": "TM (dxf _C, 04-12): RXYQ24THY1 + 2 FXMQ250PVM",
+   "nota": "DWG: coincide",
+   "sistemas_dwg": 1,
+   "plataformas": [
+    [
+     6721.3,
+     -1780.6,
+     6723.3,
+     -1777.2
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "POR DETERMINAR (F12,2)",
+   "color_aci": 8,
+   "capa": "TM-POR_DETERMINAR_F12,2_",
+   "tm": "Sin archivo TM: 3 sistemas y 6 UI en DWG",
+   "nota": "",
+   "sistemas_dwg": 3,
+   "plataformas": [
+    [
+     6681.92,
+     -1786.9,
+     6689.92,
+     -1783.35
+    ]
+   ]
+  },
+  {
+   "archivo_tm": "POR DETERMINAR (H11)",
+   "color_aci": 8,
+   "capa": "TM-POR_DETERMINAR_H11_",
+   "tm": "Sin archivo TM: 3 sistemas y 6 UI en DWG",
+   "nota": "",
+   "sistemas_dwg": 3,
+   "plataformas": [
+    [
+     6701.92,
+     -1804.2,
+     6709.92,
+     -1800.84
+    ]
+   ]
+  }
+ ]
+}

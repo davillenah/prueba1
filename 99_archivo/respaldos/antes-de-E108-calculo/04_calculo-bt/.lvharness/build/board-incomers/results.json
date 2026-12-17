@@ -1,0 +1,107 @@
+{
+ "incomers": [
+  {
+   "circuit": "TS-CDM-01",
+   "section_type": "sectional",
+   "board": "TS-CDM-01",
+   "kind": "power",
+   "phases": 3,
+   "ib_a": 234.40117060536076,
+   "length_m": 15.5,
+   "method": "E",
+   "section_mm2": 240.0,
+   "iz_a": 287.0,
+   "base_ampacity_a": 287,
+   "minimum_mm2": 16.0,
+   "minimum_set_by": "aluminium",
+   "bound_by": "ampacity",
+   "parallel": 1,
+   "material": "aluminium",
+   "insulation": "PVC",
+   "pe_mm2": 120.0,
+   "neutral_mm2": 120.0,
+   "third_harmonic_pct": 0,
+   "harmonic_factor": 1.0,
+   "harmonic_applied_to": "line",
+   "neutral_current_a": 0.0,
+   "r_ohm_km": 0.1501875,
+   "x_ohm_km": 0.08,
+   "protection_in_a": 250,
+   "drop_limit_pct": 1,
+   "overload": {
+    "ib_le_in": true,
+    "in_le_iz": true,
+    "i2_le_limit": true
+   },
+   "factors": {
+    "class": 1.0,
+    "temperature": 1.0,
+    "grouping": 1.0,
+    "soil": 1.0
+   }
+  },
+  {
+   "circuit": "TS-CDM-05",
+   "section_type": "sectional",
+   "board": "TS-CDM-05",
+   "kind": "power",
+   "phases": 3,
+   "ib_a": 288.79972070553276,
+   "length_m": 14.6,
+   "method": "E",
+   "section_mm2": 300.0,
+   "iz_a": 331.0,
+   "base_ampacity_a": 331,
+   "minimum_mm2": 16.0,
+   "minimum_set_by": "aluminium",
+   "bound_by": "ampacity",
+   "parallel": 1,
+   "material": "aluminium",
+   "insulation": "PVC",
+   "pe_mm2": 150.0,
+   "neutral_mm2": 150.0,
+   "third_harmonic_pct": 0,
+   "harmonic_factor": 1.0,
+   "harmonic_applied_to": "line",
+   "neutral_current_a": 0.0,
+   "r_ohm_km": 0.12015,
+   "x_ohm_km": 0.08,
+   "protection_in_a": 320,
+   "drop_limit_pct": 1,
+   "overload": {
+    "ib_le_in": true,
+    "in_le_iz": true,
+    "i2_le_limit": true
+   },
+   "factors": {
+    "class": 1.0,
+    "temperature": 1.0,
+    "grouping": 1.0,
+    "soil": 1.0
+   }
+  }
+ ],
+ "norm": [
+  {
+   "id": "771-16-method-rules",
+   "title": "Installation method rules for ampacity and grouping",
+   "clause": "771.16",
+   "pages": [],
+   "status": "pending review"
+  },
+  {
+   "id": "771-13-minimum-sections",
+   "title": "Minimum conductor sections",
+   "clause": "771.13, Table 771.13.I",
+   "pages": [],
+   "status": "pending review"
+  },
+  {
+   "id": "771-19-voltage-drop-data",
+   "title": "Unit voltage drop, drop limits and starting data",
+   "clause": "771.19, Table 771.19.IV",
+   "pages": [],
+   "status": "pending review"
+  }
+ ]
+}

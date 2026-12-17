@@ -1,0 +1,33 @@
+{
+ "identity": {
+  "client": "Ford Argentina",
+  "site": "CDM Logística - Planta Pacheco",
+  "locality": "General Pacheco, Buenos Aires"
+ },
+ "supply": {
+  "nominal_voltage_v": 380,
+  "phase_voltage_v": 220,
+  "frequency_hz": 50,
+  "phases": 3,
+  "earthing_system": "TN-S",
+  "short_circuit_ka": 6,
+  "short_circuit_origin": "sin dato del suministro: se toma el poder de corte de los interruptores del tablero modelo TS-HVAC-CDM-01 (MCB 6 kA); a confirmar"
+ },
+ "conditions": {
+  "ambient_temp_c": 40,
+  "soil_temp_c": 25,
+  "soil_resistivity_km_w": 1.0
+ },
+ "criteria": {
+  "vd_sectional_pct": 1,
+  "vd_lighting_sockets_pct": 3,
+  "vd_motors_pct": 5,
+  "conductor_material": "aluminium",
+  "insulation": "PVC",
+  "min_section_lighting_mm2": 1.5,
+  "min_section_sockets_mm2": 2.5,
+  "rcd_sensitivity_ma": 30,
+  "board_spare_pct": 20,
+  "raceway_fill_max_pct": 40
+ }
+}

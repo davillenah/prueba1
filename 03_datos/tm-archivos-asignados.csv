@@ -1,0 +1,46 @@
+sistema;nombre_original;nombre_nuevo
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7.vrv;CDM_HVAC_A5-B7_asignado.vrv
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7.xml;CDM_HVAC_A5-B7_asignado.xml
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 1_Piping_0_E.dxf;CDM_HVAC_A5-B7_Out 1_Piping_0_E_asignado.dxf
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 1_Wiring_0_E.dxf;CDM_HVAC_A5-B7_Out 1_Wiring_0_E_asignado.dxf
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 2_Piping_0_E.dxf;CDM_HVAC_A5-B7_Out 2_Piping_0_E_asignado.dxf
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 2_Wiring_0_E.dxf;CDM_HVAC_A5-B7_Out 2_Wiring_0_E_asignado.dxf
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 3_Piping_0_E.dxf;CDM_HVAC_A5-B7_Out 3_Piping_0_E_asignado.dxf
+CDM_HVAC_A5-B7;CDM_HVAC_A5-B7_Out 3_Wiring_0_E.dxf;CDM_HVAC_A5-B7_Out 3_Wiring_0_E_asignado.dxf
+CDM_HVAC_A5-B7;xCDM_HVAC_A15-B7.docx;xCDM_HVAC_A15-B7_asignado.docx
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9.vrv;CDM_HVAC_H7-J9_asignado.vrv
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9.xml;CDM_HVAC_H7-J9_asignado.xml
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 1_Piping_0_A.dxf;CDM_HVAC_H7-J9_Out 1_Piping_0_A_asignado.dxf
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 1_Wiring_0_A.dxf;CDM_HVAC_H7-J9_Out 1_Wiring_0_A_asignado.dxf
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 2_Piping_0_A.dxf;CDM_HVAC_H7-J9_Out 2_Piping_0_A_asignado.dxf
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 2_Wiring_0_A.dxf;CDM_HVAC_H7-J9_Out 2_Wiring_0_A_asignado.dxf
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 3_Piping_0_A.dxf;CDM_HVAC_H7-J9_Out 3_Piping_0_A_asignado.dxf
+CDM_HVAC_H7-J9;CDM_HVAC_H7-J9_Out 3_Wiring_0_A.dxf;CDM_HVAC_H7-J9_Out 3_Wiring_0_A_asignado.dxf
+CDM_HVAC_A11;CDM_HVAC_A11.docx;CDM_HVAC_A11_asignado.docx
+CDM_HVAC_A11;CDM_HVAC_A11.vrv;CDM_HVAC_A11_asignado.vrv
+CDM_HVAC_A11;CDM_HVAC_A11.xml;CDM_HVAC_A11_asignado.xml
+CDM_HVAC_A11;CDM_HVAC_A11_Out 1_Piping_0.dxf;CDM_HVAC_A11_Out 1_Piping_0_asignado.dxf
+CDM_HVAC_A11;CDM_HVAC_A11_Out 1_Wiring_0.dxf;CDM_HVAC_A11_Out 1_Wiring_0_asignado.dxf
+CDM_HVAC_A11;CDM_HVAC_A11_Out 2_Piping_0.dxf;CDM_HVAC_A11_Out 2_Piping_0_asignado.dxf
+CDM_HVAC_A11;CDM_HVAC_A11_Out 2_Wiring_0.dxf;CDM_HVAC_A11_Out 2_Wiring_0_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5.docx;CDM_HVAC_A12-B12,5_asignado.docx
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5.vrv;CDM_HVAC_A12-B12,5_asignado.vrv
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 1_Piping.dxf;CDM_HVAC_A12-B12,5_Out 1_Piping_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 1_Wiring_0.dxf;CDM_HVAC_A12-B12,5_Out 1_Wiring_0_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 2_Piping.dxf;CDM_HVAC_A12-B12,5_Out 2_Piping_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 2_Wiring_0.dxf;CDM_HVAC_A12-B12,5_Out 2_Wiring_0_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 3_Piping_0.dxf;CDM_HVAC_A12-B12,5_Out 3_Piping_0_asignado.dxf
+CDM_HVAC_A12-B12,5;CDM_HVAC_A12-B12,5_Out 3_Wiring_0.dxf;CDM_HVAC_A12-B12,5_Out 3_Wiring_0_asignado.dxf
+CDM_HVAC_A9,5-B10,5;xCDM_HVAC_A9,5-B10,5.vrv;xCDM_HVAC_A9,5-B10,5_asignado.vrv
+CDM_HVAC_A9,5-B10,5;xCDM_HVAC_A9,5-B10,5.xml;xCDM_HVAC_A9,5-B10,5_asignado.xml
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5.odt;CDM_HVAC_G15-J15,5_asignado.odt
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5.vrv;CDM_HVAC_G15-J15,5_asignado.vrv
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5.xlsx;CDM_HVAC_G15-J15,5_asignado.xlsx
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5.xml;CDM_HVAC_G15-J15,5_asignado.xml
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5_Out 1_Piping_0.dxf;CDM_HVAC_G15-J15,5_Out 1_Piping_0_asignado.dxf
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5_Out 1_Wiring_0.dxf;CDM_HVAC_G15-J15,5_Out 1_Wiring_0_asignado.dxf
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5_Out 2_Piping_0.dxf;CDM_HVAC_G15-J15,5_Out 2_Piping_0_asignado.dxf
+CDM_HVAC_G15-J15,5;CDM_HVAC_G15-J15,5_Out 2_Wiring_0.dxf;CDM_HVAC_G15-J15,5_Out 2_Wiring_0_asignado.dxf
+CDM-HVAC_Cortina_de_Aire;CDM-HVAC_Cortina_de_Aire_Out 1_Piping_0_C.dxf;CDM-HVAC_Cortina_de_Aire_Out 1_Piping_0_C_asignado.dxf
+CDM-HVAC_Cortina_de_Aire;CDM-HVAC_Cortina_de_Aire_Out 1_Wiring_0_C.dxf;CDM-HVAC_Cortina_de_Aire_Out 1_Wiring_0_C_asignado.dxf
+CDM-HVAC_Cortina_de_Aire;xCortina_de_Aire_CUI-Hr.doc;xCortina_de_Aire_CUI-Hr_asignado.doc

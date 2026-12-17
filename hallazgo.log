@@ -1,0 +1,121 @@
+hallazgo.log
+Proyecto: es-ford-cdm-logistica-hvac
+Fin: registrar qué método sirvió para determinar datos de los planos, para luego pasarlo a Claude como feature de los harness.
+Regla: no se modifica el harness desde aquí.
+
+[2026-12-15] H-001 | Leer DWG sin software de escritorio ni librería
+  Qué pasó: ezdxf no lee DWG. Open CAD Studio sí exporta: OpenCADStudio.exe --export <in.dwg> <out.dxf> y también DXF -> DWG.
+  Por qué sirvió: permite inventariar capas, bloques, textos y entidades sin depender de AutoCAD.
+  Feature para harness: un paso de importación que convierta DWG a DXF con la herramienta instalada y registre la ruta. Hoy el harness no tiene esto.
+
+[2026-12-15] H-002 | Inventario de textos y atributos de bloque para leer unifilares
+  Qué pasó: los textos TEXT/MTEXT dieron los circuitos (W01 a W15), protecciones (C40, C20), cables (PVC Al 16 mm2, 6 mm2) y destinos (UE-x-y, UI#n) del unifilar.
+  Feature para harness: extraer tabla de circuitos desde textos por posición (agrupar por coordenada x), no solo por capa.
+
+[2026-12-15] H-003 | Identificar elementos por color de capa, no por nombre
+  Qué pasó: la blindobarra no tenía capa con nombre "BB". Se halló por color: la capa AA_Mangas_Inyección era azul, pero resultó ser ductos (corrección del usuario). La geometría azul real estaba en PDF_Geometry.
+  Lección: el color no basta. Confirmar con el usuario por imagen antes de usar la capa.
+  Feature para harness: paso "candidatos por color y capa" que genere imagen y espere confirmación.
+
+[2026-12-15] H-004 | Confirmar con imagen antes de decidir
+  Qué pasó: el usuario pidió que los elementos dudosos se muestren como foto (PNG) para que diga qué son. Funcionó: se confirmó que la geometría azul es la blindobarra.
+  Feature para harness: generar PNG de control por grupo de capa con el elemento resaltado, y registrar la respuesta del usuario como dato.
+
+[2026-12-15] H-005 | Datos técnicos desde esquemas del fabricante (carpeta TM)
+  Qué pasó: los esquemas Wiring de cada unidad traen corrientes (31 A 3F, 13,6 A 3F, 5,9 A 1F). El usuario dijo que el dato del fabricante manda.
+  Feature para harness: tabla de equipos con fuente (archivo y capa), y regla "el dato del fabricante gana sobre supuestos".
+
+[2026-12-15] H-006 | Conflicto de fase: FXMQ250PVM
+  Qué pasó: el usuario dijo que todos los equipos son trifásicos. El fabricante indica FXMQ250PVM monofásica (5,9 A 1F). Resuelto: se mantiene monofásica.
+  Feature para harness: validar la fase de cada equipo contra el fabricante y avisar cuando el supuesto del proyecto no coincide.
+
+[2026-12-15] H-007 | Bloques explotados demasiado grandes
+  Qué pasó: al explotar bloques (*U82, *U87, RED450-300, etc.) el plano llegó a 375.944 entidades y 90 MB. Se omitieron los que tenían más de 400 entidades (ver planos/_informe.json).
+  Feature para harness: explotar bloques con tope y decidir si se dibujan como referencia de bloque, no como geometría copiada.
+
+[2026-12-15] H-008 | Ventanas de plano no salen de los layouts
+  Qué pasó: los layouts "PTA GRAL" y "PTA TECHOS" tienen viewports cuyas coordenadas de vista no coinciden con la geometría del modelo. Las ventanas se estimaron por extensión de capas.
+  Feature para harness: leer viewports y mapear coordenadas; si no coinciden, pedir la ventana al usuario con imagen.
+
+[2026-12-15] H-009 | Alineación entre archivos
+  Qué pasó: la planta eléctrica contiene un INSERT del plano HVAC (107-...) en (0, -1000). No pude verificar si el bloque está en las mismas coordenadas del plano HVAC porque su definición viene vacía. La geometría azul de la blindobarra está en coordenadas de la planta eléctrica. Se asume (0,0) en el XREF_Master y hay que verificarlo.
+  Feature para harness: definir un sistema de coordenadas común por proyecto (origen y desplazamiento de cada archivo) y registrarlo.
+
+[2026-12-15] H-010 | XREF con ezdxf
+  Qué pasó: ezdxf tiene doc.add_xref_def(filename, name) y msp.add_blockref(name, punto). Con eso se hace el XREF_Master apuntando a los DWG de cada plano. No verificado todavía en AutoCAD ni en Open CAD Studio.
+  Feature para harness: generar un master por proyecto que referencie cada plano, para editar cada uno por separado.
+
+[2026-12-15] H-011 | Previsualización de control sin texto
+  Qué pasó: las PNG de control (matplotlib) no dibujan TEXT, así que no se ven las etiquetas. Para revisar textos hay que abrir el DWG.
+  Feature para harness: renderizar texto también en la previsualización.
+
+[2026-12-15] H-012 | Solicitud de datos sin pedir decisiones del harness
+  Qué pasó: el usuario indicó que las preguntas que debe responder el harness no se deben hacer al usuario (normativa, temperatura, factores). Se acordó que el usuario solo responde datos de proyecto y confirmaciones visuales.
+  Feature para harness: separar preguntas de proyecto (datos) de preguntas de método (que el harness resuelve con su normativa).
+
+[2026-12-15] H-013 | Centrar referencias con un círculo "centro" en Defpoints
+  Qué pasó: el usuario marcó un círculo de radio 2 en capa Defpoints llamado "centro" en PTA-GRAL y PTA-BLINDOBARRA. Centros leídos: GRAL (6723.92, -1725.65), BLINDOBARRA (6723.89, -1225.6). Ese círculo no aparece como grupo en los DXF exportados; se identifica por su posición y radio.
+  Por qué sirvió: da un punto común sin depender de coordenadas de origen de cada archivo.
+  Feature para harness: convención de centro por proyecto. Cada plano lleva un punto de referencia en Defpoints; el master inserta cada xref con -centro.
+
+[2026-12-15] H-014 | Equipos ubicados en planta por texto del plano
+  Qué pasó: las etiquetas "Out n", "UI_n" e "Ind n" dan la posición de cada unidad; los textos RXYQ/FXVQ/FXMQ dan el modelo, a menos de 8 unidades. Hay 40+ unidades interiores y 22 etiquetas exteriores.
+  Por qué sirvió: no hace falta una lista de equipos del cliente para ubicarlos.
+  Feature para harness: extraer equipos desde textos cercanos (modelo + etiqueta) y dejar el origen de cada dato.
+
+[2026-12-15] H-015 | Tableros preliminares por agrupamiento geográfico
+  Qué pasó: k-means sobre las unidades (k=4) dio TS-CDM-01 a 04. Las exteriores quedan en un solo grupo (TS-CDM-03) y las interiores en los otros tres. El agrupamiento geográfico no respeta sistemas VRV ni datos eléctricos.
+  Feature para harness: agrupar por sistema (unidad exterior y sus interiores), no solo por distancia. Los datos de TM deben asociar cada "Out n" a su sistema.
+
+[2026-12-15] H-016 | TM no asocia sistemas con etiquetas del plano
+  Qué pasó: los archivos de TM usan nombres de zona (A11, A9,5-B10,5, G16-J15,5, H7-J9, CDM-ArCl, Cortina_aire, Climatizacion deposito de motores) y "Out n" por sistema. Las etiquetas del plano usan "Out n" sin zona. No hay tabla que los relacione.
+  Feature para harness: tabla de correspondencia zona de TM -> etiqueta del plano, confirmada por el usuario con imagen.
+
+[2026-12-15] H-017 | Ubicar tableros junto a unidades interiores, fuera de ductos
+  Qué pasó: el primer ubicado de tableros quedó sobre los ductos AA_Mangas_Inyección. Se corrigió: el tablero va junto al grupo de interiores, a 1,5 u o más de cualquier segmento de ducto y de cualquier unidad. Las exteriores se alimentan desde el tablero más cercano con una ruta en L.
+  Feature para harness: regla de ubicación de tableros (cerca de la carga, sin invadir ductos ni equipos, con holgura mínima) y regla de ruta de canalización (desde tablero hasta equipo) como dato de salida.
+
+[2026-12-15] H-018 | Separar plano real de detalles y copias en un DWG
+  Qué pasó: el DWG original traía el plano, copias desplazadas (y +1000) y recuadros de detalle con las mismas etiquetas. Contar etiquetas dio 84 interiores; los reales eran 43. El usuario tuvo que aportar los planos limpios.
+  Feature para harness: distinguir plano real de detalles y copias (dentro del contorno del edificio, y por cuadrícula), y calcular el desplazamiento entre vistas con las líneas de ejes (aquí dx +500, dy 0).
+
+[2026-12-15] H-019 | Autoruteo de bandejas (feature pedido para el harness)
+  Qué pasó: el harness no tiene autoruteo (se buscó en los 15 repos: nada). Se hizo un prototipo en el proyecto: A* sobre rejilla de 0,5 m, paredes (Edges, 10-CIVIL) bloqueadas, ductos AA_Mangas con penalización 6, giros penalizados 1,5, y troncales reutilizadas (costo 0,25) para que salga un árbol y no rutas sueltas. Entradas: tableros, unidades, obstáculos. Salida: polilíneas de bandeja y longitud.
+  Resultado: 5 tableros, 43 interiores, 41 rutas y 302 m de bandeja; 2 rutas fallidas.
+  Feature para harness: módulo de autoruteo con obstáculos por capa, restricciones de altura (NPT del ejemplo: bandeja +2,95, unidad +2,60), relleno de bandeja (raceway-fill) y carga de rutas al plano. Registrar las celdas bloqueadas para que el usuario las revise por imagen.
+
+[2026-12-15] H-020 | El master es solo para ver; la geometría vive en su plano
+  Qué pasó: el usuario dibujó tableros dentro del XREF_Master. Corresponde que el master solo contenga referencias; lo que se dibuje ahí es una idea y se traslada al plano propio (PTA-TABLEROS), convirtiendo coordenadas del master (origen en el centro) a las del plano.
+  Feature para harness: detectar geometría suelta en el master, ofrecer moverla al xref correcto (por capa) y mantener copia de respaldo.
+
+[2026-12-15] H-021 | Asignar cargas a tableros con óvalos dibujados sobre una imagen
+  Qué pasó: el usuario marcó óvalos rojos sobre la imagen del autoruteo para decir qué unidades van a cada tablero. Se convirtieron a coordenadas con los ejes de la imagen y cada unidad se asignó al óvalo que la contiene o al más cercano.
+  Feature para harness: aceptar anotaciones sobre una imagen de control (óvalo = zona) y convertirlas a regiones de asignación. El autoruteo debe reintentar cruzando obstáculos con penalización alta y marcar la ruta para revisión.
+
+[2026-12-15] H-022 | Los recuadros junto al edificio son cortes de la plataforma, no copias
+  Qué pasó: los recuadros de "detalle" que excluí al contar unidades son cortes (Corte C-C) con los equipos en elevación sobre su plataforma. Sirven para ubicar tablero y bandeja en altura. Se verificó el croquis del usuario sobre ese corte con una imagen ampliada.
+  Feature para harness: reconocer cortes (texto "Corte X-X"), tratarlos como vistas de altura y no como posiciones en planta; comprobar choques de tablero, bandeja y cañero en el corte (con holguras mínimas) y devolver imagen.
+
+[2026-12-15] H-023 | Segunda fase del autoruteo: conduits a unidades en otro nivel
+  Qué pasó: se reutilizó el autoruteo para las unidades del techo: A* con costo reducido sobre trazas ya tendidas, de modo que los conduits siguen los troncos de bandeja. Salida en capas separadas (bandeja, cañería interior, conduit exterior, subida).
+  Feature para harness: rutear por niveles (nivel de unidad y subida/bajada), asignar cada carga a su tablero por circuito, y calcular longitud total por capa.
+
+[2026-12-15] H-024 | Punto de conexión de la unidad desde una imagen marcada
+  Qué pasó: el usuario marcó en una imagen de la unidad el punto de alimentación (círculo rojo en el centro). Se identificó la unidad en el plano por su forma (contorno y círculo de manga), se calculó el desplazamiento del punto respecto al círculo azul y se aplicó a todas las unidades iguales.
+  Feature para harness: atributo "punto de conexión" por modelo de unidad, medido respecto al centro del contorno, con giro; usar ese punto (no el texto de la etiqueta) como destino del ruteo.
+
+[2026-12-15] H-025 | Representación y rotulado de canalizaciones
+  Qué pasó: el usuario fijó la forma de dibujar: bandeja = rectángulo (ancho real), tubería = línea, y rotulado con llamada ("BPC 150x50 (NPT +2.95)" + tipo de cable; unidad "UI-n-FX" + NPT). Se unieron los tramos del autoruteo en rectángulos rectos por celdas contiguas.
+  Feature para harness: generar bandejas como rectángulos con el ancho del catálogo, tubería en línea, rotulado automático con anti-solape, y tomar la nomenclatura y NPT de una tabla de proyecto.
+
+[2026-12-15] H-026 | Dos mitades del autoruteo: red y recorrido
+  Qué pasó: cable-routing del harness resuelve el recorrido y el dimensionado sobre una red ya declarada; el prototipo del proyecto resuelve la red (A* en rejilla). Unidas, dieron 66 circuitos ruteados y dimensionados.
+  Feature para harness: un módulo que genere la red (nodos y tramos de bandeja y caño) desde posiciones de cargas, tableros y obstáculos, y entregue el resultado a cable-routing; que simplifique a un nodo por esquina y que lea las cargas del handoff de lighting (posiciones) o de un handoff HVAC.
+
+[2026-12-15] H-027 | Encadenar dibujo y baja tensión por recorridos
+  Qué pasó: los recorridos de cable-routing (tramo, tipo, circuitos que comparten) se convirtieron en el campo route de feeder-sizing; las secciones resultantes volvieron al dibujo para dimensionar bandejas y caños, y raceway-fill las verificó. Convergió en 1 vuelta tras alinear el límite de relleno.
+  Feature para harness: puente automático routes -> feeder-sizing (agrupando y limitando a lo tabulado) y lazo de convergencia dibujo <-> baja tensión; tomar los límites de relleno de la norma; avisar si un tramo supera los circuitos tabulados y proponer dividir la bandeja.
+
+[2026-12-15] H-028 | El camino más corto no es el mejor trazado
+  Qué pasó: el autoruteo A* minimizaba largo y daba lazos y quiebres; el usuario detectó que "no es el recorrido óptimo". El criterio real del proyectista es geométrico: tronco recto bajo la plataforma, paralelo a la fila de unidades, bajadas perpendiculares, pocos quiebres, y asignación por recorrido real.
+  Feature para harness: autoruteo con restricciones de forma (alinear al eje de la plataforma o de la fila, penalizar quiebres de verdad, prohibir lazos), y comparación visual por tablero antes de entregar.

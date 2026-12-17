@@ -1,0 +1,9 @@
+{
+ "warnings": [
+  "input structure $.incomers[0]: unexpected 'protection_in_a'",
+  "input structure $.incomers[0]: unexpected 'protection_type'",
+  "input structure $.incomers[1]: unexpected 'protection_in_a'",
+  "input structure $.incomers[1]: unexpected 'protection_type'"
+ ],
+ "blockers": []
+}

@@ -1,0 +1,3052 @@
+{
+ "nota": "Versión 6 (E-110): tableros v6 y canalizaciones v6. Manda el plano: cantidades y modelos del DWG; cada plataforma es un sistema con su tablero. MCA por modelo de los diagramas de cableado Daikin. Un circuito por módulo exterior y uno por interior. MCB = calibre siguiente a 1,25 x MCA; LBS a pie de máquina en todas las unidades, In LBS >= In MCB. Largo = bandeja + bajada/montante + caño + 2 m por extremo.",
+ "circuitos": [
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W01",
+   "unidad": "UE-01a",
+   "descripcion": "UE-01a RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.3,
+   "diferencial": {
+    "id": "01-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W02",
+   "unidad": "UE-01b",
+   "descripcion": "UE-01b RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 25.6,
+   "diferencial": {
+    "id": "01-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W03",
+   "unidad": "UE-01c",
+   "descripcion": "UE-01c RXYQ18TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 26.9,
+   "diferencial": {
+    "id": "01-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W04",
+   "unidad": "UE-02a",
+   "descripcion": "UE-02a RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 22.1,
+   "diferencial": {
+    "id": "01-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W05",
+   "unidad": "UE-02b",
+   "descripcion": "UE-02b RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 23.4,
+   "diferencial": {
+    "id": "01-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W06",
+   "unidad": "UE-02c",
+   "descripcion": "UE-02c RXYQ18TY1 (RXYQ50THY1, A/6,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.8,
+   "diferencial": {
+    "id": "01-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W07",
+   "unidad": "UI-01",
+   "descripcion": "UI-01 UI_1 FXVQ500NY16 (A/6,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.6,
+   "diferencial": {
+    "id": "01-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W07",
+     "01-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W08",
+   "unidad": "UI-02",
+   "descripcion": "UI-02 UI_2 FXVQ500NY16 (A/6,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.2,
+   "diferencial": {
+    "id": "01-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W07",
+     "01-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W09",
+   "unidad": "UI-03",
+   "descripcion": "UI-03 UI_3 FXVQ500NY16 (A/6,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 8.1,
+   "diferencial": {
+    "id": "01-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W09",
+     "01-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W10",
+   "unidad": "UI-04",
+   "descripcion": "UI-04 UI_4 FXVQ500NY16 (A/6,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.7,
+   "diferencial": {
+    "id": "01-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W09",
+     "01-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W01",
+   "unidad": "UE-03a",
+   "descripcion": "UE-03a RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 21.1,
+   "diferencial": {
+    "id": "02-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W02",
+   "unidad": "UE-03b",
+   "descripcion": "UE-03b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.7,
+   "diferencial": {
+    "id": "02-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W03",
+   "unidad": "UE-03c",
+   "descripcion": "UE-03c RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.7,
+   "diferencial": {
+    "id": "02-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W04",
+   "unidad": "UE-04a",
+   "descripcion": "UE-04a RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 22.2,
+   "diferencial": {
+    "id": "02-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W05",
+   "unidad": "UE-04b",
+   "descripcion": "UE-04b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 20.9,
+   "diferencial": {
+    "id": "02-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W06",
+   "unidad": "UE-04c",
+   "descripcion": "UE-04c RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.5,
+   "diferencial": {
+    "id": "02-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W07",
+   "unidad": "UE-05a",
+   "descripcion": "UE-05a RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.3,
+   "diferencial": {
+    "id": "02-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W08",
+   "unidad": "UE-05b",
+   "descripcion": "UE-05b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 16.9,
+   "diferencial": {
+    "id": "02-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W09",
+   "unidad": "UE-05c",
+   "descripcion": "UE-05c RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 15.6,
+   "diferencial": {
+    "id": "02-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W10",
+   "unidad": "UI-05",
+   "descripcion": "UI-05 UI_1 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 7.9,
+   "diferencial": {
+    "id": "02-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W10",
+     "02-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W11",
+   "unidad": "UI-06",
+   "descripcion": "UI-06 UI_2 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.8,
+   "diferencial": {
+    "id": "02-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W10",
+     "02-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W12",
+   "unidad": "UI-07",
+   "descripcion": "UI-07 Ind 6 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 12.8,
+   "diferencial": {
+    "id": "02-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W12",
+     "02-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W13",
+   "unidad": "UI-08",
+   "descripcion": "UI-08 UI_4 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 14.8,
+   "diferencial": {
+    "id": "02-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W12",
+     "02-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W14",
+   "unidad": "UI-09",
+   "descripcion": "UI-09 UI_3 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 14.3,
+   "diferencial": {
+    "id": "02-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W14",
+     "02-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W15",
+   "unidad": "UI-10",
+   "descripcion": "UI-10 Ind 5 FXVQ500NY16 (J/8,7)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 12.3,
+   "diferencial": {
+    "id": "02-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W14",
+     "02-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W01",
+   "unidad": "UE-06a",
+   "descripcion": "UE-06a RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 21.8,
+   "diferencial": {
+    "id": "03-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W02",
+   "unidad": "UE-06b",
+   "descripcion": "UE-06b RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 23.1,
+   "diferencial": {
+    "id": "03-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W03",
+   "unidad": "UE-06c",
+   "descripcion": "UE-06c RXYQ18TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.4,
+   "diferencial": {
+    "id": "03-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W04",
+   "unidad": "UE-07a",
+   "descripcion": "UE-07a RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.1,
+   "diferencial": {
+    "id": "03-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W05",
+   "unidad": "UE-07b",
+   "descripcion": "UE-07b RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 25.4,
+   "diferencial": {
+    "id": "03-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W06",
+   "unidad": "UE-07c",
+   "descripcion": "UE-07c RXYQ18TY1 (RXYQ50THY1, E/14,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 26.7,
+   "diferencial": {
+    "id": "03-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W07",
+   "unidad": "UI-11",
+   "descripcion": "UI-11 UI_1 FXVQ500NY16 (E/14,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.5,
+   "diferencial": {
+    "id": "03-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W07",
+     "03-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W08",
+   "unidad": "UI-12",
+   "descripcion": "UI-12 UI_2 FXVQ500NY16 (E/14,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 8.9,
+   "diferencial": {
+    "id": "03-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W07",
+     "03-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W09",
+   "unidad": "UI-13",
+   "descripcion": "UI-13 UI_3 FXVQ500NY16 (E/14,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 7.0,
+   "diferencial": {
+    "id": "03-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W09",
+     "03-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W10",
+   "unidad": "UI-14",
+   "descripcion": "UI-14 UI_4 FXVQ500NY16 (E/14,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.4,
+   "diferencial": {
+    "id": "03-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W09",
+     "03-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W01",
+   "unidad": "UE-08a",
+   "descripcion": "UE-08a RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 17.2,
+   "diferencial": {
+    "id": "04-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W02",
+   "unidad": "UE-08b",
+   "descripcion": "UE-08b RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.5,
+   "diferencial": {
+    "id": "04-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W03",
+   "unidad": "UE-08c",
+   "descripcion": "UE-08c RXYQ18TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.8,
+   "diferencial": {
+    "id": "04-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W04",
+   "unidad": "UE-09a",
+   "descripcion": "UE-09a RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 21.2,
+   "diferencial": {
+    "id": "04-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W05",
+   "unidad": "UE-09b",
+   "descripcion": "UE-09b RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 22.5,
+   "diferencial": {
+    "id": "04-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W06",
+   "unidad": "UE-09c",
+   "descripcion": "UE-09c RXYQ18TY1 (RXYQ50THY1, A/11,6)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 23.8,
+   "diferencial": {
+    "id": "04-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W07",
+   "unidad": "UI-15",
+   "descripcion": "UI-15 UI_1 FXVQ500NY16 (A/11,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.3,
+   "diferencial": {
+    "id": "04-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W07",
+     "04-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W08",
+   "unidad": "UI-16",
+   "descripcion": "UI-16 UI_2 FXVQ500NY16 (A/11,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.9,
+   "diferencial": {
+    "id": "04-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W07",
+     "04-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W09",
+   "unidad": "UI-17",
+   "descripcion": "UI-17 UI_3 FXVQ500NY16 (A/11,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 8.9,
+   "diferencial": {
+    "id": "04-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W09",
+     "04-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W10",
+   "unidad": "UI-18",
+   "descripcion": "UI-18 UI_4 FXVQ500NY16 (A/11,6)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.4,
+   "diferencial": {
+    "id": "04-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W09",
+     "04-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W01",
+   "unidad": "UE-10a",
+   "descripcion": "UE-10a RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 25.9,
+   "diferencial": {
+    "id": "05-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W02",
+   "unidad": "UE-10b",
+   "descripcion": "UE-10b RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 27.3,
+   "diferencial": {
+    "id": "05-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W03",
+   "unidad": "UE-10c",
+   "descripcion": "UE-10c RXYQ18TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 28.6,
+   "diferencial": {
+    "id": "05-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W04",
+   "unidad": "UE-11a",
+   "descripcion": "UE-11a RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 29.9,
+   "diferencial": {
+    "id": "05-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W05",
+   "unidad": "UE-11b",
+   "descripcion": "UE-11b RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 31.3,
+   "diferencial": {
+    "id": "05-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W06",
+   "unidad": "UE-11c",
+   "descripcion": "UE-11c RXYQ18TY1 (RXYQ50THY1, A/10,0)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 32.6,
+   "diferencial": {
+    "id": "05-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W07",
+   "unidad": "UI-19",
+   "descripcion": "UI-19 UI_4 FXVQ500NY16 (A/10,0)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.2,
+   "diferencial": {
+    "id": "05-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W07",
+     "05-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W08",
+   "unidad": "UI-20",
+   "descripcion": "UI-20 UI_3 FXVQ500NY16 (A/10,0)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.8,
+   "diferencial": {
+    "id": "05-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W07",
+     "05-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W09",
+   "unidad": "UI-21",
+   "descripcion": "UI-21 UI_2 FXVQ500NY16 (A/10,0)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 8.7,
+   "diferencial": {
+    "id": "05-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W09",
+     "05-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W10",
+   "unidad": "UI-22",
+   "descripcion": "UI-22 UI_1 FXVQ500NY16 (A/10,0)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.3,
+   "diferencial": {
+    "id": "05-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W09",
+     "05-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "circuito": "06-W01",
+   "unidad": "UE-12a",
+   "descripcion": "UE-12a RXYQ16TY1 (RXYQ50THY1, A/12,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.8,
+   "diferencial": {
+    "id": "06-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "06-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "circuito": "06-W02",
+   "unidad": "UE-12b",
+   "descripcion": "UE-12b RXYQ16TY1 (RXYQ50THY1, A/12,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 26.1,
+   "diferencial": {
+    "id": "06-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "06-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "circuito": "06-W03",
+   "unidad": "UE-12c",
+   "descripcion": "UE-12c RXYQ18TY1 (RXYQ50THY1, A/12,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 27.4,
+   "diferencial": {
+    "id": "06-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "06-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "circuito": "06-W04",
+   "unidad": "UI-23",
+   "descripcion": "UI-23 UI_1 FXVQ500NY16 (A/12,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.5,
+   "diferencial": {
+    "id": "06-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "06-W04",
+     "06-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "circuito": "06-W05",
+   "unidad": "UI-24",
+   "descripcion": "UI-24 UI_2 FXVQ500NY16 (A/12,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.6,
+   "diferencial": {
+    "id": "06-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "06-W04",
+     "06-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W01",
+   "unidad": "UE-13a",
+   "descripcion": "UE-13a RXYQ18TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 17.7,
+   "diferencial": {
+    "id": "07-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W02",
+   "unidad": "UE-13b",
+   "descripcion": "UE-13b RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 16.4,
+   "diferencial": {
+    "id": "07-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W03",
+   "unidad": "UE-13c",
+   "descripcion": "UE-13c RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 15.0,
+   "diferencial": {
+    "id": "07-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W04",
+   "unidad": "UE-14a",
+   "descripcion": "UE-14a RXYQ18TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.9,
+   "diferencial": {
+    "id": "07-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W05",
+   "unidad": "UE-14b",
+   "descripcion": "UE-14b RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.6,
+   "diferencial": {
+    "id": "07-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W06",
+   "unidad": "UE-14c",
+   "descripcion": "UE-14c RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 17.3,
+   "diferencial": {
+    "id": "07-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "07-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W07",
+   "unidad": "UI-25",
+   "descripcion": "UI-25 UI_1 FXVQ500NY16 (J/14,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.6,
+   "diferencial": {
+    "id": "07-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "07-W07",
+     "07-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W08",
+   "unidad": "UI-26",
+   "descripcion": "UI-26 UI_2 FXVQ500NY16 (J/14,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.2,
+   "diferencial": {
+    "id": "07-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "07-W07",
+     "07-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W09",
+   "unidad": "UI-27",
+   "descripcion": "UI-27 UI_3 FXVQ500NY16 (J/14,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 8.6,
+   "diferencial": {
+    "id": "07-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "07-W09",
+     "07-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "circuito": "07-W10",
+   "unidad": "UI-28",
+   "descripcion": "UI-28 UI_4 FXVQ500NY16 (J/14,4)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.3,
+   "diferencial": {
+    "id": "07-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "07-W09",
+     "07-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W01",
+   "unidad": "UE-15a",
+   "descripcion": "UE-15a RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.2,
+   "diferencial": {
+    "id": "08-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W02",
+   "unidad": "UE-15b",
+   "descripcion": "UE-15b RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 20.5,
+   "diferencial": {
+    "id": "08-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W03",
+   "unidad": "UE-15c",
+   "descripcion": "UE-15c RXYQ18TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 21.8,
+   "diferencial": {
+    "id": "08-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W04",
+   "unidad": "UE-16a",
+   "descripcion": "UE-16a RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 23.2,
+   "diferencial": {
+    "id": "08-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W05",
+   "unidad": "UE-16b",
+   "descripcion": "UE-16b RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 24.5,
+   "diferencial": {
+    "id": "08-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W06",
+   "unidad": "UE-16c",
+   "descripcion": "UE-16c RXYQ18TY1 (RXYQ50THY1, A/10,8)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 25.8,
+   "diferencial": {
+    "id": "08-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "08-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W07",
+   "unidad": "UI-29",
+   "descripcion": "UI-29 UI_4 FXVQ500NY16 (A/10,8)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.3,
+   "diferencial": {
+    "id": "08-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "08-W07",
+     "08-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W08",
+   "unidad": "UI-30",
+   "descripcion": "UI-30 UI_3 FXVQ500NY16 (A/10,8)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 7.8,
+   "diferencial": {
+    "id": "08-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "08-W07",
+     "08-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W09",
+   "unidad": "UI-31",
+   "descripcion": "UI-31 UI_2 FXVQ500NY16 (A/10,8)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.8,
+   "diferencial": {
+    "id": "08-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "08-W09",
+     "08-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "circuito": "08-W10",
+   "unidad": "UI-32",
+   "descripcion": "UI-32 UI_1 FXVQ500NY16 (A/10,8)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 11.4,
+   "diferencial": {
+    "id": "08-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "08-W09",
+     "08-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W01",
+   "unidad": "UE-17a",
+   "descripcion": "UE-17a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 23.7,
+   "diferencial": {
+    "id": "09-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W02",
+   "unidad": "UE-17b",
+   "descripcion": "UE-17b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 22.3,
+   "diferencial": {
+    "id": "09-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W03",
+   "unidad": "UE-17c",
+   "descripcion": "UE-17c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 21.0,
+   "diferencial": {
+    "id": "09-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W04",
+   "unidad": "UE-18a",
+   "descripcion": "UE-18a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.7,
+   "diferencial": {
+    "id": "09-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W05",
+   "unidad": "UE-18b",
+   "descripcion": "UE-18b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.3,
+   "diferencial": {
+    "id": "09-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W06",
+   "unidad": "UE-18c",
+   "descripcion": "UE-18c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 17.0,
+   "diferencial": {
+    "id": "09-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W07",
+   "unidad": "UE-19a",
+   "descripcion": "UE-19a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 20.8,
+   "diferencial": {
+    "id": "09-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W08",
+   "unidad": "UE-19b",
+   "descripcion": "UE-19b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.5,
+   "diferencial": {
+    "id": "09-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W09",
+   "unidad": "UE-19c",
+   "descripcion": "UE-19c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.1,
+   "diferencial": {
+    "id": "09-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "09-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W10",
+   "unidad": "UI-33",
+   "descripcion": "UI-33 UI_1 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.7,
+   "diferencial": {
+    "id": "09-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W10",
+     "09-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W11",
+   "unidad": "UI-34",
+   "descripcion": "UI-34 UI_2 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.0,
+   "diferencial": {
+    "id": "09-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W10",
+     "09-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W12",
+   "unidad": "UI-35",
+   "descripcion": "UI-35 UI_3 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 6.1,
+   "diferencial": {
+    "id": "09-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W12",
+     "09-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W13",
+   "unidad": "UI-36",
+   "descripcion": "UI-36 UI_4 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.1,
+   "diferencial": {
+    "id": "09-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W12",
+     "09-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W14",
+   "unidad": "UI-37",
+   "descripcion": "UI-37 UI_5 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.2,
+   "diferencial": {
+    "id": "09-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W14",
+     "09-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "circuito": "09-W15",
+   "unidad": "UI-38",
+   "descripcion": "UI-38 UI_6 FXVQ500NY16 (F/12,2)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.7,
+   "diferencial": {
+    "id": "09-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "09-W14",
+     "09-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W01",
+   "unidad": "UE-20a",
+   "descripcion": "UE-20a RXYQ18TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.0,
+   "diferencial": {
+    "id": "10-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W02",
+   "unidad": "UE-20b",
+   "descripcion": "UE-20b RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 16.7,
+   "diferencial": {
+    "id": "10-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W03",
+   "unidad": "UE-20c",
+   "descripcion": "UE-20c RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 15.4,
+   "diferencial": {
+    "id": "10-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W04",
+   "unidad": "UE-21a",
+   "descripcion": "UE-21a RXYQ18TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 19.5,
+   "diferencial": {
+    "id": "10-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W05",
+   "unidad": "UE-21b",
+   "descripcion": "UE-21b RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 18.1,
+   "diferencial": {
+    "id": "10-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W06",
+   "unidad": "UE-21c",
+   "descripcion": "UE-21c RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 16.8,
+   "diferencial": {
+    "id": "10-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W07",
+   "unidad": "UE-22a",
+   "descripcion": "UE-22a RXYQ18TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 15.5,
+   "diferencial": {
+    "id": "10-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W08",
+   "unidad": "UE-22b",
+   "descripcion": "UE-22b RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 14.1,
+   "diferencial": {
+    "id": "10-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W09",
+   "unidad": "UE-22c",
+   "descripcion": "UE-22c RXYQ16TY1 (RXYQ50THY1, H/11)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "lbs_a": 40,
+   "lbs_polos": 4,
+   "largo_m": 12.8,
+   "diferencial": {
+    "id": "10-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "10-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W10",
+   "unidad": "UI-39",
+   "descripcion": "UI-39 UI_1 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 5.8,
+   "diferencial": {
+    "id": "10-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W10",
+     "10-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W11",
+   "unidad": "UI-40",
+   "descripcion": "UI-40 UI_2 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 7.3,
+   "diferencial": {
+    "id": "10-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W10",
+     "10-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W12",
+   "unidad": "UI-41",
+   "descripcion": "UI-41 UI_3 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 7.5,
+   "diferencial": {
+    "id": "10-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W12",
+     "10-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W13",
+   "unidad": "UI-42",
+   "descripcion": "UI-42 UI_4 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.3,
+   "diferencial": {
+    "id": "10-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W12",
+     "10-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W14",
+   "unidad": "UI-43",
+   "descripcion": "UI-43 UI_5 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 10.9,
+   "diferencial": {
+    "id": "10-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W14",
+     "10-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "circuito": "10-W15",
+   "unidad": "UI-44",
+   "descripcion": "UI-44 UI_6 FXVQ500NY16 (H/11)",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 9.1,
+   "diferencial": {
+    "id": "10-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "10-W14",
+     "10-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "circuito": "11-W01",
+   "unidad": "UE-23a",
+   "descripcion": "UE-23a RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 18.6,
+   "diferencial": {
+    "id": "11-ID01",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "11-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "circuito": "11-W02",
+   "unidad": "UE-23b",
+   "descripcion": "UE-23b RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 17.2,
+   "diferencial": {
+    "id": "11-ID02",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "11-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "circuito": "11-W03",
+   "unidad": "UE-23c",
+   "descripcion": "UE-23c RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 4,
+   "largo_m": 15.9,
+   "diferencial": {
+    "id": "11-ID03",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "11-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "circuito": "11-W04",
+   "unidad": "UI-45",
+   "descripcion": "UI-45 Ind 3 FXMQ250PVM (J/12 (cortina))",
+   "tipo": "interior",
+   "fases": 1,
+   "fase": "R",
+   "ib_a": 5.9,
+   "in_a": 10,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 2,
+   "largo_m": 8.1,
+   "diferencial": {
+    "id": "11-ID04",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "11-W04",
+     "11-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "circuito": "11-W05",
+   "unidad": "UI-46",
+   "descripcion": "UI-46 Ind 1 FXMQ250PVM (J/12 (cortina))",
+   "tipo": "interior",
+   "fases": 1,
+   "fase": "S",
+   "ib_a": 5.9,
+   "in_a": 10,
+   "seccionador": true,
+   "lbs_a": 25,
+   "lbs_polos": 2,
+   "largo_m": 5.9,
+   "diferencial": {
+    "id": "11-ID04",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "11-W04",
+     "11-W05"
+    ]
+   }
+  }
+ ],
+ "balance_y_diferenciales": {
+  "criterio": "Residual current devices of the TS-CDM boards and phase balance (written into 03_datos/circuitos-tableros.json).\n\nOutdoor VRV modules (inverter compressors): one RCD per module, type B, 300 mA, fast (Daikin manuals: high-frequency leakage\nof the inverter, 200-300 mA high-speed protector; 03_datos/investigacion-canalizacion.json). Indoor units: type A, 30 mA,\ntwo consecutive circuits of the same kind per RCD (the single-phase units together, on different phases). RCD rating >= sum of the downstream MCB ratings,\nrounded up to a standard rating. Phase balance per board: three-phase loads add to the three phases, single-phase to their phase.",
+  "tableros": {
+   "TS-CDM-01": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-02": {
+    "fases_a": {
+     "R": 360.6,
+     "S": 360.6,
+     "T": 360.6
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 12,
+    "tipo_B_300mA": 9,
+    "tipo_A_30mA": 3
+   },
+   "TS-CDM-03": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-04": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-05": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-06": {
+    "fases_a": {
+     "R": 120.2,
+     "S": 120.2,
+     "T": 120.2
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 4,
+    "tipo_B_300mA": 3,
+    "tipo_A_30mA": 1
+   },
+   "TS-CDM-07": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-08": {
+    "fases_a": {
+     "R": 240.4,
+     "S": 240.4,
+     "T": 240.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-09": {
+    "fases_a": {
+     "R": 360.6,
+     "S": 360.6,
+     "T": 360.6
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 12,
+    "tipo_B_300mA": 9,
+    "tipo_A_30mA": 3
+   },
+   "TS-CDM-10": {
+    "fases_a": {
+     "R": 360.6,
+     "S": 360.6,
+     "T": 360.6
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 12,
+    "tipo_B_300mA": 9,
+    "tipo_A_30mA": 3
+   },
+   "TS-CDM-11": {
+    "fases_a": {
+     "R": 54.2,
+     "S": 54.2,
+     "T": 48.3
+    },
+    "desbalance_pct": 11.3,
+    "diferenciales": 4,
+    "tipo_B_300mA": 3,
+    "tipo_A_30mA": 1
+   }
+  }
+ }
+}

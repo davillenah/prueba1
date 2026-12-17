@@ -1,0 +1,11 @@
+{
+ "nota": "E-120: códigos de las blindobarras leídos de 01_entrada/planos-cliente/Planta Electrica.dwg (texto como geometría PDF, capa PDF_Geometry, leído en imagen). Coordenadas del cliente = planta del proyecto + (0.03, 500.05). Cada tablero se conecta a la blindobarra donde cae su caja de derivación (03_datos/canalizaciones-v6.json).",
+ "blindobarras": [
+  {"codigo": "L1 A C3 400 A/E5-6", "y_proyecto_m": -1882.43, "x_desde_m": 6613.2, "tableros": ["TS-CDM-01"]},
+  {"codigo": "L1 A C7 400 E/J9",   "y_proyecto_m": -1827.35, "x_desde_m": 6668.3, "x_hasta_m": 6723.0, "tableros": ["TS-CDM-02"]},
+  {"codigo": "L1 A C3 400 B/E10",  "y_proyecto_m": -1818.10, "x_desde_m": 6620.9, "tableros": ["TS-CDM-05"]},
+  {"codigo": "L1 A C5 400 A/E11",  "y_proyecto_m": -1798.80, "x_desde_m": 6613.2, "x_hasta_m": 6669.8, "tableros": ["TS-CDM-04", "TS-CDM-06", "TS-CDM-08"]},
+  {"codigo": "L1 A C6 400 E/J11",  "y_proyecto_m": -1798.80, "x_desde_m": 6670.9, "x_hasta_m": 6723.0, "tableros": ["TS-CDM-10"]},
+  {"codigo": "L1 A C6 400 E/J12",  "y_proyecto_m": -1788.14, "x_desde_m": 6668.3, "x_hasta_m": 6723.0, "tableros": ["TS-CDM-03", "TS-CDM-07", "TS-CDM-09", "TS-CDM-11"]}
+ ]
+}

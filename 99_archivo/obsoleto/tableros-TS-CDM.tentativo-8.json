@@ -1,0 +1,865 @@
+{
+ "note": "Coordenadas de planta.dwg, en metros. Interiores dentro del edificio (43); los recuadros de detalle de los costados se excluyen. Exteriores: etiquetas del techo, convertidas a planta restando 500 en X y 1000 en Y (techo = planta + 500 en X). Un tablero tentativo junto a cada grupo de interiores. Datos ficticios.",
+ "boards": [
+  {
+   "id": "TS-CDM-01",
+   "x": 6610.99,
+   "y": -1869.74,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 3,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6613.49,
+     "y": -1871.44,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6613.94,
+     "y": -1869.87,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6613.94,
+     "y": -1867.9,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-02",
+   "x": 6725.54,
+   "y": -1838.75,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 5,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6720.53,
+     "y": -1841.24,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6720.77,
+     "y": -1834.19,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6720.8,
+     "y": -1836.3,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "Ind 5",
+     "type": "interior",
+     "x": 6723.04,
+     "y": -1842.4,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "Ind 6",
+     "type": "interior",
+     "x": 6720.8,
+     "y": -1839.61,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-03",
+   "x": 6611.12,
+   "y": -1802.22,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 14,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6613.62,
+     "y": -1784.28,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6613.62,
+     "y": -1779.33,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6613.98,
+     "y": -1796.34,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6613.98,
+     "y": -1794.77,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6613.98,
+     "y": -1792.8,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6613.84,
+     "y": -1791.23,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6613.96,
+     "y": -1808.84,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6613.96,
+     "y": -1807.27,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6613.96,
+     "y": -1805.3,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6613.82,
+     "y": -1803.73,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6613.73,
+     "y": -1819.34,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6613.91,
+     "y": -1817.77,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6613.91,
+     "y": -1815.8,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6613.77,
+     "y": -1814.24,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-04",
+   "x": 6700.08,
+   "y": -1802.5,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 6,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6702.58,
+     "y": -1802.05,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6704.15,
+     "y": -1802.05,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6705.72,
+     "y": -1803.66,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6706.11,
+     "y": -1801.89,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_5",
+     "type": "interior",
+     "x": 6707.68,
+     "y": -1801.89,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_6",
+     "type": "interior",
+     "x": 6707.28,
+     "y": -1803.45,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-05",
+   "x": 6680.12,
+   "y": -1785.04,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 6,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6682.62,
+     "y": -1784.59,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6684.19,
+     "y": -1784.59,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6685.76,
+     "y": -1786.17,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6687.33,
+     "y": -1784.34,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_5",
+     "type": "interior",
+     "x": 6688.9,
+     "y": -1786.16,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_6",
+     "type": "interior",
+     "x": 6688.9,
+     "y": -1784.38,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-06",
+   "x": 6719.37,
+   "y": -1778.37,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 2,
+   "models": [
+    "FXMQ250PVM"
+   ],
+   "interior": [
+    {
+     "label": "Ind 1",
+     "type": "interior",
+     "x": 6721.87,
+     "y": -1779.44,
+     "model": "FXMQ250PVM",
+     "model_candidates": [
+      "FXMQ250PVM"
+     ]
+    },
+    {
+     "label": "Ind 3",
+     "type": "interior",
+     "x": 6721.87,
+     "y": -1777.3,
+     "model": "FXMQ250PVM",
+     "model_candidates": [
+      "FXMQ250PVM"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-07",
+   "x": 6676.53,
+   "y": -1727.52,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 4,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6670.49,
+     "y": -1727.52,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6668.9,
+     "y": -1727.52,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6672.46,
+     "y": -1727.52,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_4",
+     "type": "interior",
+     "x": 6674.03,
+     "y": -1727.52,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-08",
+   "x": 6694.89,
+   "y": -1727.51,
+   "phase": "3F",
+   "placeholder": true,
+   "n_interior": 3,
+   "models": [
+    "FXVQ500NY16"
+   ],
+   "interior": [
+    {
+     "label": "UI_2",
+     "type": "interior",
+     "x": 6698.98,
+     "y": -1727.51,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_1",
+     "type": "interior",
+     "x": 6697.39,
+     "y": -1727.51,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    },
+    {
+     "label": "UI_3",
+     "type": "interior",
+     "x": 6700.95,
+     "y": -1727.51,
+     "model": "FXVQ500NY16",
+     "model_candidates": [
+      "FXVQ500NY16"
+     ]
+    }
+   ]
+  }
+ ],
+ "exterior_units": [
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6627.85,
+   "y": -1796.42,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7127.85,
+   "roof_y": -1796.42
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6623.85,
+   "y": -1796.42,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7123.85,
+   "roof_y": -1796.42
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6623.85,
+   "y": -1798.91,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7123.85,
+   "roof_y": -1798.91
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6621.84,
+   "y": -1769.17,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7121.84,
+   "roof_y": -1769.17
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6633.85,
+   "y": -1817.86,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7133.85,
+   "roof_y": -1817.86
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6629.85,
+   "y": -1817.86,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7129.85,
+   "roof_y": -1817.86
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6627.85,
+   "y": -1798.91,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7127.85,
+   "roof_y": -1798.91
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6616.92,
+   "y": -1858.68,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7116.92,
+   "roof_y": -1858.68
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6616.9,
+   "y": -1856.52,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7116.9,
+   "roof_y": -1856.52
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6698.39,
+   "y": -1798.24,
+   "model": "RXYQ50THY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7198.39,
+   "roof_y": -1798.24
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6694.39,
+   "y": -1798.24,
+   "model": "RXYQ50THY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7194.39,
+   "roof_y": -1798.24
+  },
+  {
+   "label": "Out 3",
+   "type": "exterior",
+   "x": 6698.03,
+   "y": -1795.77,
+   "model": "RXYQ50THY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7198.03,
+   "roof_y": -1795.77
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6717.83,
+   "y": -1828.2,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7217.83,
+   "roof_y": -1828.2
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6717.83,
+   "y": -1825.4,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7217.83,
+   "roof_y": -1825.4
+  },
+  {
+   "label": "Out 3",
+   "type": "exterior",
+   "x": 6713.91,
+   "y": -1828.2,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7213.91,
+   "roof_y": -1828.2
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6682.73,
+   "y": -1787.33,
+   "model": "RXYQ16TY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7182.73,
+   "roof_y": -1787.33
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6686.72,
+   "y": -1787.33,
+   "model": "RXYQ50THY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7186.72,
+   "roof_y": -1787.33
+  },
+  {
+   "label": "Out 3",
+   "type": "exterior",
+   "x": 6688.12,
+   "y": -1789.56,
+   "model": "RXYQ50THY1",
+   "model_candidates": [
+    "RXYQ16TY1",
+    "RXYQ18TY1",
+    "RXYQ50THY1"
+   ],
+   "roof_x": 7188.12,
+   "roof_y": -1789.56
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6693.61,
+   "y": -1758.25,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7193.61,
+   "roof_y": -1758.25
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6693.61,
+   "y": -1760.52,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7193.61,
+   "roof_y": -1760.52
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6718.82,
+   "y": -1787.13,
+   "model": "RXYQ24THY1",
+   "model_candidates": [
+    "RXYQ24THY1",
+    "RXYQ8TY1"
+   ],
+   "roof_x": 7218.82,
+   "roof_y": -1787.13
+  },
+  {
+   "label": "Out 1",
+   "type": "exterior",
+   "x": 6687.89,
+   "y": -1758.25,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7187.89,
+   "roof_y": -1758.25
+  },
+  {
+   "label": "Out 2",
+   "type": "exterior",
+   "x": 6687.88,
+   "y": -1760.52,
+   "model": "RXYQ46THY1",
+   "model_candidates": [
+    "RXYQ14TY1",
+    "RXYQ16TY1",
+    "RXYQ46THY1"
+   ],
+   "roof_x": 7187.88,
+   "roof_y": -1760.52
+  }
+ ]
+}

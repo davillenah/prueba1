@@ -1,0 +1,27 @@
+{
+ "project": {
+  "client": "Ford Argentina",
+  "site": "CDM Logística - Planta Pacheco",
+  "locality": "General Pacheco, Buenos Aires"
+ },
+ "sheet": {
+  "format": "A3",
+  "modifications_list": true
+ },
+ "scale_denominator": 50,
+ "units": "mm",
+ "disciplines": [
+  "electrical",
+  "architecture",
+  "diagrams"
+ ],
+ "title_block": {
+  "company": "A completar",
+  "drawn_by": "A completar",
+  "checked_by": "A completar",
+  "approved_by": "A completar",
+  "revision": "A",
+  "status": "Para revisión",
+  "issue_date": "2026-12-15"
+ }
+}

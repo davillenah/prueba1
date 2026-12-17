@@ -1,0 +1,281 @@
+{
+  "topic": "Cable trays: standards, design rules, drawing, fitting geometry",
+  "researched": "2026-12-17",
+  "agent": "A",
+  "entries": [
+    {
+      "id": "A-001",
+      "subject": "IEC 61537 scope",
+      "finding": "Edition 3.0 (2023-01) covers requirements and tests for cable tray and cable ladder systems; excludes conduit, trunking, ducting and current-carrying parts.",
+      "source": {
+        "title": "IEC webstore",
+        "url": "https://webstore.iec.ch/publication/31963",
+        "page_or_clause": "scope"
+      },
+      "status": "from-secondary-source",
+      "notes": "Abstract/TOC only."
+    },
+    {
+      "id": "A-002",
+      "subject": "IEC 61537 structure",
+      "finding": "Clause 6 classification (free base area/perforation, corrosion); clause 10 safe working load (SWL) tests incl. fittings in horizontal plane (10.7); 2023 adds support tests (cantilever, pendant, ceiling C, trapeze).",
+      "source": {
+        "title": "IEC 61537:2023 sample",
+        "url": "https://cdn.standards.iteh.ai/samples/22856/04cbb059c2e942c5aad12edd7c9343da/IEC-61537-2023.pdf",
+        "page_or_clause": "TOC"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-003",
+      "subject": "IEC 61537 test load",
+      "finding": "Samples loaded to SWL, then to 1.7 x SWL with deflection limits (secondary description).",
+      "source": {
+        "title": "OBO Bettermann load values",
+        "url": "https://www.obo-bettermann.com/en-xi/know-how/guide/kts-guide/load-values",
+        "page_or_clause": "page"
+      },
+      "status": "from-secondary-source",
+      "notes": "Verify in standard."
+    },
+    {
+      "id": "A-004",
+      "subject": "EN 61537",
+      "finding": "EN 61537:2007 is the European adoption of IEC 61537:2006.",
+      "source": {
+        "title": "iTeh",
+        "url": "https://standards.iteh.ai/catalog/standards/clc/381982a7-04df-4037-9bd0-7e156a063ee4/en-61537-2007",
+        "page_or_clause": "catalog"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-005",
+      "subject": "NEMA VE 1",
+      "finding": "Metal Cable Tray Systems; has a fittings section (4.5). Manufacturer sheets mark trays per NEMA VE1 / CSA C22.2 No.126.",
+      "source": {
+        "title": "ANSI preview NEMA VE 1-2017",
+        "url": "https://webstore.ansi.org/preview-pages/NEMA/preview_NEMA+VE+1-2017.pdf",
+        "page_or_clause": "TOC"
+      },
+      "status": "from-secondary-source",
+      "notes": "Body text not in preview."
+    },
+    {
+      "id": "A-006",
+      "subject": "NEMA VE 2 installation",
+      "finding": "NEMA lists BI 50016-2024 (VE 2) as active; older editions still cited in specs.",
+      "source": {
+        "title": "NEMA",
+        "url": "https://www.nema.org/Standards/view/Cable-Tray-Installation-Guidelines",
+        "page_or_clause": "page"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-007",
+      "subject": "NEMA span and load classes",
+      "finding": "Span categories 8/12/16/20 ft, load designations A/B/C (20C = 100 lb/ft at 20 ft). VE 2 recommends splices about 1/4 span from a support.",
+      "source": {
+        "title": "Agilix (secondary)",
+        "url": "https://www.goagilix.com/blog/understanding-nema-standards-for-cable-tray-systems/",
+        "page_or_clause": "page"
+      },
+      "status": "from-secondary-source",
+      "notes": "Splice rule from secondary text."
+    },
+    {
+      "id": "A-008",
+      "subject": "Fitting support",
+      "finding": "Atkore drawing shows support within 2 ft max of flat and vertical fittings; ABB notes some fittings allow alternative support positions.",
+      "source": {
+        "title": "Atkore drawing",
+        "url": "https://dam.atkore.com/api/public/content/79a4865e0bc340808131e5c738703912",
+        "page_or_clause": "detail note"
+      },
+      "status": "from-secondary-source",
+      "notes": "Not confirmed as VE 2 clause."
+    },
+    {
+      "id": "A-009",
+      "subject": "NEC 392.22 fill, ladder/ventilated",
+      "finding": "Single conductors 1/0-4/0 AWG: sum of diameters <= tray width, single layer (quoted as 392.22(B)(1)(d) in a forum). Numbering varies by edition.",
+      "source": {
+        "title": "Mike Holt forum / Cooper B-Line manual",
+        "url": "https://forums.mikeholt.com/threads/cable-tray-calculations.149290/latest",
+        "page_or_clause": "392.22"
+      },
+      "status": "from-secondary-source",
+      "notes": "No official NEC text."
+    },
+    {
+      "id": "A-010",
+      "subject": "NEC solid-bottom fill",
+      "finding": "Solid-bottom tray: sum of diameters not over 90 percent of available width (secondary).",
+      "source": {
+        "title": "Cooper B-Line Cable Tray Manual",
+        "url": "https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/A-C/C/cooper-bussman/CTManual.pdf",
+        "page_or_clause": "fill section"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-011",
+      "subject": "NEC 392.80(A) ampacity",
+      "finding": "Multiconductor <=2000 V: 392.80(A)(1); 95 percent factor if covered more than 6 ft with solid covers; single layer with one-diameter spacing uncovered. Single conductors 392.80(A)(2)(a)-(d). B-Line table shows 0.75/0.70 for 600 kcmil+ (unverified).",
+      "source": {
+        "title": "ECmag / Mike Holt",
+        "url": "https://www.ecmag.com/magazine/articles/article-detail/ampacity-calculations-cable-tray-installations-can-be-tricky-part-2",
+        "page_or_clause": "392.80"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-012",
+      "subject": "Bend radius options",
+      "finding": "ABB: horizontal and vertical bend radius 0, 12 in, 24 in or custom; 24 in typical; choice depends on space, cable minimum bend radius, pulling ease, cost.",
+      "source": {
+        "title": "ABB T&B Channel tray",
+        "url": "https://tnb.ca.abb.com/en/pdf-catalogues/cable-tray-systems/tnb-cable-tray/Channel_tray.pdf",
+        "page_or_clause": "fittings text"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-013",
+      "subject": "Legrand Cablofil elbow radii",
+      "finding": "45 and 90 degree horizontal elbow sheets list R = 12, 24, 36 in per width W with dimension columns A-D (meaning not extracted).",
+      "source": {
+        "title": "Legrand Cablofil sheet",
+        "url": "https://media.distributordatasolutions.com/legrand_synd/2025q2/documents/4bfa4172f78c416e9f89fc24a611b971a13f7f6b.pdf",
+        "page_or_clause": "elbow sheet"
+      },
+      "status": "from-secondary-source",
+      "notes": "Tangent length meaning not confirmed."
+    },
+    {
+      "id": "A-014",
+      "subject": "Fitting definitions",
+      "finding": "Horizontal cross joins trays in four directions at 90 deg; reducer joins different widths in same plane; inside vertical elbow turns upward, outside turns downward.",
+      "source": {
+        "title": "ABB T&B Technical information (search excerpt)",
+        "url": "https://tnb.ca.abb.com/en/pdf-catalogues/cable-tray-systems/tnb-cable-tray/Technical_information.pdf",
+        "page_or_clause": "legend"
+      },
+      "status": "from-secondary-source",
+      "notes": "Fetch timed out; snippet only."
+    },
+    {
+      "id": "A-015",
+      "subject": "Revit bend radius",
+      "finding": "Default bend radius equals tray width (inside edges) times a multiplier in type properties; editable per bend. Fitting parameters depend on the family author.",
+      "source": {
+        "title": "Autodesk Revit help",
+        "url": "https://help.autodesk.com/cloudhelp/2023/ENU/Revit-MEPEng/files/GUID-0D2A56DA-534B-4602-9EA2-34373950B8B3.htm",
+        "page_or_clause": "fitting properties"
+      },
+      "status": "from-secondary-source",
+      "notes": "Tee/cross/reducer parameters not found."
+    },
+    {
+      "id": "A-016",
+      "subject": "AutoCAD MEP",
+      "finding": "Fittings inserted automatically when runs are formed, at branches and risers; plan graphic not described.",
+      "source": {
+        "title": "Autodesk help",
+        "url": "https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-MEP/files/GUID-FF460803-026B-4714-8518-D0D61D53FF4B.htm",
+        "page_or_clause": "page"
+      },
+      "status": "from-secondary-source",
+      "notes": ""
+    },
+    {
+      "id": "A-017",
+      "subject": "Plan symbols",
+      "finding": "LANL CAD standard lists symbol E014 'Cable tray with description'; Visio stencil has straight, elbow, reducer, 4-way, drop shapes. Graphics not retrievable as text.",
+      "source": {
+        "title": "LANL engstandards",
+        "url": "https://engstandards.lanl.gov/DM_symbols.shtml",
+        "page_or_clause": "E014"
+      },
+      "status": "from-secondary-source",
+      "notes": "Two-rail vs outline convention NOT confirmed."
+    },
+    {
+      "id": "A-018",
+      "subject": "IEC 60364-5-52",
+      "finding": "Ed 3.1 (2009 + amendment 2024) current. Methods E/F/G for trays; B.52.20/B.52.21 cited as grouping tables for multicore (E) and single-core (F); stacked-tray tables assume at least 300 mm between levels (forum).",
+      "source": {
+        "title": "EUPEN technical data",
+        "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+        "page_or_clause": "B.52.20/21"
+      },
+      "status": "from-secondary-source",
+      "notes": "Numbering disagrees between sources; values not obtained."
+    },
+    {
+      "id": "A-019",
+      "subject": "AEA 90364",
+      "finding": "Text of 771.12 and table 771.16 not found online. A commercial calculator says industrial installs fall under AEA Part 5 ch.52 clause 521.10 (unverified); it uses 0.72 for 9 touching cables and 1.20 x sum of diameters, not normative.",
+      "source": {
+        "title": "servidos.ar calculator",
+        "url": "https://servidos.ar/calculadora-bandeja-portacables",
+        "page_or_clause": "page"
+      },
+      "status": "not-found",
+      "notes": ""
+    },
+    {
+      "id": "A-020",
+      "subject": "IRAM / UNE / BS / AS-NZS",
+      "finding": "No tray-specific equivalents confirmed; not searched in depth.",
+      "source": {
+        "title": "(none)",
+        "url": "",
+        "page_or_clause": ""
+      },
+      "status": "not-found",
+      "notes": "Gap."
+    }
+  ],
+  "failed_searches": [
+    {
+      "query": "full text NEC 392.22/392.80",
+      "why": "Only secondary sources; NEC paywalled."
+    },
+    {
+      "query": "IEC 60364-5-52 tables B.52.20/21 values",
+      "why": "Paywalled."
+    },
+    {
+      "query": "AEA 771.12 / 771.16 text",
+      "why": "Not online; only a commercial calculator."
+    },
+    {
+      "query": "NEMA VE 1 fitting tangent/leg definitions",
+      "why": "Preview has TOC only."
+    },
+    {
+      "query": "plan symbols of ladder tray, elbows, tees, risers (ANSI/IEEE 315, BS, ISO)",
+      "why": "No textual description of graphics."
+    },
+    {
+      "query": "ABB Technical_information.pdf fetch",
+      "why": "Timed out."
+    },
+    {
+      "query": "tee with different branch widths, reducer lengths",
+      "why": "Not found."
+    },
+    {
+      "query": "IRAM, UNE, BS, AS/NZS 3008 tray rules",
+      "why": "Not reached."
+    }
+  ]
+}

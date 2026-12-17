@@ -1,0 +1,677 @@
+{
+ "nota": "Versión 6 (2026-12-17, E-110): manda el plano (el proyecto VRV de TM está desactualizado); cada plataforma es un sistema con su tablero (sus interiores y los exteriores que suben por su montante). Cantidades del DWG: interiores dibujados en cada plataforma, sistemas exteriores según las cañerías de cobre del multileader de cada montante, modelo según el texto del techo. Corrientes MCA de los diagramas de cableado Daikin por modelo, simultaneidad 1,0. LBS a pie de máquina en cada módulo exterior y cada interior (In LBS >= In MCB, MCB = calibre siguiente a 1,25 x MCA). Cargas monofásicas en fases distintas: la fase más cargada suma una.",
+ "tableros": [
+  {
+   "id": "TS-CDM-01",
+   "x_m": 6614.28,
+   "y_m": -1870.92,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "A/6,6",
+   "montante": "A/7",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "existente"
+  },
+  {
+   "id": "TS-CDM-02",
+   "x_m": 6723.87,
+   "y_m": -1834.04,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "J/8,7",
+   "montante": "J/9",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 3,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 360.6,
+   "estado": "existente"
+  },
+  {
+   "id": "TS-CDM-03",
+   "x_m": 6668.073,
+   "y_m": -1753.651,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "E/14,2",
+   "montante": "F/14,2",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-04",
+   "x_m": 6614.031,
+   "y_m": -1789.726,
+   "size_m": [
+    0.6,
+    0.3
+   ],
+   "plataforma": "A/11,6",
+   "montante": "B/11 norte",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-05",
+   "x_m": 6614.231,
+   "y_m": -1820.428,
+   "size_m": [
+    0.6,
+    0.3
+   ],
+   "plataforma": "A/10,0",
+   "montante": "B/10,2",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-06",
+   "x_m": 6614.031,
+   "y_m": -1777.608,
+   "size_m": [
+    0.6,
+    0.3
+   ],
+   "plataforma": "A/12,4",
+   "montante": "A/13",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 1,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 2,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 1,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 1,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 1,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 2,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 120.2,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-07",
+   "x_m": 6721.478,
+   "y_m": -1754.739,
+   "size_m": [
+    0.6,
+    0.3
+   ],
+   "plataforma": "J/14,4",
+   "montante": "J/14,2",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-08",
+   "x_m": 6614.38,
+   "y_m": -1803.04,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "A/10,8",
+   "montante": "B/11 sur",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 2,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 2,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 4,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 240.4,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-09",
+   "x_m": 6684.0,
+   "y_m": -1785.45,
+   "size_m": [
+    0.6,
+    0.3
+   ],
+   "plataforma": "F/12,2",
+   "montante": "G/12,2",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 3,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 360.6,
+   "estado": "posición propuesta (lugar libre de la plataforma)"
+  },
+  {
+   "id": "TS-CDM-10",
+   "x_m": 6702.068,
+   "y_m": -1803.045,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "H/11",
+   "montante": "H/11",
+   "sistemas": [
+    {
+     "modelo": "RXYQ50THY1",
+     "cantidad": 3,
+     "modulos_a": [
+      31,
+      31,
+      31
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mca_a": 13.6
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ50THY1 módulo 1",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 2",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ50THY1 módulo 3",
+     "cantidad": 3,
+     "mcb_a": 40,
+     "lbs_a": 40,
+     "polos": 4
+    },
+    {
+     "equipo": "FXVQ500NY16",
+     "cantidad": 6,
+     "mcb_a": 20,
+     "lbs_a": 25,
+     "polos": 4
+    }
+   ],
+   "ib_a": 360.6,
+   "estado": "ubicado por el usuario"
+  },
+  {
+   "id": "TS-CDM-11",
+   "x_m": 6722.386,
+   "y_m": -1780.303,
+   "size_m": [
+    0.3,
+    0.6
+   ],
+   "plataforma": "J/12 (cortina)",
+   "montante": "J/12,2",
+   "sistemas": [
+    {
+     "modelo": "RXYQ24THY1",
+     "cantidad": 1,
+     "modulos_a": [
+      16.1,
+      16.1,
+      16.1
+     ]
+    }
+   ],
+   "interiores": [
+    {
+     "modelo": "FXMQ250PVM",
+     "cantidad": 2,
+     "mca_a": 5.9
+    }
+   ],
+   "seccionadores_pie_de_maquina": [
+    {
+     "equipo": "RXYQ24THY1 módulo 1",
+     "cantidad": 1,
+     "mcb_a": 25,
+     "lbs_a": 25,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ24THY1 módulo 2",
+     "cantidad": 1,
+     "mcb_a": 25,
+     "lbs_a": 25,
+     "polos": 4
+    },
+    {
+     "equipo": "RXYQ24THY1 módulo 3",
+     "cantidad": 1,
+     "mcb_a": 25,
+     "lbs_a": 25,
+     "polos": 4
+    },
+    {
+     "equipo": "FXMQ250PVM",
+     "cantidad": 2,
+     "mcb_a": 10,
+     "lbs_a": 25,
+     "polos": 2
+    }
+   ],
+   "ib_a": 54.2,
+   "estado": "ubicado por el usuario"
+  }
+ ],
+ "total_ib_a": 2698.6
+}

@@ -1,0 +1,1077 @@
+errores-encontrados.log
+Proyecto: es-ford-cdm-logistica-hvac
+Regla: no se modifica el harness. Cada error encontrado se anota aquí.
+
+[2026-12-15] E-001 | Nombres de archivo con marcadores sin definir
+  Archivos: 107-XXXX-SOXXXXXX-M-PL-001-HVAC_Sistema_Climatizacion.dwg, XXXX-111-SOXXXXXX-E-DU-001_HVAC_Sistema_A7_C9.dwg
+  Problema: "XXXX" y "SOXXXXXX" no tienen un valor definido. No se sabe si son número de proyecto, orden o cliente.
+  Estado: abierto. Pendiente de confirmar la codificación.
+
+[2026-12-15] E-002 | Archivo de respaldo dentro de la carpeta del proyecto
+  Archivo: Planta Electrica.bak
+  Problema: un .bak junto al .dwg de trabajo puede confundirse con la versión vigente.
+  Estado: abierto. Pendiente de decidir si se conserva.
+
+[2026-12-15] E-003 | Nombres de archivo con espacios
+  Archivo: Planta Electrica.dwg, Planta Electrica.bak
+  Problema: el espacio en el nombre puede romper scripts que no escapan rutas.
+  Estado: abierto (menor).
+
+[2026-12-15] E-004 | Archivo DWG no legible directamente
+  Archivos: los cuatro .dwg (DaVH_Master_Perforated_Tray_ST.dwg, Planta Electrica.dwg, 107-XXXX..., XXXX-111...)
+  Problema: el contenido de los .dwg no se puede leer como texto. Solo se tiene el nombre y, en su caso, una imagen de referencia.
+  Estado: resuelto el 2026-12-15. Se exportan a DXF con OpenCADStudio.exe --export <dwg> <dxf> (la carpeta de instalación de Open CAD Studio) y se leen con ezdxf. Los DXF quedan fuera del proyecto, en la carpeta de trabajo temporal.
+
+[2026-12-15] E-005 | Imagen de referencia sin contexto
+  Archivo: Blindobarras.png
+  Problema: muestra un rectángulo con diagonal relleno en azul, sin cotas, textos ni leyenda. No se puede deducir qué representa (¿blindobarra, tramo, símbolo?).
+  Estado: abierto. Pendiente de aclarar.
+
+[2026-12-15] E-006 | Imagen de bandeja con especificación de ejemplo
+  Archivo: ejemplo-de-bandejas-instalacion-de-tomas-para-unidades-a-alimentar.png
+  Problema: muestra "BPC 150x50 (NPT +2.95)", cable "1.Sub.2x2,5+t2,5" y equipo "UI-1-FX NPT +2.60". Parece un ejemplo de otro proyecto o de catálogo, no datos de este proyecto.
+  Estado: abierto. Pendiente de confirmar si aplica a este proyecto.
+
+[2026-12-15] E-007 | Imágenes sin fuente ni fecha
+  Archivos: unidades-a-alimentar.png, tablero.png, ejemplo-muro-corta-fuego.png
+  Problema: no se sabe de qué plano o de qué versión salen. unidades-a-alimentar.png muestra una planta con círculo azul y marcas rojas sin referencia de escala ni norte.
+  Estado: abierto.
+
+[2026-12-15] E-008 | Falta de documento de entrada del proyecto
+  Problema: no hay listado de equipos (unidades interiores y exteriores), potencias, tensiones, ni tableros de origen.
+  Estado: parcialmente resuelto. El unifilar TS-HVAC-CDM-01 da 15 circuitos (ver datos-extraidos/tablero-TS-HVAC-CDM-01.json). Siguen faltando las potencias, tensiones y datos de placa de los equipos.
+
+[2026-12-15] E-009 | Codificación de archivos (dato a indicar en el harness)
+  Archivos: 107-XXXX-SOXXXXXX-M-PL-001-..., XXXX-111-SOXXXXXX-E-DU-001-...
+  Problema: XXXX y SOXXXXXX son códigos del cliente que llegarán después. Por defecto la codificación debería ser XXXX-XXX-SOXXXXXX. El harness debe poder indicarlo.
+  Estado: abierto. Pendiente de los códigos del cliente y de una regla en el harness.
+
+[2026-12-15] E-010 | Archivos .bak ignorados
+  Archivo: Planta Electrica.bak
+  Problema: se ignoran por instrucción. Sin acción.
+  Estado: cerrado (ignorado por instrucción).
+
+[2026-12-15] E-011 | Blindobarra sin identificar en los planos
+  Archivos: Planta Electrica.dwg, Blindobarras.png
+  Problema: en el DXF de la planta no hay textos con "BB", "BARRA" ni capas con esos nombres. Solo hay una referencia de texto, "BLINDOBARRA" y "BdP = 400 A", en el unifilar XXXX-111. El rectángulo de Blindobarras.png no tiene textos ni cotas que lo confirmen.
+  Estado: abierto. Hace falta el recorrido de la blindobarra en la planta (capa o bloque) o un dato de referencia.
+
+[2026-12-15] E-012 | Cota de montante distinta entre planos
+  Archivos: 107-XXXX-... (HVAC) y Planta Electrica.dwg
+  Problema: el plano HVAC dice "MONTANTE TERMOMECANICA SUBE HASTA NPT +7.06" y la planta eléctrica dice "NPT +2.60". Una de las dos cotas está mal o son montantes distintos.
+  Estado: abierto.
+
+[2026-12-15] E-013 | Dependencia externa no incluida
+  Archivo: 107-XXXX-... .dwg
+  Problema: el plano HVAC tiene referencias externas (xref) de un plano de arquitectura, "1883 - Vestuarios - ARQUITECTURA-REV5". No está en la carpeta, así que esas capas no se pueden verificar.
+  Estado: abierto (menor).
+
+[2026-12-15] E-014 | Tensión de tablero inconsistente
+  Archivo: XXXX-111-... (unifilar TS-HVAC-CDM-01)
+  Problema: el tablero tiene la etiqueta "RST 220VAC" y el cable de alimentación "XLPE Al 1x(3x240/120) mm2", que es trifásico. Son valores de tensión que no coinciden entre sí. Hay que confirmar la tensión de línea y de fase.
+  Estado: abierto.
+
+[2026-12-15] E-015 | Protección de entrada con datos ambiguos
+  Archivo: XXXX-111-... (unifilar TS-HVAC-CDM-01)
+  Problema: el texto indica "FTH NH00 63A 40KA" (un fusible NH) y, en el mismo tablero, "MCCB 320A 36kA" y "LBS 320A". No se sabe cuál es la protección real de entrada, ni si el fusible de 63 A corresponde a la alimentación de 320 A.
+  Estado: abierto.
+
+[2026-12-15] E-016 | Designación de unidades interiores
+  Archivo: XXXX-111-... (unifilar)
+  Problema: las unidades interiores UI#1 a UI#6 están designadas como UE-1-1 a UE-3-2, que es la nomenclatura de exteriores. La correspondencia interior-exterior no está clara.
+  Estado: abierto.
+
+[2026-12-15] E-017 | Circuitos interiores sin seccionador
+  Archivo: XXXX-111-... (unifilar)
+  Problema: los 9 circuitos exteriores tienen LBS 4P 40 A y los 6 interiores (W10 a W15) no. Puede ser intencional o un olvido.
+  Estado: abierto.
+
+[2026-12-15] E-018 | Datos de equipos ausentes
+  Archivo: 107-XXXX-... (plano HVAC)
+  Problema: los equipos aparecen solo con su modelo (RXYQ8TY1, RXYQ14TY1, RXYQ16TY1, RXYQ18TY1, RXYQ46THY1, RXYQ50THY1, FXVQ500NY16, FXMQ250PVM). No hay potencia, corriente ni tensión en los planos.
+  Estado: abierto. Hace falta el dato de placa de cada modelo.
+
+[2026-12-15] E-019 | Harness HVAC sin módulos de cálculo
+  Archivo: 291-hvac-module/README.md
+  Problema: el harness HVAC está en fase E0. No tiene módulos de cálculo, así que no puede dimensionar cargas HVAC.
+  Estado: abierto. Dato para el harness.
+
+[2026-12-15] E-020 | README del harness LV desactualizado
+  Archivo: 291-lv-module/README.md
+  Problema: el README dice "fase E0: no hay módulos de cálculo", pero el comando "modules" lista 24 módulos (feeder-sizing, raceway-fill, voltage-drop, etc.). La documentación no coincide con el código.
+  Estado: abierto. Dato para el harness.
+
+[2026-12-15] E-021 | Capa azul AA_Mangas_Inyección no es blindobarra
+  Archivo: 107-XXXX-... (plano HVAC)
+  Problema: la capa AA_Mangas_Inyección (color azul) son los ductos de inyección de las unidades HVAC, según indica el usuario. No es la blindobarra. Se corrige la hipótesis de E-011.
+  Estado: resuelto por el usuario. La blindobarra sigue sin identificar.
+
+[2026-12-15] E-022 | Blindobarra: búsqueda de la línea azul "PDF"
+  Archivo: Planta Electrica.dwg
+  Problema: el DXF de la planta tiene capas azules "PDF_Geometry" (224 polilíneas, 545 hatches y 29 sólidos azules) y "PDF_Solid Fills". Son geometría importada de un PDF. Es candidata a la blindobarra, pero no está confirmada.
+  Estado: abierto. Pendiente de render para confirmar con el usuario.
+
+[2026-12-15] E-023 | Carpeta TM con datos reales de equipos
+  Archivo: TM/*_Wiring_0.dxf y TM/*_Piping_0.dxf (30 archivos)
+  Problema: hay esquemas de conexión por unidad exterior con corrientes y tensiones: 31 A 3F, 28 A 3F, 22 A 3F, 16,1 A 3F, 24 A 3F, 13,6 A 3F para FXVQ500NY16. Los modelos son RXYQ8 a RXYQ50 y FXVQ500NY16, FXMQ250PVM. Los valores son de dato de esquema y deben validarse contra la placa.
+  Estado: abierto. Pendiente de validar.
+
+[2026-12-15] E-024 | Unidad interior FXMQ250PVM indicada monofásica
+  Archivo: TM/CDM-ArCl_Out 1_Wiring_0.dxf
+  Problema: el esquema indica "5,9A 1ph" para FXMQ250PVM. El usuario dice que todos los equipos son trifásicos. Contradicción.
+  Estado: resuelto por el usuario. Se mantiene monofásica; el dato de TM manda (es del fabricante).
+
+[2026-12-15] E-025 | Blindobarra confirmada
+  Archivo: Planta Electrica.dwg, capa PDF_Geometry en azul
+  Problema: ninguno. El usuario confirmó que la geometría azul es la blindobarra (227 polilíneas, zona x 6223-6723, y -3610 a -1252).
+  Estado: cerrado. Se dibuja en PTA-BLINDOBARRA.dxf, capa E-BB-BLINDOBARRA.
+
+[2026-12-15] E-026 | Bloques explotados omitidos en PTA-GRAL
+  Archivo: planos/PTA-GRAL.dxf
+  Problema: al explotar los bloques, algunos (*U82, *U87, *U88, RED450-300, RED600-300, etc.) generaban más de 400 entidades cada uno y el archivo llegaba a 90 MB. Se omitieron. La geometría de esos bloques no aparece en PTA-GRAL. Ver el listado en planos/_informe.json (skipped_blocks).
+  Estado: abierto. Hay que decidir si se dibujan como bloque o se explotan con otro criterio.
+
+[2026-12-15] E-027 | Ventanas de plano supuestas
+  Archivo: planos/_informe.json
+  Problema: las ventanas de PTA-GRAL y PTA-TECHOS se deducen de la extensión de capas (no de los viewports de los layouts "PTA GRAL" y "PTA TECHOS", cuyas coordenadas no coinciden con la geometría). La correspondencia es una suposición.
+  Estado: abierto. Confirmar los límites de cada plano.
+
+[2026-12-15] E-028 | Textos no incluidos en los planos
+  Archivo: planos/*.dxf
+  Problema: las previsualizaciones PNG de control no dibujan texto, así que no muestran las etiquetas (RXYQ, FXVQ, UI_n, Out n). Los DXF sí incluyen los textos.
+  Estado: abierto, menor. Revisar los textos abriendo el DWG en Open CAD Studio.
+
+[2026-12-15] E-029 | PTA-TECHOS sin centro
+  Archivo: planos/PTA-TECHOS.dxf
+  Problema: no tiene círculo "centro" en Defpoints. Se alinea con el centro de PTA-GRAL porque ambos vienen del mismo archivo de origen (107-…). Suposición.
+  Estado: abierto. Confirmar o agregar centro.
+
+[2026-12-15] E-030 | Tableros preliminares sin datos eléctricos
+  Archivo: datos-extraidos/tableros-TS-CDM.json
+  Problema: TS-CDM-01 a 04 se ubican por agrupamiento geográfico, con 4 u de desplazamiento en X. Las potencias de los equipos no se asignan (TM no se relaciona con las etiquetas del plano, E-031). Hay que dimensionar después.
+  Estado: abierto.
+
+[2026-12-15] E-031 | TM no se relaciona con las etiquetas del plano
+  Archivo: TM/*.dxf
+  Problema: los nombres de TM (zona y Out n) no coinciden con los del plano. No se puede asignar corriente a cada unidad del plano.
+  Estado: abierto. Pedir al usuario la tabla de correspondencia con imagen.
+
+[2026-12-15] E-032 | PTA-GRAL.dxf editado por el usuario
+  Archivo: planos/PTA-GRAL.dxf, planos/PTA-BLINDOBARRA.dxf
+  Problema: ambos DXF cambiaron después de generarlos (13:34). Ahora tienen el círculo "centro". Se regeneraron los DWG de PTA-GRAL y PTA-BLINDOBARRA desde esos DXF; PTA-GRAL.bak y PTA-BLINDOBARRA.bak son los anteriores.
+  Estado: cerrado.
+
+[2026-12-15] E-033 | Tableros reubicados junto a interiores; exteriores lejanas
+  Archivo: planos/PTA-TABLEROS.dxf, datos-extraidos/tableros-TS-CDM.json
+  Problema: ahora cada tablero está junto a su grupo de unidades interiores y a menos de 1,5 u de los ductos AA_Mangas_Inyección no entra (TS-CDM-04 queda a 1,84 u). Las 23 unidades exteriores están en el lado este (x 7120-7220), a unos 400 u de los tableros. La canalización queda como ruta en L preliminar. Hay que confirmar las unidades del plano (si son mm o m), porque el DXF dice metros y las distancias parecen de otra escala.
+  Estado: abierto.
+
+[2026-12-15] E-034 | PTA-GRAL y PTA-TECHOS mal generados
+  Archivo: planos/PTA-GRAL.*, planos/PTA-TECHOS.*
+  Problema: tomé etiquetas y geometría de un detalle desplazado (y +1000 respecto a la planta) y de recuadros de detalle junto al edificio. Las unidades interiores reales son 43 (dentro del edificio), no 84. El usuario aportó planta.dwg y techo.dwg como planos correctos.
+  Estado: resuelto. Se usan planta.dwg y techo.dwg como base; PTA-GRAL/PTA-TECHOS quedan obsoletos.
+
+[2026-12-15] E-035 | planta.dwg y techo.dwg sin círculo centro
+  Archivo: planta.dwg, techo.dwg
+  Problema: no tienen el círculo Defpoints. Se asume el centro de PTA-GRAL (6723.92, -1725.65) porque la cuadrícula de planta.dwg coincide con la del plano original. El techo es la planta desplazada +500 m en X (cuadrícula idéntica en Y).
+  Estado: abierto. Confirmar o agregar el círculo.
+
+[2026-12-15] E-036 | Tableros del usuario en el XREF_Master
+  Archivo: planos/XREF_Master.dxf (capa "tablero")
+  Problema: el usuario ubicó 5 tableros (0,3 x 0,6 m) pegados a las unidades: (6614.28,-1870.92), (6723.87,-1834.04), (6676.48,-1728.00), (6614.18,-1796.45), (6614.38,-1814.04). Reemplazan a los 8 tentativos. Se renombraron TS-CDM-01 a 05 en orden de dibujo.
+  Estado: tomados como definitivos.
+
+[2026-12-15] E-037 | Autoruteo: troncales largas y 2 rutas fallidas
+  Archivo: planos/PTA-BANDEJAS.dxf, datos-extraidos/bandejas-autoruteo.json
+  Problema: con 5 tableros, los grupos de x 6683-6708 quedan lejos de su tablero (TS-CDM-02 y 03 con troncales de 83 y 88 m). No hay tablero junto a esos grupos. Dos rutas fallaron: UI_2 y UI_3 en (6699,-1727.5), TS-CDM-03; están sobre una pared o junto a ductos y la rejilla de 0,5 m no encontró celda libre.
+  Estado: abierto. Falta confirmar si hacen falta más tableros junto a esos grupos y la altura de los ductos (la bandeja puede pasar por encima).
+
+[2026-12-15] E-038 | Exteriores sin bandeja
+  Archivo: techo.dwg
+  Problema: las 23 exteriores no tienen ruta. Los textos "MONTANTE TERMOMECANICA" del techo están en (7111,-1862) y (7222,-1832), que en planta son (6611,-1862) y (6722,-1832), junto a los tableros 01 y 02: ahí sube la alimentación al techo.
+  Estado: abierto. Pendiente de rutear tablero -> montante -> unidad exterior.
+
+[2026-12-15] E-039 | XREF_Master editado
+  Archivo: planos/XREF_Master.dxf
+  Problema: agregué la referencia a PTA-BANDEJAS.dwg sobre el master del usuario. Copia previa en planos/XREF_Master.user-backup.dxf.
+  Estado: cerrado.
+
+[2026-12-15] E-040 | Tableros del usuario pasados del master a PTA-TABLEROS
+  Archivo: planos/XREF_Master.dxf, planos/PTA-TABLEROS.dxf
+  Problema: los 5 tableros dibujados por el usuario en el master (capa "tablero") se movieron a PTA-TABLEROS, en coordenadas de planta, con su capa y etiquetas TS-CDM-01 a 05. Se eliminaron los 8 tableros tentativos anteriores y los duplicados de PTA-BANDEJAS. Copias previas: planos/*.before-move.dxf.
+  Estado: cerrado. Regla: lo que el usuario pone en el master es solo una idea; yo lo paso al plano que corresponde.
+
+[2026-12-15] E-041 | Unidades por tablero según óvalos del usuario
+  Archivo: planos/bandejas-autoruteo.png (óvalos rojos), planos/PTA-BANDEJAS.dwg
+  Problema: el usuario marcó con óvalos qué unidades alimenta cada tablero. Asignación resultante: TS-CDM-01 3, 02 19, 03 7, 04 6, 05 8 (43). Las que quedaron fuera de un óvalo se asignaron al más cercano (el grupo de x 6683-6689 va a TS-CDM-02). Bandeja total 233 m. Dos rutas (UI_2 y UI_3, en 6699 y 6701, -1727,5, TS-CDM-03) solo se resuelven cruzando una pared de la rejilla; quedan marcadas "cruza_pared" en el JSON.
+  Estado: abierto. Confirmar el paso por esa pared (puede ser un hueco o el borde del edificio).
+
+[2026-12-15] E-042 | Corte C-C: criterio del usuario y verificación de la esquina inferior izquierda
+  Archivo: planos/XREF_Master.dxf (capas tablero y bandeja), planta.dwg (detalle "Corte C-C" en x 6560-6580, y -1868 a -1862)
+  Criterio dado: el tablero va junto a las unidades, la bandeja va por debajo de la plataforma, y cada equipo se alimenta desde abajo con cañero.
+  Croquis del usuario en coordenadas de planta: tablero 0,6 x 1,2 m en x 6566,82-6567,42, y -1867,18 a -1865,98; zócalo de 0,15 m bajo el tablero; bandeja de 5,92 m en x 6566,74-6572,66, y -1867,57 a -1867,48.
+  Verificación (esquina inferior izquierda):
+   1) El tablero cae sobre UI_1 (cuerpo del equipo en x 6566,09-6567,55) y sobre la rejilla de la plataforma (y -1867,33 a -1866,35): choque con el equipo.
+   2) La bandeja arranca en x 6566,74, a 0,14 m del borde derecho de la escalera marina (x 6565,9-6566,6, con descanso a y -1867,55): queda justa y no deja lugar para subir con cañero en esa esquina.
+   3) La bandeja cruza dos líneas verticales de estructura en x 6567,00 y 6567,42 (columna o muro bajo la plataforma): hay que pasar por un hueco o rodearla.
+   4) La bandeja queda a 0,15 m bajo la losa de la plataforma (y -1867,33): sin espacio para tapa y para el cañero hacia arriba si no se deja holgura.
+  Estado: abierto. Pendiente de decidir el lugar del tablero (derecha de UI_4 o piso junto a la plataforma) y el paso de la bandeja por la estructura.
+
+[2026-12-15] E-043 | Corrección de E-042, punto 3 (estructura bajo la plataforma)
+  Dato del usuario: las plataformas son aéreas, no hay columnas debajo; la bandeja pasa por debajo de la estructura. Las líneas verticales de x 6567,00 y 6567,42 del corte no son columnas.
+  Estado: punto 3 de E-042 retirado. Siguen abiertos los puntos 1, 2 y 4.
+
+[2026-12-15] E-044 | Ubicación de tableros fijada por el usuario
+  Dato del usuario: los tableros quedan donde él los ubicó; no se mueven.
+  Estado: el punto 1 de E-042 (tablero sobre UI_1) se retira como pendiente. Siguen abiertos el punto 2 (bandeja a 0,14 m de la escalera marina) y el 4 (holgura de 0,15 m bajo la losa).
+
+[2026-12-15] E-045 | Canalizaciones restantes (prototipo)
+  Archivo: planos/PTA-CANALIZACIONES.dwg, datos-extraidos/canalizaciones.json, planos/canalizaciones.png
+  Hecho: (a) cañería de bajada a las 43 unidades interiores, desde el final de cada bandeja hasta la unidad (capa E-CANERIA-UI, 12,8 m en total); (b) conduit a las 23 exteriores desde el tablero más cercano en planta, reusando los troncos de bandeja (capa E-CANALIZACION-EXT) y una subida en cada unidad (E-SUBIDA-EXT). Suma de recorridos exteriores: 971 m.
+  Supuestos: las exteriores están en el techo y se tomó su posición en planta (techo - 500 en X, -1000 en Y); no se usó el montante "MONTANTE TERMOMECANICA"; el tablero se asigna por cercanía, no por circuito (la tabla TM -> Out n no existe, ver E-031). Los grupos de x 6682-6699 quedan con conduits de 50-60 m desde TS-CDM-02/03.
+  Estado: abierto. Falta confirmar asignación de exteriores a tableros, el paso por el montante y las alturas (bajo plataforma / techo).
+
+[2026-12-15] E-046 | Punto de alimentación de la unidad interior (unidad-interior.png)
+  Dato del usuario: el círculo rojo en el centro de la unidad es donde se alimenta.
+  Lo que se encontró: el círculo rojo cae en el centro del contorno de la unidad (0,75 x 1,5 m aprox.), no en el texto UI_n. El texto queda a 0,7-0,9 m del centro del círculo azul de la manga (r 0,4). Con UI_1 como referencia, el centro está a (+0,14; +0,18) m del centro de ese círculo.
+  Aplicado: las 43 cañerías interiores terminan ahora en ese punto (capa E-CANERIA-UI) con un círculo de 0,08 m en E-ALIMENTACION-UI; largo total de bajadas 37,9 m (antes 12,8 m hacia el texto). Archivo: datos-extraidos/alimentacion-ui.json.
+  Límites: no se encontró el contorno de la unidad como figura en el DXF (no es polilínea cerrada), así que el centro se estimó desde el círculo azul. Las unidades con el texto arriba o abajo del círculo (giradas 90°) usan el desplazamiento girado, sin comprobar una por una. Error esperado: unos 0,2 m. "Ind 1" e "Ind 3" no tienen círculo de manga y quedan en el texto.
+  Estado: abierto. Revisar visualmente 2-3 unidades giradas.
+
+[2026-12-15] E-047 | Corrección de E-046: giro de las unidades interiores verificado
+  El círculo rojo del usuario coincide con un circulito dibujado dentro de la unidad. En las 23 unidades normales el punto calculado cae sobre él. En las 20 giradas el desplazamiento estaba al revés: el correcto es (+0,18; -0,14) m desde el círculo azul. Corregido y verificado en 4 unidades (Ind 5, UI_4, UI_3 girada y UI_3 normal): los 4 puntos caen sobre el circulito.
+  Resultado: 43 bajadas, 33,4 m en total, en PTA-CANALIZACIONES (capas E-CANERIA-UI y E-ALIMENTACION-UI). "Ind 1" e "Ind 3" sin círculo de manga siguen en el texto.
+  Estado: cerrado, salvo Ind 1 e Ind 3.
+
+[2026-12-15] E-048 | Propuesta de canalizaciones: bandejas en rectángulo, tuberías en línea, identificaciones
+  Referencias del usuario: propuesta-canalizaciones.png (bandeja como rectángulo junto a las unidades, tuberías horizontales desde el círculo de cada unidad hasta la bandeja) y ejemplo-de-bandejas-instalacion-de-tomas-para-unidades-a-alimentar.png (identificación: "BPC 150x50 (NPT +2.95)" / "1.Sub.2x2,5+t2,5" con línea de llamada; unidad "UI-1-FX" / "NPT +2.60").
+  Hecho: PTA-BANDEJAS tiene 41 rectángulos de 0,15 m de ancho (231,5 m) en E-BANDEJA-PROYECTO con 7 etiquetas en E-IDENTIFICACION. PTA-CANALIZACIONES tiene las tuberías como líneas (E-TUBERIA-UI 42,7 m; E-TUBERIA-EXT 971 m) y etiquetas UI-01-FX a UI-43-FX con NPT +2.60 y UE-01 a UE-23 con el modelo. Copias previas: *.before-rect.dxf.
+  Valores ficticios que luego debe fijar el cálculo: cable de bandeja "1.Sub.3x6+t6", exteriores "1.Sub.4x10+t10", bandeja BPC 150x50, NPT +2.95 (de la foto), NPT +2.60 en interiores (de la foto). El NPT de las exteriores no se puso: no hay dato.
+  Límites: solo 7 de los 41 tramos de bandeja llevan etiqueta (los de más de 5 m); a escala general las etiquetas se superponen donde hay muchas unidades juntas; el número UI-nn sigue el orden de los tableros, no de la numeración del proyecto.
+  Estado: abierto. Falta confirmar números de unidad y escala de textos.
+
+[2026-12-15] E-049 | Corrección: el harness SÍ tiene ruteo de cables (291-dwg-module, cable-routing)
+  Antes se dijo "el harness no tiene autoruteo (se buscó en los 15 repos)". Era un error: 291-dwg-module estaba 17 commits atrás y el módulo cable-routing (DWG-MC-03, CHG-018) llegó con la actualización. Lighting (291-ltg-module) no tiene ruteo: solo publica las posiciones de luminarias por sala (interior.rooms) que dibuja room-plan del harness de dibujo.
+  Estado: cerrado. Regla: actualizar los repos antes de afirmar que una función no existe.
+
+[2026-12-15] E-050 | Lo que cable-routing hace y lo que no
+  Hace: camino más corto (Dijkstra) por una red de nodos y tramos DECLARADA a mano (bandejas y caños); un caño lleva un solo circuito, la bandeja varios; dimensiona cada bandeja y caño según el relleno.
+  No hace: no crea la red. No traza bandejas en el espacio libre hacia las cargas ni evita obstáculos. Ese tendido sigue siendo el prototipo del proyecto (H-019).
+  Estado: abierto. Feature para el harness: generar la red de bandejas desde posiciones de cargas y obstáculos, y dársela a cable-routing.
+
+[2026-12-15] E-051 | Simulación: unidades HVAC como luminarias + ruteo con el harness
+  Archivos: harness-dwg/ (project.json, inputs/, imports/), con salida en harness-dwg/.drawingharness/build/
+  Hecho: se creó un proyecto del harness de dibujo. imports/lighting.json simula las 43 unidades interiores como luminarias (5 "salas", una por tablero, z 2,6 m); imports/low-voltage.json trae 66 circuitos ficticios (UI 13,6 A, 6 mm2 Al; UE 31 A, 16 mm2 Al); inputs/cable-routing.json trae la red de 190 nodos y 187 tramos derivada del tendido propio (78 tramos de bandeja, 109 de caño). Corrió design-basis, room-plan y cable-routing sin tocar el código del harness.
+  Resultado: 66 de 66 circuitos con camino; largo total 2203,9 m (UI promedio 28,8 m, máximo 91,4 m; UE promedio 41,9 m, máximo 86,2 m); bandeja 230,5 m y caño 496,9 m. Tamaños elegidos por el harness: 100x40 en 64 tramos, 150x40 en 7, 300x40 en 3, 300x80 en 2. 4 bandejas y 43 caños quedan "cerca del límite"; ninguno "no entra". Estado del documento: draft por datos inventados.
+  Diferencia con el proyecto: se había supuesto BPC 150x50; el harness pone 100x40 en la mayoría. Falta decidir el tamaño de catálogo.
+  Estado: abierto.
+
+[2026-12-15] E-052 | Fallas del harness de dibujo al usarlo
+  1) harness.py new --from vacía valores de diseño (drawing_code, sheet.margin_mm): room-plan falla con "expected text, got None". Se llenaron a mano con los del ejemplo.
+  2) room-plan declara que publica plan.sheets aunque la hoja sea opcional: sin design-basis falla "published outputs differ from the manifest: ('plan.rooms',)". Solo corre con design-basis delante.
+  3) room-plan coloca luminarias por sala con origen propio; no acepta un plano con coordenadas generales. La planta de luminarias simuladas salió con zonas superpuestas y luminarias fuera de su zona; no sirve como plano.
+  4) La imagen de cable-routing escribe el id de cada nodo y tramo: con 190 nodos queda ilegible.
+  5) design-basis se copió del ejemplo (no es dato del proyecto).
+  Estado: abierto.
+
+[2026-12-15] E-053 | Actualización de los repos de harness
+  12 módulos (csa, dwg, elp, elv, fp, hvac, ics, mec, mv, plb, pm, scm) estaban 1 a 17 commits atrás con 15 cambios sin commitear cada uno. Se hizo stash, pull --ff-only y stash pop; el único conflicto fue docs/agile/SPRINT_LOG.md y se resolvió dejando las dos entradas. Los cambios locales siguen sin commitear. 291-ltg, 291-lv, coordinator, modeler3d y pv ya estaban al día. 00-projects quedó SIN actualizar: tiene 4 commits atrás y 2 adelante (divergido) y 31 cambios locales.
+  Estado: 00-projects pendiente de decisión.
+
+[2026-12-15] E-054 | Proyecto en el harness de baja tensión (harness-lv/), sin tocar el harness
+  Archivos: harness-lv/ (project.json, inputs/, .lvharness/build/). Módulos corridos: design-basis, load-schedule, feeder-sizing, voltage-drop, raceway-fill. El código de 291-lv-module quedó sin cambios (0 archivos modificados).
+  Entradas: 66 circuitos trifásicos (43 UI de 13,6 A y 23 UE de 31 A, ficticios), 5 tableros TS-CDM, alimentación 400 V TN-S 50 Hz, aluminio PVC, 40 °C ambiente, cortocircuito 25 kA (valores ficticios), país AR. Recorridos y largos tomados de cable-routing (harness-dwg): cada circuito pasa por tramos de bandeja perforada y caño con su cantidad de circuitos agrupados.
+  Resultados: UI 16 mm2 Al (43); UE 25 mm2 Al (19) y 16 mm2 Al (4). Peor caída de tensión 1,54 % (UE-18, 86 m) con límite 3 %: cumplen los 66. Relleno: 185 de 185 canalizaciones cumplen, máximo 39,7 %. Bandejas finales: 100x40 (54), 150x40 (9), 200x40 (7), 300x40 (1), 300x80 (5); caños de 40 mm (109).
+  Estado: documento "draft" (datos inventados).
+
+[2026-12-15] E-055 | Diferencias entre el diagrama del cliente y el harness
+  El diagrama TS-HVAC-CDM-01 usa aluminio 6 mm2 en unidades interiores y 16 mm2 en exteriores. El harness da 16 mm2 (interiores) y 25 mm2 (exteriores, 16 mm2 en 4): el mínimo de aluminio de la norma y la corriente lo imponen. No se contrastó con el protector ni se verificó el motivo exacto del mínimo en cada caso.
+  Estado: abierto. Confirmar con el diagrama del cliente qué rige.
+
+[2026-12-15] E-056 | Límites del harness de baja tensión al encadenarlo con el de dibujo
+  1) feeder-sizing rechaza más de 9 circuitos agrupados en bandeja perforada (tabla 771.16.IV tabula 1 a 9, una sola capa). 8 tramos de bandeja llevan entre 11 y 28 circuitos (B077 28, B068 27, B069 23, B070 21, B071 20, B072 11). Se usó 9 para poder calcular: el factor real sería menor (más sección). Hay que dividir esas bandejas o poner más.
+  2) El caño de un cable lleva límite de 35 % en baja tensión; el harness de dibujo trae 53/31/40 % de un ejemplo. Con 53 % 109 caños no cumplían; se puso 35 % en harness-dwg/inputs/cable-routing.json y converge. Los límites deberían salir de la norma, no de un ejemplo.
+  3) raceway-fill pide el diámetro de cada cable, y el diámetro depende de la sección que da feeder-sizing: hay un lazo dibujo -> baja tensión -> dibujo. Se resolvió a mano en 1 vuelta.
+  4) Los campos opcionales de route (ambient_c, soil_c, rho_kmw) dan aviso "missing" u "expected number" al omitirse o poner null.
+  5) Se supuso cable multipolar: una sola capa y sin neutro; no se calculó el cable de tierra por separado.
+  Estado: abierto.
+
+[2026-12-15] E-057 | Actualización general del proyecto
+  Hecho: PTA-BLINDOBARRA.dwg re-exportado desde el DXF que el usuario editó a las 16:21 (219 polilíneas en vez de 224 y 4 líneas nuevas en Defpoints); el XREF_Master mostraba la versión de las 13:41. Copia previa: planos/PTA-BLINDOBARRA.before-refresh.dwg. datos-extraidos/tableros-TS-CDM.json reescrito con los 5 tableros del usuario y sus unidades (el de 8 tentativos queda como tableros-TS-CDM.tentativo-8.json). Resumen nuevo: estado-del-proyecto.md.
+  Estado: cerrado.
+
+[2026-12-15] E-058 | Archivos desactualizados que se dejan
+  planos/PTA-GRAL y PTA-TECHOS (fuente equivocada, E-034); planos/_informe.json (primer armado); planos/bandejas-autoruteo.png y bandejas-autoruteo-v2.png (con 8 o 5 tableros antes de las bandejas en rectángulo). No se borraron por la regla de no eliminar sin pedido.
+  Estado: abierto; decidir si se archivan.
+
+[2026-12-15] E-059 | Observaciones de los harness al actualizar
+  1) lv "missing" cuenta como pendiente el campo phase vacío de los 66 circuitos trifásicos, aunque vacío es válido para trifásicos.
+  2) dwg "status" dice que la planta (1346,8 x 2667 mm a escala 1:50) no entra en la zona libre de la lámina A1 (796 x 491,5 mm): hay que cambiar formato o escala. La planta de luminarias simuladas tampoco sirve como plano (E-052).
+  3) Ambos proyectos quedan "draft" por datos inventados; es el estado correcto mientras los datos sean ficticios.
+  4) Solo se corrieron 5 de los 23 módulos de baja tensión (design-basis, load-schedule, feeder-sizing, voltage-drop, raceway-fill); faltan cortocircuito, protecciones, puesta a tierra y los demás, que dependen de datos que no existen aún.
+  Estado: abierto.
+
+[2026-12-15] E-060 | Reorganización de la carpeta del proyecto
+  Estructura nueva: 01_entrada (planos-cliente, TM, imagenes-guia), 02_planos (XREF_Master y PTA-*, con vistas), 03_datos, 04_harness (harness-dwg y harness-lv), 99_archivo (respaldos y obsoleto). Se movió, no se borró nada.
+  Rutas anteriores que cambian: planos/ -> 02_planos/; datos-extraidos/ -> 03_datos/; harness-dwg y harness-lv -> 04_harness/; los DWG de la raíz -> 01_entrada/planos-cliente/; TM/ -> 01_entrada/TM/; las fotos -> 01_entrada/imagenes-guia/. Las entradas anteriores de este log mencionan las rutas viejas.
+  Vínculos: Planta Electrica.dwg usa como xref ./107-...dwg (misma carpeta), por eso los planos del cliente se movieron juntos. XR_PLANTA y XR_TECHO del master ahora apuntan a ../01_entrada/planos-cliente/ (verificado que los 6 archivos existen). Copia previa del master: 99_archivo/respaldos/XREF_Master.antes-de-reorganizar.dxf.
+  Verificación: harness status y run de harness-dwg y harness-lv funcionan desde la nueva ubicación con los mismos resultados. No se abrió el master en un programa CAD: si algún xref no carga, hay que recargarlo con la ruta nueva.
+  Estado: cerrado.
+
+[2026-12-15] E-061 | Se elimina todo lo ficticio
+  Eliminado: los proyectos de prueba 04_harness/harness-dwg y harness-lv (entradas copiadas de ejemplos, corrientes y potencias inventadas, luminarias simuladas, cálculos y planos del harness; 87 archivos); los rótulos "1.Sub.3x6+t6 (valor ficticio)" (7) de PTA-BANDEJAS y "1.Sub.4x10+t10 (ficticio)" (23) de PTA-CANALIZACIONES; la marca de fase y de valor ficticio de los tableros en 03_datos/tableros-TS-CDM.json; tableros-TS-CDM.tentativo-8.json pasó a 99_archivo/obsoleto. Copias previas de los dos planos: 99_archivo/respaldos/*.antes-de-quitar-ficticios.dxf.
+  Efecto: las entradas E-049 a E-056 de este log describen esos cálculos y simulaciones; quedan solo como registro de cómo se encadenaron los harness (H-026, H-027), no como resultados del proyecto. Ya no existen secciones de cable, caídas de tensión ni rellenos.
+  No eliminado, por no ser dato ficticio: posiciones de tableros (del usuario), puntos de alimentación, bandejas y tuberías (trazado provisorio sin cables), nomenclatura UI/UE y los NPT del ejemplo del usuario (+2.95, +2.60). El tamaño BPC 150x50 del rótulo de bandeja viene de la foto de ejemplo y no está confirmado.
+  Estado: cerrado. Código de los harness sin cambios por esta tarea.
+
+[2026-12-15] E-062 | Planos limpios: base en gris, mangas y ejes apagados
+  Hecho: copias de planta y techo en 02_planos/BASE-PLANTA y BASE-TECHO (.dxf/.dwg); los originales del cliente en 01_entrada no se tocaron. Capas apagadas, no borradas: AA_Mangas_* (4), FUELLE, flujoventilacion, 10-EJES, GRILLA GRAL, GRILLA-EDIFICIOS. Todo lo demás en gris (color 8): 23.571 entidades de planta y 57.734 de techo tenían color propio y pasaron a "por capa". Las capas eléctricas existentes del cliente (ES-E-*, TPR(3x1.5)) se dejaron en su color. El XREF_Master ahora referencia BASE-PLANTA.dwg y BASE-TECHO.dwg (copia previa en 99_archivo/respaldos/XREF_Master.antes-de-base-gris.dxf). Verificado al reabrir el DWG exportado: capas apagadas y gris se conservan. Vista: 02_planos/vistas/master-limpio.png.
+  Duda: "ejes" se tomó como 10-EJES más las grillas; FUELLE y flujoventilacion se tomaron como parte de las mangas. Si alguna debe verse, se enciende.
+  Estado: cerrado.
+
+[2026-12-15] E-063 | Investigación de canalización en plataformas aéreas
+  Archivo: 03_datos/investigacion-canalizacion.json (23 hallazgos de 2 agentes Haiku). Casi todo es fuente secundaria: no se pudo leer el manual Daikin del modelo exacto ni el texto de la AEA 771. Las bases de conocimiento de los harness (lv y hvac) estaban vacías; no se escribió en ellas para no modificar el harness.
+  Estado: abierto; faltan manual FXVQ500NY16 / RXYQ y AEA 771 para cifras.
+
+[2026-12-15] E-064 | La 771 sí está en el harness; dos observaciones
+  Corrección de E-063: el harness de baja tensión tiene reglas de la AEA 90364-7-771 y 5-52/5-54 en knowledge/standards/aea-90364/tables (bandejas, caños, curvas, tableros, puesta a tierra, secciones). Se pasaron 18 a 03_datos/investigacion-canalizacion.json. Todas figuran "pending review" en el harness.
+  1) Contradicción en el harness: 771-13-minimum-sections da aluminio mínimo 16 mm2 y rules-conductors (Tabla 52.24) da 10 mm2. Esto explica los 16 mm2 que dio el cálculo anterior en unidades interiores.
+  2) Altura de bandeja: la regla pide 4 m donde circulan vehículos. La bandeja del ejemplo está a NPT +2.95; si bajo las plataformas pasan autoelevadores, no cumple.
+  3) Una sola capa por bandeja: confirma que los 8 tramos con 11 a 28 circuitos deben dividirse (bandejas a 0,3 m entre sí).
+  Estado: abierto (punto 2 pide dato de circulación bajo plataformas).
+
+[2026-12-15] E-065 | Decisión del usuario: autoelevadores bajo plataformas
+  Dato del usuario: sí circulan autoelevadores por debajo de las plataformas, pero no afectan a las canalizaciones. Se mantiene la bandeja bajo la plataforma (NPT +2.95 del ejemplo) y no se aplica la altura de 4 m de la regla 771.12.3.9.3.
+  Para el harness: la regla de 4 m "donde circulan vehículos" debería poder marcarse como no aplicable por decisión del proyectista, con su justificación.
+  Estado: cerrado (E-064 punto 2 resuelto).
+
+[2026-12-15] E-066 | Revisión del trazado actual: no es el recorrido adecuado
+  Vista: 02_planos/vistas/canalizaciones-por-tablero.png (un recuadro por tablero, base gris).
+  Por largo, el árbol actual es corto (el prototipo comparte tramos); una versión "tronco por fila" calculada a mano dio más metros (208 m contra unos 120 m de bandeja interior actual). El problema no es el largo sino la forma:
+   1) TS-CDM-01: la bandeja da vueltas alrededor de las unidades (lazos) en vez de un tramo recto.
+   2) TS-CDM-04: la bandeja hace quiebres innecesarios (escalones de 0,5 a 1 m) a lo largo de la fila.
+   3) Las bandejas no siguen el eje de la plataforma: el A* rutea cada unidad por separado hasta la celda más cercana a su texto, en una rejilla de 0,5 m.
+   4) Exteriores: se asignaron al tablero más cercano en línea recta y el conduit sigue la bandeja. TS-CDM-03 alimenta exteriores de x 6682-6688 con un caño que baja unos 60 m, cuando esas unidades están junto al grupo de TS-CDM-02.
+   5) TS-CDM-02 lleva una troncal de unos 45 m hasta los grupos de x 6683-6710.
+  Estado: abierto. Rehacer con reglas de trazado (tronco recto bajo la plataforma, paralelo a la fila, bajadas perpendiculares, sin quiebres; exteriores por cercanía de recorrido, no en línea recta).
+
+[2026-12-15] E-067 | Trazado v2 en TS-CDM-01 y TS-CDM-04
+  Reglas: una bandeja recta bajo la plataforma, paralela a la fila de unidades y alineada con el tablero (el tablero queda en un extremo); bajadas en caño perpendiculares hasta cada punto de alimentación; sin quiebres.
+  Resultado: TS-CDM-01 bandeja 3,54 m y bajadas 2,80 m (3 unidades); TS-CDM-04 bandeja 17,33 m y bajadas 5,55 m (6 unidades), cruzando el hueco de 4 m entre sus dos plataformas. Se quitaron 4 y 7 tramos viejos. Datos: 03_datos/trazado-v2.json. Vista antes/después: 02_planos/vistas/v2-TS-CDM-01-04.png. Copias previas: 99_archivo/respaldos/*.antes-de-v2-01-04.dxf.
+  Pendientes: los caños a exteriores de estos tableros siguen el recorrido viejo (se rehacen en el paso de exteriores). En TS-CDM-01 la bajada a UI-01-FX mide 1,3 m y cruza bajo la unidad UI-02 en planta; a confirmar. La bandeja de TS-CDM-04 cruza 4 m sin plataforma: necesita soporte propio (no está definido).
+  Estado: abierto hasta revisión del usuario.
+
+[2026-12-15] E-068 | Trazado v2 en TS-CDM-05, TS-CDM-03 y TS-CDM-02
+  Reglas de E-067, más: si las unidades están en varias plataformas, la bandeja del tablero sigue recta por su eje (columna principal) y cada otra plataforma cuelga de ella con un solo ramal recto.
+  Primera prueba descartada: unir plataformas con tramos en L daba quiebres evitables (TS-CDM-05 y TS-CDM-03).
+  Resultado: TS-CDM-05 bandeja 20,7 m recta y bajadas 8,8 m; TS-CDM-03 bandeja 35,6 m recta y bajadas 7,6 m; TS-CDM-02 columna principal sobre x 6724 más 2 ramales hacia los grupos centrales, 128,5 m de bandeja y bajadas 33,2 m (la más larga 3,7 m). Vista: 02_planos/vistas/v2-TS-CDM-05-03-02.png. Datos: 03_datos/trazado-v2.json.
+  Pendientes: TS-CDM-02 y TS-CDM-03 cruzan zonas sin plataforma (soporte propio a definir); bajada de 3,7 m en TS-CDM-02 a revisar; los caños a exteriores siguen viejos.
+  Estado: abierto hasta revisión del usuario.
+
+[2026-12-15] E-069 | Colores: la base se veía en color en el master
+  Causas: 1) el master guardaba una copia de los colores de 168 capas de los xref (VISRETAIN=1), que tapaba el gris de la base; 2) 34 capas tenían además un color RGB (true color) que manda sobre el color de capa; 3) las capas eléctricas existentes del cliente (ES-E-*, TPR) seguían en color.
+  Arreglo: VISRETAIN=0 y capas de xref sincronizadas con cada plano; true color quitado; base 100 % gris (incluye las eléctricas existentes); bandejas en azul (5); blindobarra pasó de azul a naranja (30) y caños a exteriores de azul a magenta (6) para no confundirse con las bandejas; marcas de referencia de unidades en gris. Verificado reabriendo los DWG exportados. Vista: 02_planos/vistas/master-colores.png.
+  Para el harness: al pasar la base a gris hay que quitar también el true color de capas y entidades y desactivar VISRETAIN en el master.
+  Estado: cerrado.
+
+[2026-12-15] E-070 | Layout A0 y textos
+  Hecho: layout "A0-CANALIZACIONES" en XREF_Master (A0 apaisado 1189x841, ventana a escala 1:200, referencias, notas y rótulo). Textos propios en Arial (estilo ARIAL, arial.ttf) de 0,40 m en el modelo = 2 mm en A0; subrayados y líneas de referencia ajustados al ancho del texto. Textos de la base (TEXT, MTEXT, atributos, cotas y multilíneas: 1.073 en planta y 624 en techo) pasados a la capa X-TEXTO-BASE-OCULTO, apagada, sin borrar. Nota del master (X-MASTER-NOTA) apagada.
+  Problemas encontrados y resueltos: 1) Open CAD Studio no exporta a PDF (solo .dwg, .dxf, .dwt); la vista previa se hizo incrustando las xrefs en una copia del master. 2) El dibujo de la base en la capa "0" (6.700 entidades en planta y 28.000 en techo) salía blanco/negro en el master, porque la capa 0 de una xref toma la del dibujo anfitrión; se pasó a la capa gris X-BASE-CAPA-0.
+  Observación: los caños a unidades interiores (color 2, amarillo) se ven muy claros impresos sobre blanco; conviene confirmar el color de ploteo.
+  Vista: 02_planos/vistas/layout-A0.png y layout-A0-detalle1..3.png. Respaldos: 99_archivo/respaldos/*.antes-de-layout-A0.dxf.
+  Para el harness: generar layouts con tamaño de texto en papel, ocultar textos de base y cuidar la capa 0 de las xrefs.
+  Estado: abierto hasta revisión del usuario.
+
+[2026-12-15] E-071 | Dos láminas: planta y terraza
+  Confusión resuelta: las 23 unidades exteriores están en la terraza (techo = planta + 500 m en X, misma Y; verificado con las etiquetas "Out n" y las unidades RXYQ del techo), pero sus caños estaban dibujados proyectados sobre la planta (E-033).
+  Hecho: nuevo plano 02_planos/PTA-TERRAZA (.dxf/.dwg), en coordenadas del techo, con las exteriores, sus caños y etiquetas (pasados desde PTA-CANALIZACIONES). En la planta quedó en cada tablero una marca "SUBE A TERRAZA (n UE)" y en la terraza la marca "LLEGA DE TS-CDM-XX" en el mismo punto. Datos: 03_datos/subidas-terraza.json. Master: xref XR_TERRAZA en el mismo punto que XR_TECHO; layouts A0-01-PLANTA y A0-02-TERRAZA (reemplazan a A0-CANALIZACIONES). Vistas: 02_planos/vistas/lamina-01-planta*.png y lamina-02-terraza*.png. Respaldos: 99_archivo/respaldos/*.antes-de-terraza.dxf.
+  Pendientes: 1) los recorridos en terraza son provisorios (suben en cada tablero); en el techo hay 11 "MONTANTE TERMOMECANICA - SUBE HASTA NPT +7" que pueden ser la subida real. 2) Etiquetas superpuestas: UE-03 y UE-07 en terraza; el rótulo TS-CDM-04 con UI-30 y UI-31 en planta.
+  Estado: abierto.
+
+[2026-12-15] E-072 | Alimentación de tableros desde la blindobarra
+  Hecho: para cada tablero, caja de derivación en el punto más cercano de la blindobarra y bandeja BPC 150x50 en L (capa E-BANDEJA-ALIMENTADOR, azul) hasta el tablero; de las dos L posibles se eligió la que no se superpone con las bandejas de interiores (0,3 m de separación). Largos: TS-CDM-01 11,5 m; 02 7,6 m; 03 25,4 m; 04 2,4 m; 05 10,6 m. Cajas en capa E-CAJA-DERIVACION. Datos: 03_datos/alimentadores-tableros.json. Vista: 02_planos/vistas/alimentadores-tableros.png. Respaldo: 99_archivo/respaldos/PTA-BANDEJAS.antes-de-alimentadores.dxf.
+  Supuesto: la blindobarra se pasó a coordenadas de planta con el desplazamiento entre sus inserciones en el master (+0,03; -500,05); el plano de blindobarra está desplazado 500 m en Y respecto de los demás.
+  Pendientes: sección del cable alimentador (faltan las corrientes reales de TM y la asignación Out n); altura de la blindobarra y de la caja de derivación (no hay dato); calibre de la caja de derivación.
+  Estado: abierto.
+
+[2026-12-15] E-073 | Subida a terraza junto a los montantes termomecánicos
+  Montantes: 11 en la planta (punta de los multileaders "BPC 300/450/600x50 | 2 x TPR (3x1,5) | cañería de cobre | drenaje"), que suben a NPT +7,06 según el techo. Para cada tablero se eligió el montante con menor recorrido (tablero->montante en planta + montante->exteriores en terraza): 01->MT-01, 02->MT-11, 03->MT-07, 04->MT-05, 05->MT-03. Bandeja propia de 150x50 al lado del montante, a 0,3 m de la bandeja termomecánica (capas E-BANDEJA-EXT y E-MONTANTE-ELECTRICO). Terraza: caños en L desde la llegada a cada exterior. Datos: 03_datos/subidas-terraza.json. Respaldos: *.antes-de-montantes.dxf.
+  Pendiente: TS-CDM-02 necesita 55 m de bandeja hasta MT-11 y 235 m de caños en terraza (9 exteriores repartidas); conviene revisar la asignación de exteriores a tableros.
+  Estado: abierto.
+
+[2026-12-15] E-074 | Unifilares y cálculo con el harness de baja tensión
+  Cargas: 01_entrada/TM (diagramas de cableado Daikin), por modelo: RXYQ46THY1 = 31+31+28 A; RXYQ50THY1 = 3x31 A; RXYQ24THY1 = 3x16,1 A; RXYQ26THY1 = 22+16,1+16,1 A; RXYQ30THY1 = 24+22+16,1 A; RXYQ16TY1 = 31 A; FXVQ500NY16 = 13,6 A 3F; FXMQ250PVM = 5,9 A 1F. Un circuito por módulo y uno por interior, como el tablero modelo TS-HVAC-CDM-01. Tabla: 03_datos/circuitos-tableros.json (110 circuitos).
+  Harness: proyecto en 04_calculo-bt (sin modificar el harness): design-basis, load-schedule, feeder-sizing, voltage-drop, board-incomers. Resultados: exteriores 25 mm2 Al PVC con C40 (16 mm2 con C25 en módulos de 16,1 A); interiores 16 mm2 Al (mínimo de aluminio) con C20; peor caída 2,1 %. Entradas: TS-CDM-01 Al 240 mm2 con 250 A; TS-CDM-05 Al 300 mm2 con 320 A.
+  Planos: 02_planos/UNIFILAR-TS-CDM-01..05 (.dxf/.dwg), A1, estilo del modelo, Arial 2 mm. Vistas: 02_planos/vistas/unifilar-TS-CDM-0X.png.
+  PROBLEMA PRINCIPAL: TS-CDM-02 (1.018 A), TS-CDM-03 (486 A) y TS-CDM-04 (532 A) superan la blindobarra de 400 A del modelo; su entrada queda "A DEFINIR" en rojo. Carga total 2.545 A con simultaneidad 1,0.
+  Diferencias con TM: el plano tiene 43 interiores y 23 exteriores; TM tiene 29 interiores y 16 sistemas. Las cargas se asignaron por modelo de equipo (etiqueta del techo). EXT-16 figura como RXYQ16TY1 (un módulo); puede ser una etiqueta de módulo y no de sistema.
+  Supuestos: 3x380/220 V, TN-S, 40 °C, simultaneidad 1,0, cortocircuito 6 kA (poder de corte de los MCB del modelo), In = 1,25 x Ib al calibre siguiente, un caño por módulo en terraza.
+  Errores del harness: 1) cable-list exige protection.devices, que solo publica protection-selectivity; 2) design-basis no acepta nivel de cortocircuito desconocido (null); 3) el esquema avisa "unexpected sun_exposed" aunque el código lo usa; 4) siguen los avisos por campos opcionales vacíos (spacing, d2_column, soil_c, rho_kmw); 5) board-incomers no informa caída de tensión (drop_pct = None).
+  Estado: abierto (entrada de 02, 03 y 04).
+
+[2026-12-15] E-075 | Unifilares con los símbolos del harness
+  Repositorios: los 14 módulos 291-*, coordinator-harness, modeler3d-harness y pv-harness ya estaban al día con el remoto (0 commits por bajar); no se tocó nada.
+  Hecho: 1) se corrió el módulo single-line-diagram de 291-dwg-module en el proyecto 05_dibujo (design-basis + single-line-diagram), con imports/low-voltage.json armado desde el intercambio del harness de baja tensión más las protecciones elegidas (C40/C25/C20/C10, 6 kA); la huella (revision) se calculó con la función del propio harness. Salida: 05_dibujo/.drawingharness/build/single-line-diagram/assets (6 hojas A1). 2) Los unifilares del proyecto (02_planos/UNIFILAR-TS-CDM-0X) ahora usan los bloques de la biblioteca sld-lv-symbol del harness (MCB, MCCB, LBS, NH00, descargador, FI, lámpara piloto, TI, analizador AR, tierra, flecha de salida), escalados para el paso de columna del modelo; verificado al reabrir el DWG (bloques LV_* presentes).
+  Errores del harness de dibujo (single-line-diagram): 1) no dibuja la entrada (blindobarra, plug-in, LBS, cable W0) ni el equipamiento de cabecera (fusible, descargador, FI, medidor) aunque los símbolos existen en la biblioteca; 2) no dibuja el LBS al pie de máquina ni la tabla de circuitos del modelo; 3) las etiquetas del interruptor ("MCB" y "3P") y la del cable se encimen con el número de circuito; 4) las descripciones de los circuitos se pisan entre sí con paso de 30 mm; 5) los símbolos están pensados para un paso de 75 mm (MCB de 32,5 mm entre bornes), muy grandes para tableros de 20 a 46 circuitos en A1; 6) los ids de la biblioteca llevan prefijo de dominio (electrical-lv.lv_mcb) pero el mapa del módulo usa el nombre corto; 7) no hay forma de importar protecciones sin correr cortocircuito y selectividad en el harness de baja tensión.
+  Estado: abierto (siguen pendientes las entradas de TS-CDM-02, 03 y 04, ver E-074).
+
+[2026-12-15] E-076 | Símbolos del unifilar como bloques con atributos
+  Hecho: cada aparato es un bloque de la biblioteca sld-lv-symbol de 291-dwg-module. Sus parámetros (los label_slots del catalog.json del harness) son atributos del bloque (ATTDEF/ATTRIB): MCB = POLES, CURVE_RATING y BREAKING_CAPACITY; NH00 = MANUFACTURER, RATED_CURRENT y BREAKING_CAPACITY; SPD = CLASS e IMPULSE_CURRENT; RCCB = POLES, RATED_CURRENT y SENSITIVITY; lámpara = COLOR, VOLTAGE y TAG; MCCB, LBS, TI, AR, PE y flecha = TAG. Se quitaron los textos sueltos de los aparatos. Verificado al reabrir los 5 DWG: 33, 126, 60, 64 y 43 bloques, todos con atributos y 0 textos sueltos.
+  Error del harness: el conversor del harness (shared/dxf/svg_blocks.add_symbol_block + render._slot_texts) define el bloque sin ATTDEF y escribe los parámetros como TEXT sueltos en el espacio modelo. Los parámetros no quedan atados al bloque: si se mueve el bloque, los textos quedan atrás, y no se pueden editar ni extraer como atributos. Además, varios símbolos tienen pocos slots (MCCB y LBS solo TAG: sin In, Icu ni polos).
+  Estado: abierto (en el harness). Resuelto en el proyecto sin tocar el harness.
+
+[2026-12-15] E-077 | Unifilares en A3 con los símbolos del harness sin modificar
+  Corrección pedida por el usuario: los símbolos se veían modificados (escalados a 0,45-0,7 y con los parámetros movidos y achicados) y la lámina tenía que ser A3.
+  Hecho: los símbolos se insertan a escala 1 tal como los arma el harness (add_symbol_block). Los parámetros son atributos ubicados en la posición del catalog.json con altura = size x 0,72 (cap_height_ratio), igual que render._slot_texts. El marco y el rótulo son el bloque SHEET A3 que genera el single-line-diagram del harness (design-basis de 05_dibujo pasado a A3). Hoja 1 de cada tablero = entrada y cabecera; hojas 2 en adelante = circuitos, de a 10, con tabla. Una presentación A3 a 1:1 por hoja. TS-CDM-01: 2 hojas; 02: 6; 03: 3; 04: 4; 05: 3. Verificado al reabrir los DWG: todos los bloques LV_* a escala 1 y con atributos. Vistas en 02_planos/vistas/unifilar-TS-CDM-0X-Hn.png. Las láminas A1 anteriores están respaldadas en el scratchpad (bak_a1).
+  Errores del harness: 1) en varios símbolos la posición del parámetro choca con el texto fijo del propio símbolo: "4P" sobre "MCB", "4P" sobre "RCCB", "MANUFACTURER" del NH00 sobre la línea de entrada, "PM5000" sobre "AR" y la sección sobre el marcador trifásico; 2) el código de lámina del rótulo (CDM-HVAC-SLD-TS-CDM-01-01, 5 mm) no entra en su recuadro de 55 mm: en el proyecto se acortó a CDM-HVAC-SLD-01-01 con factor de ancho 0,72; 3) el rótulo ocupa hasta y = 87 mm, pero design-basis no lo informa al dibujo como zona ocupada; 4) los estilos de texto del SHEET usan STANDARD y no Arial; 5) el single-line-diagram del harness pagina con su propio paso, sin hoja de cabecera.
+  Estado: abierto en el harness; resuelto en el proyecto sin tocarlo.
+
+[2026-12-15] E-078 | Los bloques DXF del harness no reproducen los SVG de la biblioteca
+  Comparación: 02_planos/vistas/simbolos-harness-svg-vs-dwg.png. A la izquierda el SVG original y a la derecha el bloque que arma el conversor del harness (svg_blocks.add_symbol_block).
+  Diferencias: 1) se pierden los rellenos: flecha del MCB, flecha de salida (roja y llena); 2) se pierden los colores y tipos de línea: tierra verde punteada, línea roja del TI; 3) se pierde el grosor de línea (en el SVG la línea principal es más gruesa); 4) el carácter Δ del RCCB sale como "\U+0394"; 5) catalog.json está desactualizado respecto de los SVG: el SVG del MCB tiene tag, poles, curve_rating, breaking_capacity, rated_current y manufacturer, pero el catálogo solo tiene poles, curve_rating y breaking_capacity, y en otras posiciones; lo mismo pasa con MCCB, LBS, NH00, SPD, RCCB, lámpara, AR, TI, PE, flecha y marcador. Los atributos de los unifilares se armaron con el catálogo y por eso no coinciden con el símbolo original.
+  Estado: abierto. La fuente válida de los símbolos son los SVG de sld-lv-symbol.
+
+[2026-12-16] E-079 | Actualización de harnesses: bloques DXF maestros de los símbolos
+  Actualización: de los 17 repositorios, solo 291-dwg-module tenía novedades (3 commits: pv-structure, DXF de cada símbolo eléctrico y ADR 0008 "el DXF es el dibujo maestro del símbolo"). Los cambios locales sin commitear del repo (comandos import/show, Project y tests) se conservaron: stash, pull y combinación de los 2 archivos en conflicto (cli.py y SPRINT_LOG.md; la diferencia era sobre todo de fin de línea). Resultado: 261 tests OK y "every SVG matches its DXF". El stash queda guardado como respaldo; no se hizo commit ni push.
+  Biblioteca ahora: sld-lv 88 símbolos, mld-lv 102 y sld-mv 37, todos con bloque DXF maestro que lleva sus atributos (ATTDEF); plan-arch tiene 25, solo en SVG.
+  Unifilares: rehechos con los bloques maestros importados tal cual (nombre 291_E_LV_SLD_IEC60617_*, escala 1, con sus atributos; solo se cargan los valores y los atributos sin dato quedan vacíos). Con esto se resuelven E-076, E-077 (choques de texto) y E-078 (rellenos, colores y Δ). Verificado al reabrir los 5 DWG: 438 bloques maestros, todos con atributos y sin textos de ejemplo visibles.
+  Pendiente en el harness: el single-line-diagram del harness sigue usando el conversor SVG→DXF (svg_blocks) para dibujar, en lugar de los bloques maestros.
+
+[2026-12-16] E-080 | Planos actualizados al harness de dibujo
+  Láminas A0 (XREF_Master, A0-01-PLANTA y A0-02-TERRAZA): el marco y el rótulo propios se reemplazaron por el marco y el rótulo A0 del harness (bloque SHEET generado por 291-dwg-module con design-basis en A0; 05_dibujo se dejó otra vez en A3 y se volvió a correr). Códigos CDM-HVAC-ELE-01 y -02, hojas 1/2 y 2/2, escala 1:200. Ventana del plano 724 x 786 a 1:200; referencias y notas en el panel derecho, por encima del rótulo.
+  Capas: los planos PTA-BANDEJAS, CANALIZACIONES, TERRAZA y TABLEROS pasaron a la norma de capas del harness (catálogo de estilos): 291-E-CABL-TRAY-N (bandejas), 291-E-POWR-JBOX-N (cajas), 291-E-POWR-FEED-N (montantes y subidas), 291-E-POWR-CNDT-N (caños), 291-E-POWR-CABL-N (alimentación), 291-E-POWR-EQPM-N (unidades exteriores), 291-E-POWR-PANL-N (tableros), 291-M-HVAC-EQPM-N (referencias de unidades) y 291-E-ANNO-IDEN (identificación). El grosor de línea es el del harness; el color se mantuvo como lo pidió el usuario (bandejas azules, base gris), aunque el harness pone las bandejas en color 3. Se purgaron las capas viejas vacías y se sincronizó la tabla de capas xref del master. Respaldo previo en el scratchpad (bak_planos).
+  Errores del harness: 1) no tiene símbolos de planta para tableros, cajas de derivación, unidades de climatización ni montantes (plan-arch tiene solo 25 muebles y aberturas, sin DXF), por eso esos elementos siguen dibujados con geometría simple; 2) no tiene capa para blindobarra de baja tensión (PTA-BLINDOBARRA conserva E-BB-BLINDOBARRA, que viene del cliente); 3) el título y el código del rótulo A0 no entran en su casillero con textos normales (se usó factor de ancho 0,85); 4) el rótulo solo se puede obtener corriendo un módulo de diagrama: falta un módulo o comando de "lámina de plano" que genere marco y rótulo para planos.
+
+[2026-12-16] E-081 | Escala de las presentaciones A0 del master
+  Problema (visto por el usuario): las presentaciones A0-01-PLANTA y A0-02-TERRAZA tenían una configuración de página con escala de impresión 0,0078125:12 (alrededor de 1:1536) y la ventana general del papel alejada unas 1690 veces (ancho 2.008.934 sobre una hoja de 1189). Al abrirlas en CAD, la lámina se veía con una diferencia de escala de unos 2000. Venía de la creación original de las presentaciones con ezdxf, no del cambio de rótulo.
+  Corrección: página A0 de 1189 x 841 mm, escala de impresión 1:1 (escala estándar), sin márgenes, límites 0..1189 x 0..841, ventana general ajustada a la hoja. La ventana del plano queda a 1:200: el modelo está en metros, así que la escala de ventana es 5 XP (786 mm de papel = 157,2 m). La referencia XR_TERRAZA tenía unidades 0 y se pasó a metros. Verificado al reabrir el DWG. Respaldo: scratchpad/bak_planos/XREF_Master.pre-escala.dxf.
+
+[2026-12-16] E-082 | Textos encimados en los planos y en las láminas
+  Encontrado: un control automático de cajas de texto dio 44 pares de textos encimados en la planta (BANDEJAS + CANALIZACIONES + TABLEROS) y ninguno en la terraza ni en los unifilares. Causa: las etiquetas de unidades interiores (UI-xx-FX / NPT +2.60) se habían ubicado con un desplazamiento fijo desde cada punto, y las unidades están separadas unos 1,5 m mientras que cada etiqueta mide unos 2,9 m. También chocaban rótulos de bandeja con rótulos de montantes, y etiquetas con los nombres de tableros.
+  Corrección (en el proyecto, sin tocar el harness): un acomodador de etiquetas con línea de referencia (mejoras-harness/declutter.py). Agrupa cada línea de referencia con los textos de su tramo horizontal; prueba el tramo a derecha o a izquierda, el codo subido o bajado en pasos de 0,9 m y tramos más largos; y elige la posición libre más cercana. Reglas: ningún texto sobre otro texto (margen de 0,3 m), ninguno sobre líneas o puntos del dibujo eléctrico, ninguna línea de referencia sobre textos ajenos y ninguna cruzando otra; si no hay lugar, se relaja por niveles, pero nunca se permite texto sobre texto. Resultado: 58 etiquetas, 46 movidas, 0 pares encimados (verificado con mejoras-harness/overlaps.py). La única etiqueta que quedó con su línea cruzando la bandeja es UI-11-FX. Unifilares: 0 encimados (overlaps_sld.py, que incluye atributos). Láminas A0: 0 encimados (se incluyen los textos del rótulo).
+  Para mejorar el harness: 1) ningún módulo de 291-dwg-module controla textos encimados; falta un validador que mida cada TEXT, MTEXT y ATTRIB (con la fuente real) y falle si hay choques, como el control de símbolos ("symbols sync --check"); 2) falta un acomodador de etiquetas con línea de referencia que use estas reglas, para cable-routing y room-plan; 3) la medición debe hacerse en milímetros de papel (escala de la ventana), no en unidades de modelo.
+
+[2026-12-16] E-083 | Rótulos del cliente (00_plantillas) en lugar del rótulo del harness
+  El usuario indicó que los rótulos de este proyecto están en 00_plantillas: Ford-RotuloA0-Standard-Rev3.dwg, Ford-RotuloA1-Standard-Rev3.dwg y Ford-RotuloA3-Standard-Rev3.dwg. Los archivos de plantilla no se modificaron.
+  A0 (master, A0-01-PLANTA y A0-02-TERRAZA): se copiaron del espacio papel de la plantilla el marco y la columna derecha (REFERENCES, GENERAL FLOOR PLAN MAP con el plano de planta Pacheco, tabla de revisiones, logo y rótulo Ford). Los 5 campos de la plantilla (ATTDEF sueltos en el espacio papel: APPROVED_DATE, DRAWING_DESCRIPTION, DRAWING_TYPE, SCALE y CURRENT_PAGE/TOTAL_PAGE) se pasaron a un bloque FORD-A0-CAMPOS con atributos: "CANALIZACIONES ELÉCTRICAS", "VISTA SUPERIOR DE PLANTA" o "DE TERRAZA", 1:200, 01/02 o 02/02 y fecha DD/MM/AAAA (sin aprobar). La ventana del plano ocupa el área de dibujo de la plantilla (x 25-1000, y 10-831) a 1:200, y las referencias y notas pasaron al recuadro REFERENCES. DISCIPLINE se cambió de "C" a "E", como en la plantilla A3 y en el número de plano (-E-). Se quitaron el bloque SHEET del harness y el panel propio. La segunda lámina usa el mismo bloque del plano de ubicación (se borró la copia duplicada de 70.877 entidades).
+  A3 (unifilares): cada hoja inserta el bloque 291-BLK-Titleblock-Ford de la plantilla, con DRAWING_DESCRIPTION "DIAGRAMA UNIFILAR TS-CDM-0X", DRAWING_TYPE "ENTRADA Y CABECERA" o "CIRCUITOS a A b", SCALE S/E y PAGE nn/NN. Las notas de la hoja 1 pasaron a la zona superior, porque el área útil de Ford es y 64-287.
+  Verificado al reabrir los DWG: escala de página 1:1, ventana 1:200 y campos cargados.
+  Datos de la plantilla que quedan como vinieron (los define el cliente): WORK/PROJECT "XXXX - CDM LOGISTICA - HVAC", PLAN NUMBER "XXXX-107-SOXXXXXX-E-DU-001-HVAC_Sistema_A7_C9" (el mismo en todas las láminas), revisión 00 "EMITIDO PARA LICITACION (EpL)" con fecha e iniciales de la plantilla, AREA RESPONSIBLE, PROJECT MANAGER, SUPPLIER TBD y GIS.
+  Para mejorar el harness: 1) design-basis no permite usar un rótulo del cliente (DWG o DXF con bloque y atributos): siempre dibuja el rótulo IRAM propio; hace falta un campo "titleblock_template" con la ruta y el mapeo de campos (descripción, tipo, escala, fecha y página); 2) falta un módulo o comando de lámina de plano que arme la presentación (página, escala 1:1, ventana a escala según las unidades del modelo y referencias); 3) las plantillas del cliente traen ATTDEF sueltos en el espacio papel (no dentro de un bloque) y un plano de ubicación de 70.000 entidades: el harness tiene que tolerarlos (convertirlos en bloque y no duplicarlos por lámina); 4) el número de plano debería salir del harness por lámina, pero en estas plantillas es texto fijo.
+
+[2026-12-16] E-084 | Etiquetas de la terraza encimadas sin que el control las detectara
+  Encontrado al revisar la lámina A0-02 con el rótulo Ford: UE-13, UE-14 y UE-15 quedaban encimadas, y UE-02 pisaba "LLEGA MONTANTE ELÉCTRICO TS-CDM-04". El control de E-082 (cajas que se cruzan) dio 0 porque las cajas quedaban a 0,2 m (1 mm en papel) sin tocarse; lo que se encimaba eran las líneas de referencia de una etiqueta sobre el texto de la vecina. En la terraza no se había corrido el acomodador.
+  Corrección (en el proyecto): 1) control más exigente, mejoras-harness/overlaps_strict.py: margen mínimo entre textos y líneas de referencia sobre la franja central de cualquier texto; 2) acomodador (declutter.py) generalizado para recibir los archivos por argumento, con dos reglas nuevas: la línea hasta el codo no puede pasar sobre los textos de su propia etiqueta, y en el nivel estricto la línea hasta el codo mide como máximo 6 m; 3) se corrigió una falla del acomodador: una etiqueta con el codo del lado contrario al tramo horizontal se daba por "no movida" y no se reescribía (caso LLEGA MONTANTE TS-CDM-01); ahora se compara la geometría y no los parámetros. Terraza: 27 etiquetas, 13 movidas, 0 encimadas, 0 líneas sobre texto; DWG reabierto igual al DXF (32 textos). Planta: el acomodador corregido da el mismo resultado que ya tenía; solo queda UI-11-FX (E-082).
+  Para mejorar el harness: el validador de textos que se proponga en E-082 tiene que medir también las líneas de referencia sobre textos y el margen en milímetros de papel, no solo las cajas que se cruzan; si no, deja pasar etiquetas que en papel se ven encimadas.
+
+[2026-12-16] E-085 | Unifilares compactos, como el modelo del cliente (XXXX-111-SOXXXXXX-E-DU-001_HVAC_Sistema_A7_C9.dwg)
+  El usuario pidió que los unifilares sean compactos, como el modelo del cliente, que entra en una sola hoja A3. Análisis del modelo: entrada desde la blindobarra arriba; cabecera del tablero (NH00 + TSH, FI + piloto RST, MCCB general, TI + analizador PM5000) arriba de la barra; circuitos en columnas cada 13,75 mm debajo de la barra (MCB C40/C20 6 kA); LBS 40 A 4P en recuadros "UBICADO A PIE DE MÁQUINA" solo para las unidades exteriores; flecha W0x y tabla corta (designación, sección, fase, clasificación, destino). Símbolos del modelo de unos 5 a 9 mm de ancho y textos de 1,5 mm.
+  Aclaración del usuario: las unidades exteriores llevan LBS para cortar la energía en mantenimiento; las interiores no, porque el tablero está al lado (ya era así; se agregó como nota en el plano).
+  Corrección (en el proyecto, sin tocar el harness): nuevo generador mejoras-harness/unifilar_compacto.py. La primera hoja lleva entrada, cabecera y los primeros 18 circuitos; las siguientes continúan la barra. Separación entre circuitos de 19,5 mm, que es lo mínimo con los bloques maestros del harness a escala 1 y sus atributos (las etiquetas del MCB y "CABLE OUT" ocupan unos 18 mm a la izquierda de la línea). Tabla de 7 filas; la longitud del circuito quedó en la memoria de cálculo. Hojas: TS-CDM-01 1 (antes 2), TS-CDM-02 3 (antes 6), TS-CDM-03 2 (antes 3), TS-CDM-04 2 (antes 4), TS-CDM-05 1 (antes 3). Verificado: 0 textos encimados; DWG reabierto igual al DXF (bloques, escala y atributos). Copias de las versiones anteriores en el scratchpad (bak_sld_10porhoja).
+  Para mejorar el harness: 1) single-line-diagram no tiene un modo compacto: falta poder elegir la separación entre circuitos, los circuitos por hoja y poner cabecera y circuitos en la misma hoja; 2) los bloques maestros escriben textos fijos ("MCB", "SW", "3PH", "CABLE OUT") que ocupan lugar y repiten información; conviene que el texto fijo sea un atributo opcional, para poder ocultarlo en diagramas compactos; 3) los símbolos del harness son unas 2 veces más grandes que los del modelo del cliente (MCB de 32,5 mm de alto contra 16,5 mm); sería útil un juego de bloques de tamaño reducido, o un factor de escala de presentación en design-basis, sin cambiar el bloque maestro.
+
+[2026-12-16] E-086 | Tabla de cargas reducida y fusible para los pilotos
+  Pedido del usuario: 1) la tabla de cargas del unifilar lleva solo DESIGNACIÓN, DESTINO / EQUIPO, SECCIÓN y FASE; Ib, In y caída están en la memoria de cálculo (y la protección ya figura en el diagrama); 2) arriba de los pilotos RST siempre van fusibles, nunca un MCB ni un RCCB.
+  Error propio: el piloto RST estaba protegido con un RCCB 4P 2 A (lv_rccb). Se reemplazó por el fusible de la biblioteca (lv_fuse, "FI 2 A", como el modelo del cliente). Tabla de 4 filas (29,5 mm en vez de 41 mm). Notas nuevas: "Ib, In y caída de cada circuito: ver memoria de cálculo" y "Pilotos de fase protegidos con fusibles". Verificado: 0 textos encimados, ningún RCCB en los cinco DWG, DWG reabierto igual al DXF.
+  Para mejorar el harness: single-line-diagram debería traer la regla "la señalización (pilotos) se protege con fusibles" en el armado de la cabecera, y las filas de la tabla de cargas deberían poder configurarse en design-basis (por ejemplo, solo designación, destino, sección y fase).
+
+[2026-12-16] E-087 | ERROR DE SÍMBOLOS DEL HARNESS: tamaños inconsistentes en sld-lv-symbol
+  Encontrado por el usuario: en el unifilar algunos símbolos se ven más grandes que otros. Causa en 291-dwg-module: los símbolos de catalog.json con origin "drawn" (dibujados por el harness: lv_fuse, lv_switch_disconnector, lv_pilot_lamp) usan una grilla común (cuerpo del fusible 2 x 7 mm, círculos de 10 mm), pero varios de origin "extracted" (tomados de dibujos externos) quedaron en otra escala:
+    - lv_fuse_disconnector_nh00: cuerpo 3,3 x 10,2 mm (lv_fuse: 2 x 7) -> 1,46 veces más grande;
+    - lv_spd_varistor: cuerpo 4,1 x 16,6 mm -> unas 1,66 veces más alto que un cuerpo de 10 mm;
+    - lv_earth_pe: círculo de 13,9 mm (lv_pilot_lamp y lv_ct: 10 mm) -> 1,39 veces más grande.
+    Sí coinciden con la grilla: lv_ct (10 mm), lv_network_analyzer_ar (10 mm de ancho), la cuchilla de lv_mcb (igual a lv_switch_disconnector), lv_mccb_basic y lv_three_phase_marker.
+  Corrección en el proyecto (la biblioteca no se modificó): el generador de unifilares crea copias locales de esos tres bloques con sufijo "-CDM" y el dibujo escalado desde el borne superior (NH00 x0,69, SPD x0,60, PE x0,72); los textos fijos y los atributos mantienen su tamaño; el borne inferior se recalcula con el mismo factor. Se agregaron tramos de conductor entre NH00, SPD y PE para que sus rótulos no se toquen. Verificado: 0 textos encimados y DWG reabierto igual al DXF en los cinco tableros.
+  Para mejorar el harness: 1) normalizar en la biblioteca los símbolos "extracted" a la grilla de los "drawn" (o documentar la grilla en el ADR 0008) y regenerar sus DXF maestros; 2) agregar a "symbols sync --check" un control de tamaño del cuerpo (por ejemplo, círculos de 10 mm, fusibles de 7 mm) que marque los símbolos fuera de la grilla; 3) además, los textos fijos repiten lo que dice el atributo TAG (PE/PE, TI/CT, RST/H, FI/FUSE, TSH/SPD), ver E-085.
+
+[2026-12-16] E-088 | Diferenciales arriba de los MCB y balance de fases
+  Pedido del usuario: agregar protección diferencial arriba de los MCB según el sistema y su capacidad, analizando los planos TM del fabricante, y balancear las cargas. Plan presentado y aprobado ("actualiza los diagramas").
+  Datos: los planos TM (01_entrada/TM/*Wiring*) solo dan modelo y corriente por módulo e interior ("31A 3ph", "13,6A 3ph", "5,9A 1ph"); no indican diferencial. Criterio Daikin tomado de 03_datos/investigacion-canalizacion.json (fuente secundaria: fragmentos de manuales VRV IV/RXYQ): diferencial por unidad exterior, de alta velocidad (0,1 s), de 200 a 300 mA, apto para la fuga en alta frecuencia del inverter. Conviene confirmarlo con el manual de instalación completo del RXYQ-T.
+  Criterio aplicado (mejoras-harness/rcd_assign.py, escrito en 03_datos/circuitos-tableros.json, campo "diferencial" por circuito y "balance_y_diferenciales"; copia previa en el scratchpad):
+    - exteriores: un diferencial 4P por módulo, tipo B, 300 mA; calibre >= MCB (40 A, o 25 A en los módulos C25);
+    - interiores: tipo A, 30 mA, uno cada 2 circuitos seguidos del mismo tipo; calibre >= suma de los MCB (2 x C20 -> 40 A; 1 x C20 -> 25 A); las dos FXMQ monofásicas (R y S) comparten uno de 25 A 4P;
+    - cantidades: TS-CDM-01 6 B + 2 A; 02 27 B + 10 A; 03 13 B + 4 A; 04 15 B + 3 A; 05 6 B + 4 A (67 tipo B y 23 tipo A).
+  Balance de fases (Ib): casi todas las cargas son trifásicas; las únicas monofásicas son las dos FXMQ250PVM (5,9 A) de TS-CDM-02, ya en R y S (el mejor reparto posible con dos cargas). Desbalance: 0 % en 01, 03, 04 y 05; 0,58 % en 02 (R 1020,4 / S 1020,4 / T 1014,5 A). El balance figura en el unifilar de cada tablero.
+  Dibujo: símbolo lv_rccb de la biblioteca (tamaño verificado: misma cuchilla que lv_mcb; no requiere ajuste), arriba de cada MCB; en interiores el diferencial alimenta una barra propia con sus 2 MCB. Separación de 29 mm entre dos columnas con diferencial y de 19,5 mm en el resto; ningún grupo queda partido entre hojas. Se subió la barra a y=208 y se reordenó la cabecera; la fila de destino de la tabla pasó a 16 mm (el modelo FXVQ500NY16 no entraba). Hojas: 01 1, 02 4, 03 2, 04 2, 05 1. Verificado: 0 textos encimados, DWG reabierto igual al DXF, cantidad de diferenciales por tipo correcta.
+  Conflicto de criterio que queda registrado: la base de diseño de 291-lv-module fija 30 mA para todos los circuitos (AEA 771); para las exteriores se usó 300 mA tipo B por indicación del fabricante (con 30 mA el inverter dispara en falso). La protección de personas en las exteriores queda a cargo de la puesta a tierra y del corte automático del MCB.
+  Para mejorar el harness: 1) design-basis tiene una sola "rcd_sensitivity_ma" para todo el proyecto: debería permitir sensibilidad y tipo (A, F, B) por clase de carga (inverter, motores, tomas); 2) single-line-diagram no dibuja diferenciales agrupados (un diferencial que alimenta varios MCB); 3) falta un paso de balance de fases que reparta las monofásicas y publique R/S/T y el desbalance; 4) catalog.json no tiene un slot "tipo" (A/F/B) en lv_rccb: se usó TAG para "Tipo B" / "Tipo A".
+
+[2026-12-16] E-089 | Separación única entre circuitos y texto de la tabla horizontal
+  Pedido del usuario: todas las flechas CABLE OUT a la misma distancia, para que las columnas de la tabla midan lo mismo, y el texto de destino/equipo a 0° (no girado).
+  Error propio: en E-088 se usaron dos separaciones (29 mm entre dos columnas con diferencial y 19,5 mm en el resto), y la tabla quedó con columnas desiguales.
+  Corrección: separación única de 29 mm en todos los circuitos (mínimo para dos diferenciales lv_rccb seguidos: 12,5 mm a la derecha de la línea más 15,5 mm de rótulo a la izquierda). Destino y equipo en dos renglones horizontales, centrados; la fila pasó de 16 a 7 mm. Verificado: separación entre CABLE OUT = 29,0 mm en todas las hojas, ningún texto girado, 0 textos encimados, DWG reabierto igual al DXF. Hojas: 01 1, 02 4, 03 2, 04 2, 05 2.
+  Para mejorar el harness: el símbolo lv_rccb ocupa 12,5 mm a la derecha de su línea (toroide y botón de prueba) y obliga a separar los circuitos 29 mm; una variante compacta del diferencial (como la de los planos del cliente) permitiría volver a unos 20 mm y meter más circuitos por hoja.
+
+[2026-12-16] E-090 | Escala de tipos de línea (LTSCALE) en unifilares y láminas
+  Pedido del usuario: ajustar los LTS para que las líneas de trazos se vean bien.
+  Encontrado: 1) unifilares: el tipo de línea DASHED de la capa U-LIMITE (recuadros) no estaba definido en el archivo (ezdxf.new sin tipos de línea), y LTSCALE estaba en 0,5, lo que achicaba a la mitad el trazo de los bloques del harness (SVG_3_1 = 3 mm / 1 mm); 2) master A0: LTSCALE 1 con PSLTSCALE 1, y los tipos de línea de la arquitectura base (HIDDEN 0,25/0,125, DASHDOT 0,5/0,25, HIDDEN2) son de acad.lin en pulgadas; a 1:200 en papel daban trazos de 0,25 mm y se veían continuos (el original del cliente usa LTSCALE 5 en metros).
+  Corrección (en el proyecto): unifilares con DASHED métrico (3 mm de trazo y 1,5 mm de espacio), LTSCALE 1 y PSLTSCALE 1. Master con LTSCALE 25 (HIDDEN = 6,25 mm de trazo en papel, como el original del cliente); las 8 entidades con tipo de línea del plano de ubicación Ford (CENTER2, métrico de acadiso.lin, en espacio papel) se compensaron con su escala propia /25 para que no queden continuas. Los planos base del cliente (xref) no se tocaron. Verificado al reabrir los DWG: LTSCALE, PSLTSCALE y DASHED conservados.
+  Para mejorar el harness: 1) single-line-diagram y los generadores de planos deben crear los tipos de línea que usan (métricos, de acadiso.lin) y fijar LTSCALE/PSLTSCALE según la unidad del modelo y la escala de la ventana; 2) falta un control que avise de tipos de línea usados y no definidos, y de patrones en pulgadas dentro de un dibujo métrico.
+
+[2026-12-16] E-091 | Consulta del usuario: cómo se armaron los unifilares y cómo se supo qué máquina va en cada tablero
+  Respuesta dada (resumen de lo hecho en E-031, E-041, E-073, E-074 y H-016/H-021):
+    - Corriente de cada equipo: de los planos TM (diagramas de cableado Daikin), por MODELO: RXYQ46THY1 = 31+31+28 A, RXYQ50THY1 = 3 x 31 A, RXYQ24THY1 = 3 x 16,1 A, RXYQ26THY1 = 22+16,1+16,1 A, RXYQ30THY1 = 24+22+16,1 A, RXYQ16TY1 = 31 A, FXVQ500NY16 = 13,6 A 3F, FXMQ250PVM = 5,9 A 1F.
+    - Qué modelo es cada unidad del plano: por la etiqueta escrita junto a cada unidad en el techo/planta (por ejemplo "UE-08 ... RXYQ46THY1"). No se pudo usar el sistema de TM porque TM nombra por zona y "Out n" (A11, H7-J9, G16-J15,5, ...) y el plano no tiene esa zona: no hay tabla que relacione TM con las etiquetas del plano.
+    - Qué tablero alimenta cada interior: los óvalos rojos que dibujó el usuario sobre la imagen del autoruteo (3, 19, 7, 6 y 8 unidades); las que quedaron fuera de un óvalo, al más cercano.
+    - Qué tablero alimenta cada exterior: por menor recorrido (tablero -> montante termomecánico en planta -> unidades en la terraza), NO por sistema VRV.
+    - Circuitos: uno por módulo exterior y uno por interior (como el tablero modelo TS-HVAC-CDM-01); In = calibre siguiente a 1,25 x Ib; secciones y caídas con 291-lv-module.
+  Puntos débiles reconocidos: la asignación de exteriores es geométrica y puede separar una exterior de sus interiores; el plano tiene 43 interiores y 23 exteriores contra 29 interiores y 16 sistemas en TM; EXT-16 aparece como un solo módulo (RXYQ16TY1). Para hacerlo bien falta la tabla TM -> plano (qué "Out n" de qué zona es cada etiqueta UE del plano y qué interiores cuelgan de cada una).
+  Para mejorar el harness: 1) un paso de "identificación de equipos" que lea las etiquetas del plano, las cruce con los datos del fabricante y deje el origen de cada dato (modelo, sistema, corriente) en una tabla revisable; 2) asignación de cargas a tableros por sistema VRV (exterior + sus interiores) además de por distancia; 3) que el unifilar muestre la fuente de cada carga (TM + etiqueta) para que el proyectista la pueda verificar.
+
+[2026-12-16] E-092 | Conteo de unidades: el usuario indica 44 interiores y 69 exteriores según 107-XXXX-SOXXXXXX-M-PL-001-HVAC_Sistema_Climatizacion.dwg
+  Verificación (copia exportada a DXF; el plano del cliente no se tocó):
+    - Exteriores: 23 sistemas (16 RXYQ46THY1, 6 RXYQ50THY1, 1 RXYQ24THY1) x 3 módulos = 69 módulos. Coincide con el usuario. En el plano hay textos de módulo duplicados/superpuestos (72 textos de módulo, 69 sin duplicar).
+    - En los datos usados para los unifilares hay 67 módulos: UE-16 se cargó como un solo módulo RXYQ16TY1 (31 A). Error de lectura: se tomó el texto de un módulo (RXYQ16TY1 en 7181,4;-787,5) en lugar del texto del sistema (RXYQ50THY1 "Out 1" en 7182,6;-787,4). UE-16 es un RXYQ50THY1 de 3 módulos: faltan 2 módulos de 31 A en TS-CDM-03.
+    - Interiores: el plano tiene 87 rótulos de interior porque cada unidad aparece en planta y en cortes. Solo en planta hay 46 unidades: 44 FXVQ500NY16 + 2 FXMQ250PVM. Las 44 FXVQ coinciden con el número del usuario.
+    - En los datos hay 43 (41 FXVQ + 2 FXMQ). Faltan 3 FXVQ500NY16 (13,6 A, trifásicas), comprobadas en imagen:
+        * UI_4 en (6702,4;-1726,9), grupo de UI-27/28/29 -> tablero TS-CDM-03.
+        * UI_3 en (6721,0;-1842,4), grupo de UI-04..08 -> tablero TS-CDM-02.
+        * UI_4 en (6613,9;-1866,6), grupo de UI-01/02/03 -> tablero TS-CDM-01.
+      Causa: cuando dos rótulos quedaban a menos de ~1,3 m, la identificación asignó un solo rótulo por unidad y descartó el vecino como duplicado.
+    - Consecuencia: las cargas de TS-CDM-01, 02 y 03 están subestimadas (+13,6 A; +13,6 A; +13,6 A + 2 x 31 A).
+  Para mejorar el harness: 1) contar unidades por la geometría del equipo y por rótulo, y comparar ambos; 2) separar planta de cortes antes de contar rótulos; 3) para los VRV, leer el texto del sistema (THY1) y derivar sus módulos, sin tomar un texto de módulo suelto como sistema; 4) un control de totales (unidades y módulos por modelo) contra el conteo que da el proyectista.
+
+[2026-12-16] E-093 | Corrección de E-092: se agregaron los circuitos faltantes y se regeneraron los unifilares (pedido del usuario: "si, agrega los circuitos y regenera los unifilares")
+  Datos (03_datos; respaldo previo en scratchpad/bak_faltantes):
+    - identificacion-ui.json, trazado-v2.json, tableros-TS-CDM.json y alimentacion-ui.json: nuevas UI-44-FX (TS-CDM-01, UI_4), UI-45-FX (TS-CDM-02, UI_3) y UI-46-FX (TS-CDM-03, UI_4), FXVQ500NY16 13,6 A 3F. Posiciones y bajadas medidas sobre la planta de M-PL-001. Se numeraron a continuación (44-46) para no renumerar las 43 que ya están en los planos.
+    - canalizaciones.json: EXT-16 pasa de RXYQ16TY1 a RXYQ50THY1 (3 módulos de 31 A).
+    - Totales: 69 módulos exteriores y 46 interiores (44 FXVQ + 2 FXMQ); 115 circuitos (antes 110).
+  Cálculo (04_calculo-bt, 291-lv-module): load-schedule y feeder-sizing regenerados con bt_inputs.py. Se mantuvieron los ajustes manuales hechos después: caños de exterior con 1 circuito, entradas solo de TS-CDM-01/05 con su MCCB, y nivel de cortocircuito de 6 kA. Estado "issuable".
+    - Circuitos nuevos: 16 mm2 Al con caída máxima del 0,45 %; los módulos de UE-16 llevan 25 mm2 con caída de hasta 1,13 %.
+    - Entrada de TS-CDM-01: Ib 234,4 A, MCCB 250 A, 240 mm2 Al (Iz 287 A): sigue cumpliendo.
+  Diferenciales y balance (rcd_assign.py): 01 -> 8 diferenciales, desbalance 0 %; 02 -> 38, 0,57 %; 03 -> 19, 0 %; 04 y 05 sin cambios.
+  Ib por tablero: 01 = 234 A; 02 = 1032 A; 03 = 562 A; 04 = 532 A; 05 = 289 A. TS-CDM-02, 03 y 04 siguen por encima de los 400 A de la blindobarra ("ENTRADA A DEFINIR"): pendiente de decisión del usuario.
+  Unifilares: hojas 01 = 1, 02 = 4, 03 = 2, 04 = 2, 05 = 2. 0 superposiciones. Al reabrir los DWG de 01, 02 y 03, los bloques y atributos son iguales a los del DXF. Vistas regeneradas.
+  Pendiente: las plantas y el master (02_planos) todavía no muestran UI-44/45/46 ni sus bajadas, y 05_dibujo/imports/low-voltage.json no se regeneró.
+  Para mejorar el harness: 1) bt_inputs.py no conserva los ajustes manuales hechos después sobre los inputs (sobrescribe todo). Hace falta separar los datos de origen de los ajustes, o que el script lea los ajustes de un archivo propio. 2) Agregar una unidad obliga a correr cinco pasos a mano (datos, cargas, cálculo, diferenciales y dibujo): conviene un solo comando que los encadene.
+
+[2026-12-16] E-094 | Consulta del usuario: "¿por qué tenemos uno de 1000 A? ... hay uno que vamos a tener que dividir ... ¿cómo estás sumando todo?"
+  Cómo se suma (bt_inputs.py + 291-lv-module):
+    - Ib del tablero = suma directa de la corriente de TM de cada circuito, con simultaneidad 1,0. Las cargas trifásicas suman en las tres fases; las monofásicas (FXMQ, 5,9 A) suman solo en su fase.
+    - Exterior: 3 módulos por sistema (RXYQ46 = 31+31+28 = 90 A; RXYQ50 = 93 A; RXYQ24 = 48,3 A). Interior FXVQ: 13,6 A.
+  Desglose actual:
+    - TS-CDM-01: 2 sistemas (180 A) + 4 interiores = 234 A.
+    - TS-CDM-02: 9 sistemas (UE-10..15, 17, 18, 21 = 783 A) + 20 interiores (249 A) = 1032 A.
+    - TS-CDM-03: 5 sistemas (453 A) + 8 interiores = 562 A.
+    - TS-CDM-04: 5 sistemas (450 A) + 6 interiores = 532 A.
+    - TS-CDM-05: 2 sistemas (180 A) + 8 interiores = 289 A.
+    - Total: 2649 A.
+  Causa del desbalance entre tableros: los exteriores se asignaron por menor recorrido (E-091). Así TS-CDM-02 quedó con 9 de los 23 sistemas, porque está más cerca del montante que va a la zona de la terraza donde están juntos. No se fijó un tope de carga por tablero.
+  Referencia del cliente: el tablero modelo TS-HVAC-CDM-01 alimenta 3 sistemas (9 módulos) más sus interiores desde una blindobarra de 400 A (LBS 320 A). Con ese criterio, los 23 sistemas necesitan unos 8 tableros, no 5.
+  Además, la suma de todo (2649 A) supera la blindobarra de 400 A aunque se dividan los tableros: hacen falta varias blindobarras, otra alimentación o un factor de simultaneidad justificado.
+  Para mejorar el harness: 1) la asignación de cargas a tableros debe tener un tope (Ib máxima por tablero según su alimentación) y agrupar por sistema VRV; 2) un control que compare la suma de tableros con la capacidad de la fuente antes de dibujar; 3) dejar explícito en la memoria qué corriente se suma (máxima de placa / TM) y con qué simultaneidad.
+
+[2026-12-16] E-095 | Pedido del usuario: "optimizar para disminuir y equilibrar que cada tablero tenga capacidades similares ... que estén cerca ... si es necesario metemos más tableros ... dame una propuesta ... activa el congreso de profesionales"
+  Hallazgos previos al congreso:
+    - Montantes termomecánicos: la cantidad de cañerías de cobre de sus etiquetas (MT-01..MT-11) suma 23, una por sistema. Si cada sistema va al montante más cercano (respetando esa cantidad) y cada interior también, quedan exactamente 2 interiores por sistema. Es un criterio para agrupar por sistema VRV sin la tabla de TM (es una deducción). Script: scratchpad/grupos_montante.py.
+    - Blindobarra: PTA-BLINDOBARRA tiene 20 tramos rectos de 40-57 m (mitad oeste y mitad este), no un solo tramo. Cada tablero actual toma de un tramo distinto. Todos los montantes tienen un tramo a 0,8-20 m. Script: scratchpad/bb_runs.py.
+  Congreso (291-lv-module, skill brainstorm): distribución, protecciones y obra, en Haiku con esfuerzo bajo. Hicieron propuesta y crítica (2 rondas). Su memoria (knowledge/experts) estaba vacía y usaron las tablas AEA de knowledge/standards, pendientes de revisión.
+    - Consenso: 9 tableros (5 existentes y 4 nuevos al pie de MT-04, MT-11, MT-10 y entre MT-08/MT-09). Máximo 361 A y mínimo 234 A. Detalle en 03_datos/propuesta-division-tableros.md.
+    - Descartadas: 8 tableros con 521 A (necesita simultaneidad 0,77 sin respaldo); 8 tableros repartiendo MT-04 (72 m); 11 tableros de 320 A (respaldo); pares de montantes lejanos (90 y 132 m).
+    - Queda abierto: MT-09 (52 A) a 47-57 m, o un 10.º tablero chico.
+  Error del harness: "harness.py council <proyecto> propose <archivo>" responde "simulate the project before the debate". El proyecto real no se corrió con "simulate", así que el congreso no puede quedar registrado en el harness. La propuesta quedó en 03_datos y en este log.
+  Para mejorar el harness: 1) permitir registrar un congreso en un proyecto real sin simulación previa; 2) agregar al lv-module un paso de "reparto de cargas en tableros" con tope por derivación, agrupación por sistema y distancia máxima; 3) cargar en la memoria de los expertos lo aprendido (montantes como indicador de sistema, LBS sin protección, tope por derivación).
+
+[2026-12-16] E-096 | Pregunta del usuario sobre E-095: "¿me propones que cada plataforma tenga su propio tablero?"
+  Respuesta: casi, pero el criterio es el montante termomecánico (MT), no la plataforma. 11 montantes van a 9 tableros. 7 tableros toman un solo montante (MT-01, 02, 03, 04, 07, 10, 11) y 2 tableros juntan dos montantes cercanos (MT-05+MT-06 y MT-08+MT-09), porque solos quedarían muy chicos (90-142 A).
+  No se verificó si "plataforma" del plano TM coincide 1 a 1 con cada montante. Está pendiente de que el usuario lo confirme.
+  Para mejorar el harness: el paso de reparto de cargas debería reconocer las "plataformas" o zonas de equipos del plano TM como unidad de agrupación, y dejar escrito cuál usa (plataforma, montante o sistema).
+
+[2026-12-16] E-097 | Corrección del usuario a E-095/E-096: "el tema es que vas a bajar para subir a otro lugar, no es accesible".
+  Regla nueva: un tablero no puede alimentar dos plataformas o montantes, porque el cable bajaría de una y subiría a otra. La versión 1 juntaba MT-05 + MT-06 (TS-CDM-04) y MT-08 + MT-09 (TS-CDM-09).
+  Propuesta versión 2: 11 tableros, uno por montante. Se agregan TS-CDM-10 (MT-06, 117 A) y TS-CDM-11 (MT-09, 52 A). TS-CDM-04 baja a 234 A y TS-CDM-09 queda en MT-08 con 234 A. Máximo 361 A, mínimo 52 A. Está en 03_datos/propuesta-division-tableros.md (la versión 1 está en scratchpad/propuesta-v1.md).
+  Los tres expertos no detectaron esta restricción: midieron distancias en planta y no tuvieron en cuenta los cambios de nivel.
+  Para mejorar el harness: 1) en el reparto de cargas, la distancia tiene que tomar el recorrido real con cambios de nivel, no solo la distancia en planta; 2) agregar la regla "un tablero por plataforma o montante, sin bajar y volver a subir" como restricción dura; 3) cargarla en la memoria de lv-distribution-expert y lv-works-expert.
+
+[2026-12-16] E-098 | El usuario actualizó 01_entrada/TM: DWG nuevo (13,1 MB, antes 12,1 MB) y SISTEMAS_EN_PLANTA_Y_TERRAZA.png con grupos A-F. Indicó: "los códigos de planta no coinciden con los de TM; guiarse por el nombre de los archivos, que representan aproximadamente columnas y ejes".
+  DWG nuevo: 11 montantes "SUBE HASTA NPT +7.06" (A/7, J/9, G/12,2, J/14,2, H/11, F/14,2, A/13, J/12,2, B/11 ×2, B/10,2) y 23 sistemas (22 RXYQ50 + 1 RXYQ24). Se movieron los textos de terraza (y −1000) y cambiaron los RXYQ46 a RXYQ50. Capas nuevas útiles: PLATAFORMA PROPUESTA y PLATAFORMAS EXISTENTES.
+  Archivos TM vigentes (sin "x"): 13 sistemas, 39 módulos, 24 interiores. Correspondencia por nombre: _A = H7-J9, _C = Cortina (J/12), _E = A5-B7; G15-J15,5 = grupo B (J/15); A11 y A12-B12,5 = lado oeste. Sin archivo: F/14,2, G/12,2 (grupo D), H/11 y B/10,2 (su archivo xA9,5-B10,5 está descartado).
+  Conflicto: el DWG tiene 23 sistemas y TM 13. Diferencias por zona en 03_datos/propuesta-division-tableros.md (versión 3). No se resolvió: queda para el usuario.
+  Propuesta versión 3: un tablero por plataforma, 11 tableros. 4 de los 5 existentes ya están sobre su plataforma (TS-01 A/6,6, TS-02 J/8,7, TS-04 A/11,6, TS-05 A/10,0). TS-03 queda a 26 m de E/14,2. Máximo 361 A.
+  Etiquetas FXVQ en el DWG: 87 textos (incluyen cortes y vistas), no sirven para contar interiores por montante. Se usó 2 interiores por sistema (CDM_HVAC-SISTEMAS-VRV.xlsx).
+  Para mejorar el harness: 1) leer los .xml de TM (Material List y Unit Details) como fuente de corrientes por sistema; 2) leer la ubicación por ejes desde el nombre del archivo y cruzarla con la grilla del DWG; 3) usar las capas de plataformas para ubicar tableros; 4) avisar cuando la cantidad de sistemas del DWG y de TM no coincide.
+
+[2026-12-16] E-099 | Decisión del usuario: "manda TM, y pasa TS-CDM-03 a su plataforma".
+  Aplicado: TS-CDM-03 movido de (6676,48; -1728,00) a (6675,50; -1754,65), extremo este de la plataforma propuesta E/14,2, junto al montante F/14,2. Respaldo en scratchpad/bak_ts03. alimentadores-tableros.json y bandejas-autoruteo.json todavía tienen la posición vieja: se regeneran cuando se confirme el reparto.
+  Propuesta versión 4 (solo TM): 13 sistemas, 24 interiores, 1453,7 A. Un tablero por plataforma: TS-01 A5-B7 360,6 A; TS-02 H7-J9 360,6 A; TS-03 G15-J15,5 Out 1 117,2 A; TS-04 A11 188,0 A; TS-05 sin carga; TS-06 (nuevo, A/12,4) A12-B12,5 234,4 A; TS-07 (nuevo, J/14,4) G15-J15,5 Out 2 117,2 A; TS-08 (nuevo, J/12) cortina 75,7 A.
+  Supuesto: el nombre "G15-J15,5" es un rango de ejes de G a J, así que un sistema va en cada extremo. Queda para que el usuario lo confirme.
+  Observación: los datos actuales (03_datos, 04_calculo-bt, unifilares) se armaron con 23 sistemas del DWG viejo. Con TM hay que rehacerlos desde cero.
+  Para mejorar el harness: interpretar el nombre de los archivos TM como rango de ejes; regla "manda TM sobre el DWG" como configuración del proyecto; marcar un tablero sin carga en vez de dejarlo sin aviso.
+
+[2026-12-16] E-100 | Pedido del usuario: "agarra el xref master, aplica diferentes colores según los diferentes sistemas ... pon el nombre del archivo de TM ... en un cuadro a cada sistema".
+  Problema encontrado: BASE-PLANTA y BASE-TECHO eran del DWG viejo de TM (por ejemplo, los interiores de E/14,2 estaban en y -1727 y ahora están en -1754). Con eso el chequeo no servía.
+  Hecho:
+    1) Bases actualizadas desde el DWG nuevo con el mismo criterio de antes: se separa por el centro de cada entidad (x < 7000 planta, x >= 7000 techo), la capa 0 pasa a X-BASE-CAPA-0, los textos a X-TEXTO-BASE-OCULTO (apagada) y todo queda en gris. Se verificó que con el DWG viejo esta regla reproduce exactamente el techo (28.735 entidades). Script: mejoras-harness/refresh_bases.py.
+    2) Dos xrefs nuevas: PTA-SISTEMAS-TM (planta) y PTA-SISTEMAS-TM-TERRAZA (terraza). Tienen una capa por archivo TM con su color: A5-B7 rojo, H7-J9 verde, G15-J15,5 azul, A12-B12,5 magenta, A11 naranja, Cortina cian; en gris xA9,5-B10,5 (descartado), grupo D (F/12,2) y H/11, sin archivo TM. En terraza hay un rectángulo por sistema exterior; en planta, uno por plataforma. Cada grupo tiene un cuadro con el nombre del archivo TM, lo que dice TM y lo que hay en el DWG. Script: mejoras-harness/sistemas_tm.py. Datos: 03_datos/sistemas-tm.json.
+    3) Las dos xrefs se agregaron a XREF_Master con los mismos puntos de inserción que BASE-PLANTA y BASE-TECHO. Se exportó todo a DWG y se reabrió el master: 9 xrefs con las rutas correctas.
+  Respaldos: 99_archivo/respaldos/*.antes-de-TM-1612.(dxf|dwg). Vistas: 02_planos/vistas/sistemas-tm-planta.png y sistemas-tm-terraza.png.
+  Pendiente: PTA-TABLEROS, PTA-CANALIZACIONES, PTA-TERRAZA y PTA-BANDEJAS siguen con el diseño de los 23 sistemas viejos. Se rehacen cuando el usuario confirme el reparto.
+  Para mejorar el harness: un comando "refrescar base" que repita la separación, el gris y la ocultación de textos cuando el cliente manda un DWG nuevo; una capa de control "sistemas por archivo TM" generada automáticamente.
+
+[2026-12-16] E-101 | Correcciones del usuario sobre E-100 y verificación de la documentación TM del fabricante.
+  Usuario: A5-B7 faltan 2 UI y 3 UE; H7-J9 ok; Cortina ok; A9,5-B10,5 ok (6 UI: 4 en una plataforma y 2 en otra); lo que marqué A11 es A12-B12,5 (4 UI en una plataforma y 2 en la de A9,5-B10,5); lo que marqué A12-B12,5 es A11 y le falta 1 UI.
+  Causa: la documentación interna de algunos archivos dice una cosa y el nombre del archivo otra. Se cruzaron todos los formatos (xml, docx/odt/xlsx, DXF de cañerías y de cableado; los .vrv están cifrados y no se pueden leer):
+    - CDM_HVAC_A12-B12,5.xml es copia exacta (mismo md5) de CDM_HVAC_G15-J15,5.xml: 2 sistemas, 4 UI. INCORRECTO. El .docx y los DXF Out 1..3 dicen 3 x RXYQ46THY1 y 6 FXVQ500NY16 (UI_1..UI_6). Vale esto último.
+    - xCDM_HVAC_A9,5-B10,5.xml: 3 x RXYQ46THY1 + 6 FXVQ500NY16. La "x" no significa descartado: el usuario lo confirma vigente.
+    - CDM_HVAC_A5-B7: xml y DXF dicen 3 x RXYQ50THY1 + 6 UI. Dentro del DXF el proyecto figura como "CDM_HVAC_A15-B7" (error de tipeo); xCDM_HVAC_A15-B7.docx es el mismo informe.
+    - CDM_HVAC_A11 (proyecto interno CDM_HVAC_Sis_A11): RXYQ50THY1 (UI-1, IUI-2) + RXYQ26THY1 (UI-3) = 2 sistemas, 3 UI. xml, docx y DXF coinciden.
+    - Cortina: el .xml y el .docx (18-11) dicen RXYQ30THY1 + 1 FXVQ500NY16, igual que el xCDM-HVAC_Cortina_de_Aire DXF (versión vieja). Los DXF _C de cañerías y cableado (proyecto "Cortina_de_Aire_CUI-Hr", 04-12-2026) dicen RXYQ24THY1 (3 x RXYQ8TY1, 16,1 A 3F) + 2 FXMQ250PVM (5,9 A 1F). Vale esta, que coincide con el DWG y el usuario la da por correcta.
+    - H7-J9 y G15-J15,5: todos los formatos coinciden (3 x RXYQ50 + 6 UI; 2 x RXYQ46 + 4 UI).
+  Ubicación corregida en el DWG:
+    - A11: plataforma A/12,4 (montante A/13). El DWG tiene 1 sistema RXYQ50 y 2 UI: faltan 1 UI y el RXYQ26THY1 (3 módulos). El usuario mencionó solo la UI faltante; la falta del RXYQ26 surge de TM y queda para que la confirme.
+    - A12-B12,5: A/11,6 (4 UI) + 2 UI en A/10,8 (se toman las 2 del norte). En terraza tiene 3 de los 4 sistemas de B/11.
+    - A9,5-B10,5: A/10,0 (4 UI) + 2 UI en A/10,8 (las 2 del sur). En terraza: los 2 sistemas de B/10,2 y 1 de B/11 (no se sabe cuál).
+    - A5-B7: A/6,6. Al DWG le faltan 1 sistema (3 módulos) y 2 UI.
+  Totales según TM verificado: 17 sistemas, 33 UI (31 FXVQ500 + 2 FXMQ250). Sin contar el grupo D (F/12,2) ni H/11, que siguen sin archivo.
+  Actualizado: PTA-SISTEMAS-TM y PTA-SISTEMAS-TM-TERRAZA (dxf y dwg), 03_datos/sistemas-tm.json y las vistas. Respaldo de la versión 1 en 99_archivo/respaldos/PTA-SISTEMAS-TM*.v1.dxf.
+  LECCIÓN PARA EL HARNESS: antes de usar cualquier documentación del fabricante hay que verificar su consistencia en TODOS los formatos de cada archivo (nombre de archivo, nombre interno del proyecto, xml, informe, DXF de cañerías y de cableado, fecha) y buscar archivos duplicados (md5). Si no coinciden, gana el más reciente y el que coincide con el plano, y se pregunta al usuario. Un prefijo "x" en el nombre no indica que el archivo esté descartado. Proponer un paso "consistencia-TM" en el harness que arme esta tabla automáticamente (scripts base en mejoras-harness: tm_sys.py, tm_dxf.py).
+
+[E-102] 2026-12-16 — Revisión por partes: G15-J15,5 y grupos del centro
+- Usuario: "G15-J15,5 pertenece solo al grupo de la derecha. La cortina de aire es correcta. Falta determinar los 3 del centro."
+- Error mío (E-101): asigné G15-J15,5 a dos plataformas (E/14,2 y J/14,4) y 4 sistemas de terraza (F/14,2 y J/14,2)
+  porque el DWG tenía 4 UE y 8 UI. TM dice 2 x RXYQ46THY1 + 4 FXVQ500NY16 = solo J/14,4 (4 UI) + 2 sistemas J/14,2. Ahora coincide.
+- Corregido el overlay (v3): G15-J15,5 = J/14,4 + terraza J/14,2.
+- Quedan POR DETERMINAR, sin archivo TM (gris), los 3 grupos del centro:
+    E/14,2: 2 sistemas (terraza F/14,2) y 4 UI
+    F/12,2: 3 sistemas (terraza F-G/12) y 6 UI
+    H/11:   3 sistemas (terraza H/11) y 6 UI
+- Estado revisado por el usuario: A5-B7, H7-J9, Cortina, A9,5-B10,5, A11, A12-B12,5, G15-J15,5. Abierto: los 3 del centro
+  y confirmar si a A11 le falta el RXYQ26THY1 en el DWG.
+- Lección para el harness: si un archivo TM tiene menos sistemas que el grupo del DWG que lo rodea, no repartirlo en
+  varias plataformas para "llenar": asignarlo a la plataforma cuyo conteo de UI coincide exacto con TM y dejar el resto
+  como "por determinar". Comparar conteo de UI por plataforma antes de agrupar por cercanía de nombre/eje.
+- Archivos: 02_planos/PTA-SISTEMAS-TM*.dxf/.dwg, 03_datos/sistemas-tm.json, 02_planos/vistas/sistemas-tm-*.png.
+  Respaldo v2 en 99_archivo/respaldos/PTA-SISTEMAS-TM*.v2.dxf.
+
+[E-103] 2026-12-16 — Revisión completa de 01_entrada/TM y marca "_asignado"
+- Pedido del usuario: "analiza toda la documentacion para saber si nos quedo algo sin asignar y lo que ya esta asignado colocale al final _asignado".
+- Se renombraron 45 archivos agregando "_asignado" antes de la extensión. Lista en 03_datos/tm-archivos-asignados.csv (nombre original -> nuevo).
+- Archivos revisados por primera vez:
+  * xCortina_de_Aire_CUI-Hr.doc: NO es un .doc de Word, es un ODT (zip OpenDocument) con extensión cambiada.
+    Contenido: "Cortina_de_Aire_CUI-Hr", 04/12/2026, RXYQ24THY1 (3 x RXYQ8TY1) + 2 FXMQ250PVM (5,9 A, 230 V 1ph).
+    Es el informe VIGENTE de la cortina (coincide con los DXF _C y con el plano) aunque empieza con "x". Asignado.
+  * CDM_HVAC_G15-J15,5.xlsx: 2 x RXYQ46THY1 (16+16+14) + 4 FXVQ500NY16. Coincide con odt/xml/dxf. Asignado.
+  * CDM_HVAC-SISTEMAS-VRV.xlsx: hoja general, sin ubicación. Dice "RXYQ16TY1 x 3 por sistema (110 kW) y 2 FXVQ500NY16 por sistema",
+    y que la salida de la FXVQ500 se adapta a una cortina de 3700x90 mm. No coincide con ningún sistema TM (son RXYQ46/50, no 3xRXYQ16).
+    Se toma como hoja de criterio, no se asigna.
+- Quedan SIN "_asignado" y por qué:
+  * 107-XXXX-...-HVAC_Sistema_Climatizacion.dwg: plano general del cliente (base). No es un sistema.
+  * SISTEMAS_EN_PLANTA_Y_TERRAZA.png: croquis con letras A-F. Las letras coinciden con el sufijo de los DXF:
+    A = H7-J9 (_A), C = Cortina (_C), E = A5-B7 (_E). B, D y F no tienen DXF con esa letra.
+  * CDM_HVAC-SISTEMAS-VRV.xlsx: hoja general (ver arriba).
+  * CDM_HVAC_A12-B12,5.xml: contenido incorrecto, es copia exacta del xml de G15-J15,5 (E-101).
+  * CDM-HVAC_Cortina_de_Aire.docx / .xml / .vrv y xCDM-HVAC_Cortina_de_Aire_Out_1_*.dxf: versión VIEJA de la cortina
+    (18-11, RXYQ30THY1 + 1 FXVQ). El .vrv está cifrado; por su nombre corresponde a esta versión vieja, no se puede confirmar.
+- Resultado: ningún archivo TM vigente queda sin asignar. Los 3 grupos del centro (E/14,2, F/12,2, H/11) siguen SIN archivo TM.
+- Lecciones para el harness:
+  * La extensión puede mentir: detectar el formato por la firma del archivo (PK = zip/ODT/DOCX), no por la extensión.
+  * La "x" inicial no indica descartado ni vigente: en este TM hay archivos "x" vigentes (A9,5-B10,5, informe cortina, A15-B7.docx)
+    y "x" viejos (xCDM-HVAC_Cortina Out_1). Decidir solo por fecha interna y coincidencia con el plano.
+  * Marcar los archivos asignados (sufijo o tabla) para ver de un vistazo qué falta; guardar siempre la tabla nombre original -> nuevo.
+
+[E-104] 2026-12-16 — Pedido del usuario: "mueve los archivos viejos de la cortina a 99_archivo ... en otra sesión estoy actualizando el harness ... actualiza el proyecto con estos cambios: tableros, canalizaciones, cableado, unifilares"
+- Movidos a 99_archivo/TM-cortina-version-vieja/: CDM-HVAC_Cortina_de_Aire.docx/.xml/.vrv y xCDM-HVAC_Cortina_de_Aire_Out_1_Piping_0/Wiring_0.dxf.
+- Se trabaja por partes, porque cada parte depende de la anterior. Parte 1, tableros (hecha):
+  * Propuesta v5 (03_datos/propuesta-division-tableros.md): 9 tableros, un tablero por plataforma, cargas solo de TM verificado: 17 sistemas, 33 UI, 1901 A.
+    Máximo 360,6 A (TS-01 y TS-02). Nuevos: TS-06 A/12,4 (A11), TS-07 J/14,4 (G15-J15,5), TS-08 J/12 (cortina), TS-09 A/10,8.
+  * TS-09 aparece porque A/10,8 tiene 2 UI de A12-B12,5 y 2 de A9,5-B10,5 (regla de E-097: un tablero no alimenta dos plataformas).
+  * TS-03 queda sin carga en E/14,2 (sin archivo TM).
+  * 03_datos/tableros-TS-CDM.json reescrito con plataforma, montante, sistemas e interiores por archivo TM (script mejoras-harness/tableros_v5.py).
+  * PTA-TABLEROS (dxf/dwg): 9 tableros. TS-03 pasó a su posición nueva (el plano seguía en la vieja aunque el json ya estaba movido: inconsistencia de E-099).
+    Se quitaron los 66 círculos de referencia de unidades: eran posiciones del diseño viejo de 23 sistemas y no coinciden con la base nueva.
+  * Vista: 02_planos/vistas/tableros-v5-planta.png. Respaldo: 99_archivo/respaldos/antes-de-v5-tableros/.
+- Pendiente (partes siguientes, después de que el usuario confirme la posición de los tableros nuevos): canalizaciones (bandejas, caños, montantes,
+  terraza, alimentadores desde la blindobarra), cálculo de cables con 291-lv-module, diferenciales, unifilares y master.
+  Archivos todavía con el diseño viejo: alimentadores-tableros.json, bandejas-autoruteo.json, canalizaciones.json, circuitos-tableros.json,
+  identificacion-ui.json, alimentacion-ui.json, trazado-v2.json, subidas-terraza.json, 04_calculo-bt/inputs, 05_dibujo, PTA-BANDEJAS,
+  PTA-CANALIZACIONES, PTA-TERRAZA y UNIFILAR-TS-CDM-01..05.
+- El harness se está actualizando en otra sesión: no se corre 291-lv-module hasta que esa sesión termine, para no calcular con código a medio cambiar.
+- Lecciones para el harness:
+  * Un cambio de posición tiene que actualizar a la vez el dato (json) y el plano; acá quedaron distintos desde E-099.
+  * Las marcas de referencia de unidades deben salir de la base vigente, no copiarse de una versión anterior.
+  * Falta un comando que encadene: TM verificado -> tableros -> canalizaciones -> cálculo -> unifilares (ya pedido en E-093).
+
+[E-105] 2026-12-16 — Usuario: "la cortina de aire no requiere un tablero exclusivo, agrega las cargas al tablero más cercano, y asígnale LBS a las UE y a las UI".
+- Cortina (RXYQ24THY1 + 2 FXMQ250PVM) pasa a TS-CDM-07 (J/14,4), el más cercano: 25 m hasta las unidades de la cortina; TS-CDM-02 queda a 55 m. TS-07: 234,4 -> 288,6 A.
+- Se elimina el TS-CDM-08 de la cortina y el de A/10,8 pasa de TS-CDM-09 a TS-CDM-08 (ninguno estaba aprobado). Quedan 8 tableros, total 1901 A.
+- LBS a pie de máquina en todas las UE (uno por módulo) y todas las UI. Antes solo las UE llevaban LBS (E-085: "las interiores no, porque el tablero está al lado"); el usuario cambia el criterio.
+  Calibre: LBS >= MCB; 40 A 4P (módulos 31/28 A), 32 A 4P (22 A), 25 A 4P (16,1 A y FXVQ 13,6 A), 25 A 2P (FXMQ 5,9 A 1F). Total 81 LBS. Datos en 03_datos/tableros-TS-CDM.json.
+- Para el harness: 1) el criterio "LBS a pie de máquina" debe ser configurable por tipo de carga (exterior / interior), no fijo; 2) un tablero exclusivo no se justifica para cargas chicas: el reparto debe permitir sumar cargas menores al tablero más cercano; 3) regla de calibre del LBS (>= MCB, valores normalizados 25/32/40/63 A) como dato del harness.
+
+[E-106] 2026-12-16 — Usuario: "la plataforma que tiene dos sistemas compartidos, no le pongas tablero, alimenta cada equipo desde el tablero principal de esos sistemas".
+- Se quita el tablero de A/10,8 (TS-CDM-08). Sus 2 UI de A12-B12,5 pasan a TS-CDM-04 (324,4 -> 351,6 A) y sus 2 UI de A9,5-B10,5 a TS-CDM-05 (324,4 -> 351,6 A).
+- Quedan 7 tableros (TS-03 sin carga), total 1901 A, máximo 360,6 A. Los 81 LBS no cambian (solo cambian de tablero).
+- Excepción a la regla de E-097 ("un tablero no alimenta dos plataformas"): cuando una plataforma comparte sistemas, cada equipo va con el tablero principal de su sistema VRV.
+- Para el harness: la regla de reparto es "por sistema VRV primero, por plataforma después"; una plataforma compartida no genera tablero propio.
+
+[E-107] 2026-12-16 — Usuario: "sí, confirmo, seguí con las canalizaciones". Canalizaciones v5 para los 7 tableros de la v5c.
+- Script nuevo: mejoras-harness/canalizaciones_v5.py (rehace desde cero PTA-BANDEJAS, PTA-CANALIZACIONES y PTA-TERRAZA). Datos: 03_datos/canalizaciones-v5.json.
+  Reglas de antes (E-067, E-068, E-072, E-073): bandeja recta bajo la plataforma en el eje del tablero, bajadas en caño perpendiculares;
+  bandeja propia 150x50 del tablero al montante termomecánico de su plataforma, a 0,3 m de la termomecánica; en terraza, un caño por módulo en L;
+  alimentador desde la caja de derivación en el tramo de blindobarra más cercano, en L.
+- Numeración nueva: UI-01 a UI-33 y UE-01 a UE-17 (con módulos a/b/c), ordenadas por tablero. La numeración vieja (UI-01..46, UE-01..23) queda en 99_archivo.
+- Resultados por tablero (bandeja UI / bajadas / bandeja a montante / caños terraza / alimentador):
+    TS-01: 5,1 m / 4 bajadas 3,6 m / A/7 9,0 m / 56,5 m / 11,5 m
+    TS-02: 7,8 m / 6 bajadas 18,2 m (máx. 3,7 m) / J/9 4,1 m / 82,1 m / 7,6 m
+    TS-04: 14,1 m (incluye las 2 UI de A/10,8) / 6 bajadas 5,2 m / B/11 norte 3,7 m / 92,6 m / 2,4 m
+    TS-05: 12,1 m (incluye las 2 UI de A/10,8) / 6 bajadas 6,7 m / B/10,2 7,0 m / 160,5 m / 10,6 m
+    TS-06: 5,3 m / 2 bajadas 2,1 m / A/13 6,7 m / 39,9 m / 20,1 m
+    TS-07: 5,1 m / 4 bajadas + 2 de la cortina, 5,9 m / J/14,2 4,3 m y J/12,2 30,5 m / 42,6 + 25,4 m / 1,1 m
+    TS-03: sin carga, sin alimentador.
+- Fuentes de datos:
+  * Montantes: punta de los multileaders "BPC ... TPR ... cañería de cobre" de BASE-PLANTA nueva (11). La cantidad de cañerías de cobre de cada uno coincide
+    con los sistemas de TM, salvo A/7 (2 cañerías; TM dice 3 sistemas de A5-B7: coincide con el sistema que falta en el DWG).
+  * Puntos de alimentación de UI: los medidos antes (identificacion-ui.json) en las plataformas que no cambiaron; J/14,4 medido ahora sobre el DWG nuevo
+    (marca roja de cada unidad, leída en imagen: ±0,02 m, porque la marca no es una entidad que se pueda leer del DXF).
+  * Módulos de terraza: textos RXYQ..TY1 de BASE-TECHO, 3 por sistema.
+- ERROR CORREGIDO (venía de los datos viejos): la UI_4 de H7-J9 (vieja UI-07-FX) tenía su punto en (6721,19; -1841,32), dentro de la unidad UI_3 y a 0,2 m
+  del punto de esa unidad; sus etiquetas se encimaban. La marca real está en la columna oeste: (6720,04; -1841,03), alineada con UI_1, UI_2 e Ind 6.
+- Supuestos (a revisar por el usuario):
+  * De los 4 sistemas de B/11, el de A9,5-B10,5 (TS-05) es el de (7127,6; -1799,0), el más cercano a la llegada de B/10,2. TM no dice cuál es.
+  * Cortina: bandeja de TS-07 por planta hasta el montante J/12,2 (30,5 m, a lo largo del eje J) con las 2 bajadas a las FXMQ, y sube a terraza por J/12,2.
+    Ese tramo pasa por una zona sin plataforma: necesita soporte propio (como en E-067/E-068).
+  * Unidades de TM que no están en el DWG (A5-B7: 1 sistema y 2 UI; A11: RXYQ26THY1 y 1 UI): figuran en canalizaciones-v5.json sin ubicación y no se dibujan.
+- Controles: 0 textos encimados entre etiquetas distintas y 0 líneas sobre textos (declutter.py y overlaps_strict.py); DWG reabiertos con las mismas entidades que los DXF.
+  Vistas: 02_planos/vistas/canalizaciones-v5-planta-oeste.png, -planta-este.png y -terraza.png. Respaldo: 99_archivo/respaldos/antes-de-v5-canalizaciones/.
+- Datos viejos (23 sistemas) movidos a 99_archivo/obsoleto/datos-23-sistemas/: alimentadores-tableros, bandejas-autoruteo, canalizaciones, identificacion-ui,
+  alimentacion-ui, trazado-v2 y subidas-terraza (.json). Quedan para la parte siguiente: circuitos-tableros.json, 04_calculo-bt, 05_dibujo y los unifilares.
+- Para mejorar el harness:
+  1) overlaps_strict.py cuenta como "encimados" los renglones de una misma etiqueta: tiene que agrupar por etiqueta y comparar solo etiquetas distintas.
+  2) render_ov.py no dibuja los textos ARIAL de los planos superpuestos: las vistas de control salen sin rótulos.
+  3) Las marcas de punto de alimentación del DWG del cliente no son entidades legibles (posible HATCH o sólido en un bloque anidado): hace falta un lector
+     que las reconozca, en vez de medirlas en imagen.
+  4) Un punto de alimentación tiene que quedar dentro del contorno de SU unidad: falta ese control (habría detectado el error de UI_4).
+
+[2026-12-17] E-108 | Textos encimados en el master (textos_encimados.png), modelo de terraza contra TM y unifilares v5
+- Pedido del usuario: "te puse textos_encimados.png resuelvelo y luego actualiza todos los unifilares".
+- Causa de los textos encimados: el control de E-107 comparaba solo los textos de cada plano por separado. En el XREF_Master los rótulos de
+  PTA-CANALIZACIONES y PTA-BANDEJAS caían sobre los textos de PTA-TABLEROS (nombres de tablero), los recuadros y textos de PTA-SISTEMAS-TM y los equipos
+  y muros de BASE-PLANTA. Los nombres de tablero eran texto suelto sin línea guía y no se podían mover.
+- Solución:
+  * mejoras-harness/declutter_xref.py (nuevo): mueve los rótulos con línea guía tomando como obstáculos todos los xref del mismo marco del master
+    (textos, rellenos de los recuadros TM, bloques chicos = equipos, líneas de la base y de los bloques grandes explotados). Niveles: 3) libre de toda línea
+    si hay lugar a menos de 10 m; 2) puede cruzar líneas de la base; 1) líneas guía que se cruzan; 0) solo sin texto sobre texto.
+  * PTA-TABLEROS: el nombre de cada tablero ahora tiene línea guía (tableros_v5.py) para que se pueda mover. Tableros en el mismo lugar; json sin cambios.
+  * Resultado planta (63 rótulos): 45 libres de toda línea, 13 cruzan alguna línea de la base, 5 con línea guía que cruza otra; 0 texto sobre texto.
+    Terraza (22): 16 libres, 6 cruzan líneas de la base. Vistas: 02_planos/vistas/master-textos-*.png (render nuevo mejoras-harness/render_multi.py).
+  * Errores propios encontrados en el camino: 1) los segmentos verticales u horizontales quedaban fuera del filtro de zona (caja de ancho 0 con
+    tolerancia 0) y no se tomaban como obstáculo; 2) muchas líneas de la base están dentro de bloques grandes (zonas, escaleras): hubo que explotarlos.
+- INCONSISTENCIA (manda TM): el techo del DWG del cliente rotula RXYQ50THY1 a los sistemas de A12-B12,5, A9,5-B10,5 y G15-J15,5; TM dice RXYQ46THY1
+  (16+16+14). Los rótulos de terraza y canalizaciones-v5.json ahora llevan el modelo de TM; el del DWG queda en "modelo_dwg" y en el rótulo
+  ("DWG cliente: RXYQ50THY1 (manda TM)"). El cálculo eléctrico ya usaba TM (tableros json), no cambia.
+- Cálculo de baja tensión v5: 291-lv-module corrido sin cambios en su código (repo limpio, otra sesión inactiva, último commit 08:26).
+  Entradas: mejoras-harness/bt_inputs_v5.py (desde tableros v5c y canalizaciones v5). 84 circuitos en 6 tableros (TS-03 sin carga). Diferenciales: rcd_assign.py.
+  * Unidades de TM sin ubicación en el DWG (TS-01: 1 sistema = 3 módulos y 2 UI; TS-06: RXYQ26 = 3 módulos y 1 UI): tienen circuito con el largo de la
+    unidad más lejana del mismo tablero (largo_estimado = true, marcadas con * en el unifilar).
+  * Resultados: circuitos Al PVC: módulos 31/28 A -> 50 mm² (C40), 22 A -> 25 mm² (C32), 16,1 A -> 25 mm² (C25), FXVQ -> 16 mm² (C20), FXMQ -> 16 mm² (C10, 2P).
+    Caída máxima 0,49 % (07-W07). Alimentadores: TS-01/02/04/05 MCCB 400 A, 300 mm²; TS-06 MCCB 200 A, 150 mm²; TS-07 MCCB 320 A, 300 mm².
+  * Balance: TS-01/02/04/05/06 0 %; TS-07 2,06 % (las 2 FXMQ monofásicas en R y S).
+- Unifilares v5: mejoras-harness/unifilar_compacto_v5.py. UNIFILAR-TS-CDM-01, 02, 04, 05, 07 (2 hojas A3) y 06 (1 hoja, nuevo); LBS a pie de máquina en todas
+  las unidades (40 A 4P, 32 A 4P, 25 A 4P y 25 A 2P). UNIFILAR-TS-CDM-03 (sin carga) movido a 99_archivo/obsoleto/unifilar-TS-CDM-03-sin-carga/.
+  DWG reabiertos: mismas entidades y hojas. Respaldo: 99_archivo/respaldos/antes-de-E108-unifilares/ y antes-de-E108-calculo/.
+- Sigue abierto: blindobarra de 400 A contra 1901 A de suma de tableros; cada plug-in de 400 A con tableros de 352-361 A; cortocircuito sin dato (6 kA del modelo).
+- Para mejorar el harness:
+  1) Control de textos encimados entre TODOS los xref del master, no por plano (lo que hace declutter_xref.py).
+  2) Rótulos de tableros siempre con línea guía (mover sin tocar el tablero).
+  3) Leer líneas dentro de bloques y no descartar segmentos de ancho 0 en los filtros por zona.
+  4) Al leer el modelo de un equipo del DWG, compararlo con TM y avisar la diferencia (aquí RXYQ50 en DWG contra RXYQ46 en TM).
+  5) 291-lv-module avisa "unexpected 'sun_exposed'" en feeder-sizing pero el código sí lo usa (feeder_inputs.py): el esquema de entrada no está al día.
+     También pide 'rho_kmw' y 'soil_c' en tramos que no van enterrados.
+  6) El render de control (ezdxf) dibuja en blanco los textos de color 7 sobre fondo blanco: render_multi.py los pasa a gris.
+
+[2026-12-17] E-109 | Un tablero por plataforma (v5d) - REEMPLAZADO por E-110
+- Pedido: "van a ser 1 tablero por cada plataforma, y cerramos ahi". Se armó v5d (TS-CDM-08 en A/10,8, aún con cargas de TM).
+  Se corrieron tableros, canalizaciones, textos, entradas BT y diferenciales; NO el cálculo ni los unifilares, porque a mitad del trabajo
+  llegó el cambio de E-110. v5d no queda en ningún plano. Respaldo del estado anterior (v5c): 99_archivo/respaldos/antes-de-E109-tablero-A10,8/.
+
+[2026-12-17] E-110 | Manda el plano: cada plataforma es un sistema (v6)
+- Usuario: "el proyecto VRV esta desactualizado, lo que manda son la cantidad de unidades en el plano. y cada plataforma sera un sistema".
+  Deja sin efecto "lo que veas en TM es lo que manda" (E-101 a E-108). Scripts v5 y canalizaciones-v5.json a 99_archivo/obsoleto/v5-por-TM/.
+- Lectura del DWG:
+  * 11 montantes termomecánicos con multidirectriz "BPC ... n x CAÑERÍA DE COBRE": 23 caños = 23 sistemas en terraza (22 RXYQ50THY1 + 1 RXYQ24THY1).
+    Montantes nuevos en el script: F/14,2 (450), G/12,2 (600), H/11 (600); B/11 se separa en norte y sur.
+  * 46 UI: plataformas propuestas (8) + existentes con unidades F/12,2 y H/11 + cortina. F/12,2 y H/11 coinciden con los puntos viejos;
+    E/14,2 se movió con su plataforma; los puntos de la cortina estaban corridos 0,65/0,78 m (fuera de los equipos): se corrigieron a la caja eléctrica.
+  * H/9, H/6 y C/16 (PLATAFORMAS EXISTENTES) no tienen unidades: sin tablero.
+- 11 tableros (TS-CDM-09, 10 y 11 nuevos): ver 03_datos/propuesta-division-tableros.md. Total 2698,6 A.
+- Sistema de terraza -> montante: asignación por menor distancia con la capacidad de cada montante (scipy linear_sum_assignment).
+  Da lo esperado: B/11 norte toma la fila y -1796,5, B/11 sur la -1799,0, B/10,2 la -1818,0.
+- Scripts nuevos (mejoras-harness): tableros_v6.py, canalizaciones_v6.py, sistemas_v6.py (rehace PTA-SISTEMAS-TM y -TERRAZA, un color por
+  tablero, mismo nombre de archivo porque el master los referencia), bt_inputs_v6.py, unifilar_compacto_v6.py. rcd_assign.py sin cambios.
+- Bandeja UI: a lo largo del lado largo de la plataforma (horizontal en E/14,2, F/12,2, H/11; vertical en las demás).
+- Textos: declutter_xref.py ahora mueve también los rótulos de PTA-SISTEMAS-TM y toma los rellenos (hatch) de los planos movibles como
+  obstáculos (un rótulo quedaba encima de su propia plataforma). Planta: 112 grupos, niveles 3:67 2:22 1:23; terraza 45 grupos, 3:37 2:7 1:1.
+  Ningún texto encima de otro (nivel 1 = solo cruces de líneas guía).
+- Cálculo BT (291-lv-module sin cambios en su código): 115 circuitos, todos cumplen Ib <= In <= Iz e I2; caída máxima 0,35 %.
+  Alimentadores: TS-01/03/04/05/07/08 MCCB 250 A 240 mm²; TS-02/09/10 MCCB 400 A 300 mm²; TS-06 MCCB 125 A 70 mm²; TS-11 MCCB 63 A 25 mm².
+  Balance 0 % salvo TS-11 11,3 % (2 FXMQ monofásicas).
+- Unifilares UNIFILAR-TS-CDM-01 a 11 (TS-02/09/10 en 2 hojas A3; el resto en 1). TS-03 vuelve a tener unifilar.
+- DWG exportados y reabiertos: PTA-TABLEROS 33, PTA-BANDEJAS 164, PTA-CANALIZACIONES 307, PTA-TERRAZA 273, PTA-SISTEMAS-TM 66,
+  PTA-SISTEMAS-TM-TERRAZA 79, unifilares 140 a 318 entidades: todos iguales. Vistas: 02_planos/vistas/v6-*.png.
+- Sigue abierto: blindobarra de 400 A contra 2698,6 A; 3 tableros de 360,6 A por plug-in de 400 A; cortocircuito sin dato.
+- Para mejorar el harness:
+  1) Fuente de verdad configurable (plano o proyecto del fabricante) y aviso cuando las cantidades difieren.
+  2) Leer las multidirectrices de los montantes (BPC y n caños) y asignar sistemas a montantes con capacidad.
+  3) Distinguir capas de plataforma propuesta y existente; tomar las existentes que tengan unidades.
+  4) Revisar que cada punto de alimentación caiga dentro de su equipo (la cortina estaba fuera).
+  5) Un rótulo con ancla en el borde de un relleno no debe dejar de ver ese relleno como obstáculo.
+
+[2026-12-17] E-111 | Tableros movidos por el usuario (v6)
+- Usuario: "ya moví los tableros nuevos, actualiza todo". Cambios leídos de PTA-TABLEROS.dwg (guardado 09:32): se movieron 8 tableros
+  (no solo los nuevos): TS-03 al extremo oeste de E/14,2; TS-04 al norte de A/11,6; TS-05 al sur de A/10,0; TS-06 al norte de A/12,4;
+  TS-07 a la esquina SO de J/14,4; TS-08 0,6 m al sur; TS-10 a la esquina SO de H/11; TS-11 a la esquina SO de la cortina. TS-01, 02 y 09 sin cambio.
+  Varios pasaron de vertical a horizontal (0,6 x 0,3): se respeta el tamaño dibujado.
+- Duda resuelta sin preguntar: cada rectángulo se asigna al tablero por la plataforma donde cae, no por el más cercano
+  (el de A/10,8 quedaba casi a la misma distancia de TS-04 y de TS-08).
+- En el master siguen el croquis viejo de capas "tablero" y "bandeja" (x 6566, ya tratado en E-04x): no es parte de este cambio.
+- tableros_v6.py ahora acepta el DXF exportado del plano del usuario y toma de ahí las posiciones (el estado pasa a "ubicado por el usuario").
+  Copia del DWG del usuario: 99_archivo/respaldos/antes-de-E111-tableros-movidos/PTA-TABLEROS-movido-por-usuario.dxf (más todo el estado anterior).
+- Cadena completa: canalizaciones, sistemas, textos, entradas BT, diferenciales, cálculo, 11 unifilares, DWG.
+  * Cambian largos: subida UE de TS-03 13,5 m (antes 5,1), TS-04 10,6 m, TS-05 13,6 m; alimentadores TS-04 9,1 m y TS-05 9,0 m.
+  * Cálculo: 115 circuitos, todos cumplen; caída máxima 0,43 % (antes 0,35 %). Secciones y protecciones sin cambio.
+  * DWG reabiertos: PTA-TABLEROS 33, BANDEJAS 161, CANALIZACIONES 307, TERRAZA 273, SISTEMAS-TM 66 / 79; unifilares 140-318: iguales.
+- Textos: con los tableros movidos la columna A/10-A/12 quedó apretada y 21 rótulos caían en el nivel 1 (encima de plataformas y bandejas).
+  Se agregó a declutter_xref.py el nivel 1.5: sigue sin tocar rellenos ni líneas, permite líneas guía de hasta 20 m que crucen otras.
+  Resultado planta: 3:66, 2:26, 1.5:19, 1:1 (solo el rótulo de sistema TS-04); terraza 3:35, 2:9, 1.5:1.
+- Para mejorar el harness:
+  1) Leer posiciones de equipos del plano editado por el usuario y reconocer cada uno por su contenedor (plataforma), no por cercanía.
+  2) Antes de cruzar textos con dibujo, probar líneas guía más largas (nivel intermedio).
+
+[2026-12-17] E-112 | Rellenos blancos de los sistemas
+- Usuario: "saca los hatch blancos que pusiste, porque me complican ver todo".
+- Causa: sistemas_v6.py (y antes sistemas_tm.py) ponía un HATCH sólido en cada plataforma y grupo de terraza con color de entidad 7
+  (valor por defecto de ezdxf): en CAD con fondo oscuro se ve blanco y tapa equipos y base. El render de control (fondo blanco) no lo mostraba.
+- Arreglo: sin relleno, solo el contorno de color (ancho 0,15). PTA-SISTEMAS-TM 66 -> 55 entidades, -TERRAZA 79 -> 56; 0 hatch en todos los PTA.
+  declutter_xref.py toma ahora el contorno de capa SIS-* como zona donde no van textos (antes lo hacía el relleno).
+  Planta 3:56, 2:33, 1.5:22, 1:1; terraza 3:35, 2:9, 1.5:1. DWG reabiertos iguales. Respaldo en antes-de-E111-tableros-movidos/.
+- Los grises de la terraza son rellenos de la base del cliente (BASE-TECHO), no se tocan.
+- Para mejorar el harness: no usar rellenos para marcar zonas; si hace falta, color explícito y transparencia, y revisar el render
+  con fondo oscuro también (como lo ve el usuario).
+
+[E-113] 2026-12-17 Bandejas compartidas para alimentación desde blindobarra y circuitos UE hasta el montante a terraza
+Pedido: "donde puedas compartir bandejas para la conexion a la blindobarra y para subir a terraza, utiliza una bandeja."
+Hecho (solo proyecto, harness sin tocar):
+- canalizaciones_v6.py: ruteo en red (grilla de Hanan + Dijkstra con costo menor en tramos ya usados, 0,25 x largo, y castigo por curva;
+  hasta 6 pasadas de re-ruteo). Resultado: 36 tramos BR-nn; 121,0 m de bandeja instalada contra 157,1 m si cada recorrido fuera solo.
+  Tramos compartidos: TS-04/06 (alimentaciones + UE TS-04, sobre eje A), TS-05, TS-03, TS-09, TS-10, TS-11, TS-02 (alimentación + UE).
+  Cada tramo se dibuja con su ancho real y su rótulo ("BPC 600x100 COMPARTIDA (un carril c/u)" + qué lleva).
+- Error propio corregido en el camino: "no route for ALIM TS-CDM-01". La prueba "nodo sobre blindobarra" usaba tolerancia 1e-6 y las
+  coordenadas están redondeadas a 3 decimales; pasada a 2e-3.
+- Criterio de agrupamiento: cada recorrido va en su carril, separado del vecino más de dos diámetros del cable mayor + 5 mm.
+  Nota de la tabla 771.16.IV (AEA 90364-7-771): con separación mayor a dos diámetros no hay factor de reducción. Así las alimentaciones
+  siguen con 1 circuito y los UE agrupados solo entre ellos. Primero probé agrupar todo el tramo junto: TS-CDM-02 quedaba sin sección
+  posible (error del harness "no section of the table satisfies the ampacity criterion"), por eso los carriles.
+- bt_inputs_v6.py: la ruta de cada circuito UE es ahora tramo por tramo de la red + montante 4,1 m + caño; las acometidas igual,
+  +2 m por extremo. Tramos de menos de 0,1 m (mínimo del harness) se suman al vecino de más circuitos.
+- Nuevo bandejas_v6.py: ancho de cada bandeja desde los diámetros de cable (03_datos/cables-diametros-prysmian.json, Prysmian
+  Sintenax Valio 2026, págs. 3-4 y 8-9) y las secciones del cálculo; PE como unipolar de cobre; ancho = carriles + separaciones,
+  redondeado a 150/300/450/600/750/900; alto 100 si algún cable supera 50 mm; ocupación ≤ 40 % (criterio del design-basis).
+  Ocupación máxima resultante 37,2 %. Escribe 03_datos/bandejas-v6.json; canalizaciones_v6.py lo lee y dibuja anchos.
+  Iterado dos veces: el segundo pase no cambia nada.
+- declutter_xref.py: nivel 1.5 acepta líneas de referencia de hasta 30 m (antes 20). Los rótulos compartidos se acortaron
+  ("ALIM. TS-CDM-04/06 + UE TS-CDM-04"). Planta: ningún rótulo en nivel 0 ni 1.
+- Cálculo BT: 115 circuitos sin falla; secciones y protecciones iguales a E-111; caída máx 0,43 %.
+- DWG reexportados y reabiertos con igual cantidad de entidades (PTA-BANDEJAS 168).
+Para mejorar el harness:
+- No hay ruteo de bandejas compartidas ni cálculo de ancho de bandeja por diámetros: lo hace el proyecto.
+- El catálogo de cables del harness no trae diámetros exteriores. Se cargaron en el proyecto, no en knowledge/.
+- El módulo raceway_fill solo acepta circuitos de feeders.sections; no se pudo verificar en él la bandeja de alimentaciones
+  (incomers.sections). Se hizo la misma fórmula en bandejas_v6.py.
+- El harness no modela "carriles separados" en una bandeja: hubo que pasar circuits = 1 por recorrido desde el proyecto.
+  Convendría un campo de separación en la ruta (spacing_diameters) que aplique la nota de la 771.16.IV.
+- Antes de E-113 las bandejas se rotulaban "BPC 150x50" sin verificar: con cables de 32 a 59 mm no entraban (ej. UE TS-09: 450x50).
+- Hallazgo (ya existía antes de E-113): para TS-CDM-02, 09 y 10 el harness cambió el material de la acometida a cobre
+  ("changed_from": "aluminium") porque Al 300 en bandeja da 331 A < 400 A. No hay tetrapolar Al 300/150 Sintenax.
+  El cambio no se ve en ningún aviso de la corrida; solo en results.json. Unifilares y bandejas usan cobre 300/150 (Ø 59 mm).
+
+[E-114] 2026-12-17 Acometidas en aluminio XLPE y bandeja tipo escalera con curvas, T y reducciones
+Pedido: "utiliza para los cables de acometida XLPE de Aluminio, de ser necesario usa ternas siempre en par y no mas de 4 ternas.
+Adicionalmente busca en el harness, que deberias tener los dibujos de las bandejas tipoescalera, las curvas etc."
+Acometidas (solo proyecto, harness sin tocar):
+- El harness toma material y aislación del design-basis, uno solo para todo el proyecto: no se puede pedir XLPE solo para las
+  acometidas. Se armó un cálculo aparte, 04_calculo-bt-acometidas (mismo design-basis con XLPE, módulos design-basis,
+  load-schedule, board-incomers). Se sacó board-incomers del project.json de 04_calculo-bt para no tener dos resultados.
+- Nuevo mejoras-harness/acometidas_v6.py: primero un tetrapolar (método E); si no alcanza o la sección no existe como tetrapolar
+  Retenax Valio Al, ternas unipolares de a pares (2 y después 4, método F, disposición simétrica sin reducción). No hizo falta:
+  todas entran con un tetrapolar. Resultado (calc -> cable de catálogo):
+    TS-01/03/04/05/07/08: 150/95 -> 3x185/95 (Prysmian hace 150/70; el neutro del cálculo es 95, se sube al 185/95), In 250, Iz 277
+    TS-02/09/10: 300/150 -> 3x300/150, In 400, Iz 429. Ya no pasan a cobre (antes PVC Al no alcanzaba, E-113).
+    TS-06: 3x70/35, In 125, Iz 170.   TS-11: 4x16, In 63, Iz 70.
+- Datos Retenax Valio Al (XLPE) agregados a 03_datos/cables-diametros-prysmian.json con fuente y página
+  (PRY2026_Retenax Valio_v2.pdf, págs. 8-11). Los valores de intensidad coinciden con la tabla 771.16.III del harness.
+- Corregido en unifilar_compacto_v6.py: el texto de W0 decía "PVC Al" fijo, aunque el cálculo había pasado a cobre (E-113).
+  Ahora lee la acometida real: "W0: Al XLPE (Retenax Valio) 1x(3x185/95) mm² + PE 95 mm²".
+Bandeja escalera:
+- Los dibujos están en 291-dwg-module/docs/legacy-reference/epc-291/plan/ (tray_draw.py: escalera en planta con largueros,
+  peldaños y uniones, curvas con radio; tray_fittings.py: curvas 90/45, T, cruz, reducciones, tapa, fin, curva vertical).
+  No es un módulo activo del harness de dibujo: es referencia heredada. Se cargan sin modificarlos (paquete sustituto
+  epc_draw.plan.core solo para PlanError).
+- canalizaciones_v6.py dibuja toda la red de bandejas como escalera: 41 tramos con curvas (radio interior 300 mm, catálogo
+  Samet), 4 T y 6 reducciones donde llega una bandeja más angosta a una T. Peldaños cada 0,30 m, uniones cada 3 m.
+  PTA-BANDEJAS pasa de 168 a 1727 entidades (líneas).
+- bandejas_v6.py usa el catálogo Samet Smarttray TRES del harness (291-lv-module knowledge/catalogs/manufacturers/samet):
+  anchos 150-600 disponibles, alas 65/90/115 con alto útil 44/70/95; la ocupación se mide sobre el alto útil. Códigos TRES-ancho-ala.
+  Tres tramos compartidos (TS-02, 09, 10: alimentación 3x300/150 Ø57 + 9 circuitos UE) necesitan 602 mm: TRES-750-90, que está
+  en la gama pero NO en la tabla de disponibilidad del catálogo -> marcado "consultar_disponibilidad".
+- Rótulos cambiados de "BPC" a "BE" (bandeja escalera). El rótulo del montante termomecánico del cliente sigue con su "BPC".
+Para mejorar el harness:
+- Material y aislación por circuito (o por grupo: acometidas / circuitos finales), no uno solo por proyecto.
+- El harness no elige el cable de catálogo: da 150/95 cuando el fabricante solo hace 150/70. Falta un paso "sección de cálculo ->
+  cable comercial" con el catálogo (neutro reducido incluido).
+- El cambio silencioso a cobre (changed_from) solo aparece en results.json; debería ser un aviso de la corrida.
+- Los dibujos de bandeja escalera y accesorios viven solo en legacy-reference: conviene pasarlos a un módulo o biblioteca
+  del harness de dibujo (con T y reducción con anchos distintos, que hoy no existe: la reducción se dibujó en el proyecto).
+- La ruta del harness no distingue bandeja escalera de perforada (solo tray_perforated / tray_solid); la escalera tiene
+  factores de agrupamiento algo mejores (771.16.IV ítem 5). Se dejó tray_perforated: lado seguro.
+- La disponibilidad del catálogo Samet (hasta 600) contradice su lista de anchos (hasta 900): revisar el dato.
+
+[E-114b] 2026-12-17 Reducciones del harness y origen de los dibujos de bandeja: REFERENCIAS HEREDADAS
+Pedido: "me parece que habian reducciones y todo eso, fijate si nos sirve. Por otro lado, podrias establecer que son referencias
+heredadas, en el log."
+Origen de los dibujos de bandeja escalera (dejar constancia):
+- Todo lo que se usa para dibujar la bandeja escalera son REFERENCIAS HEREDADAS, no código activo del harness:
+  291-dwg-module/docs/legacy-reference/epc-291/plan/ (material traído del proyecto anterior EPC-291 como referencia).
+  No están registrados como módulo de drawingharness (src/drawingharness/modules no tiene bandejas ni accesorios), no tienen
+  manifest ni pruebas que corran con el harness; sus pruebas están en docs/legacy-reference/epc-291/tests/.
+- Archivos usados, leídos tal cual y sin modificar:
+    tray_draw.py      tray_lines(..., "escalera", ...): largueros con labio, peldaños, uniones cada tramo, curvas con radio.
+    tray_fittings.py  fitting_lines("tee" / "cross" / "reduction_central", ...): T, cruz y reducción central en planta.
+  Se cargan desde canalizaciones_v6.py con un paquete sustituto (epc_draw.plan.core solo con PlanError), porque importan
+  "from epc_draw.plan.core import PlanError" y ese paquete no existe en el harness actual.
+- Medidas usadas (en metros): radio interior 0,30 y tramo de 3 m del catálogo Samet del harness 291-lv-module; peldaño 0,03 y
+  labio 0,007 del params.json heredado (detail.ladder).
+- Otros heredados no usados por ahora: reduction_side, elbow45, elbow_adjustable, end, cover, vertical_bend, bracket_wall,
+  bracket_heavy (tray_fittings.py); tray_library.py, tray_junction.py, tray_solid.py y detail.py (piezas en 3D, reducers 3D).
+Corrección de E-114:
+- En E-114 la transición de las reducciones la había dibujado el proyecto (dos líneas). Ahora se usa reduction_central del
+  harness heredado: tramo ancho, transición y tramo angosto, 0,15 m cada parte (menos si el tramo es corto).
+  Se aplica en los brazos más angostos de cada T y también donde dos tramos de distinto ancho se encuentran en línea recta
+  (antes ahí solo se tocaban). Resultado: 40 tramos, 4 T, 7 reducciones. PTA-BANDEJAS 1775 entidades, DWG reabierto igual.
+- Sigue sin dibujarse: curva con cambio de ancho (dos anchos en una esquina): los tramos solo se tocan. No ocurre en esta red
+  salvo en nodos de tablero, donde los tramos terminan en el tablero.
+Para mejorar el harness:
+- Pasar tray_draw / tray_fittings de legacy-reference a un módulo o biblioteca de drawingharness, con su paquete real
+  (sin depender de epc_draw) y sus pruebas.
+- Agregar T y cruz con brazos de distinto ancho (hoy la T tiene un solo ancho: el proyecto usa el mayor y reduce cada brazo).
+
+[2026-12-17] E-115 - Bandejas encimadas, sin T, reducciones dudosas (PTA-BANDEJAS)
+  Síntoma: 12 pares de bandejas superpuestas; ninguna T en los encuentros; reducciones donde no hacía falta.
+  Causa raíz:
+    1. Los troncales UI (circuitos interiores) se dibujaban aparte de la red compartida (alimentación + UE),
+       y el "clamp" al margen de la plataforma los corría 10-25 mm del eje del tablero. Corrían paralelos o
+       encima de la red, sin nodos comunes: por eso no se generaban T.
+    2. La grilla de ruteo (Hanan) tenía líneas a 10-30 cm entre sí (bordes de blindobarra, montantes, tableros),
+       así que dos recorridos podían ir en líneas "distintas" casi pegadas.
+  Corrección (solo scripts del proyecto, harness sin tocar):
+    - Troncal UI: si el clamp lo mueve menos de 0.15 m, queda en el eje del tablero. Se dibuja sobre la grilla
+      final (mismos nodos que la red), así las T y reducciones salen en el encuentro.
+    - Líneas de grilla a menos de 0.15 m se funden en una (prioridad: tableros/troncales/blindobarra > montantes
+      > extremos de blindobarra).
+    - Alimentaciones y UE no pueden correr paralelas a un troncal UI a menos de 0.45 m ni cruzarlo, salvo en el
+      centro del tablero (allí sale la T).
+    - bandejas_v6: un tramo con conexión "UI" usa el carril de cables interiores.
+  Resultado: 51 segmentos, 0 superpuestos/cruzados; 7 T, 12 reducciones, 0 cruces.
+    Tramos sin stock estándar Samet: 2 tramos TRES-750-90 (TS-CDM-02 alim+UE), consultar disponibilidad.
+    Ocupación máxima 31.7 %. Secciones de acometida sin cambio.
+  Reducciones: se usa reduction_central (Samet RCS). Samet también fabrica RIS/RDS (lateral izq./der.);
+    la investigación (investigacion-bandejas/) no encontró sus medidas. PohlCon no hace T reductoras:
+    T de un solo ancho + reducción después, que es lo que hace el script.
+  Mejora para el harness:
+    - El router de bandejas debe tratar todas las bandejas (UI, UE, alimentación) como una sola red desde el
+      principio; nunca dibujar troncales por separado.
+    - Fundir líneas de grilla cercanas (tolerancia = ancho mínimo de bandeja) antes de rutear.
+    - Chequeo automático de superposición de rectángulos de bandeja como prueba de entrega (debe dar 0).
+    - Elegir reducción lateral (RIS/RDS) cuando un borde queda alineado; hoy solo central.
+
+[2026-12-17] E-116 - Unifilares: sección sin aislación; por qué 50 Al; por qué bandeja 750
+  1. Unifilares: la tabla decía solo "50 Al". Ahora sigue el orden de la lista de cables del harness
+     (cable_list: "conductores x S mm² material aislación"): "3x50/25 + PE 25" / "Al PVC / PE Cu".
+     W0 igual: "3x185/95 + PE 95 mm² - Al XLPE (Retenax Valio) / PE Cu". Nota de la hoja ampliada.
+     Verificación de los 11 unifilares contra feeder-sizing, circuitos-tableros, acometidas: designaciones,
+     In de cada MCB, Ib<=In<=Iz, cable W0 e In de acometida: sin diferencias. DWG exportados (antes de esto los DWG
+     de unifilares no se habían reexportado tras E-114/E-115: corregido), ida y vuelta sin diferencias.
+  2. 50 Al en las UE (66 circuitos, Ib 31 A, In 40 A): el tramo que manda es el caño de terraza (método B2)
+     con los 3 circuitos de los módulos de una UE juntos (agrupamiento 0,70) y al sol (0,85):
+     Iz requerida 40 / (0,70 x 0,85) = 67 A de tabla -> 35 Al no alcanza -> 50 Al.
+     Prueba en copia (scratchpad, proyecto sin tocar): un caño por circuito -> 25 Al (manda la bandeja, 6 circuitos, 0,73).
+     Decisión del usuario pendiente: un caño por módulo en terraza.
+  3. Bandeja 750 (TS-CDM-02/09/10): carril UE = 9 cables 50/25 (32 mm) + 9 PE 25 Cu (12,7 mm) en una capa = 402 mm;
+     carril alimentación 81 mm; separación entre carriles 2 x 57 + 5 = 119 mm -> 602 mm > 600 -> 750.
+     Con 25 Al: 315 + 81 + 119 = 515 -> 600.
+  Mejora para el harness: el texto de cable en unifilares debe salir de una sola función (la de cable_list),
+     con PE aparte cuando es unipolar Cu; avisar cuando un caño compartido sube la sección más de un escalón.
+
+[2026-12-17] E-117 - Terraza en bandeja escalera (decisión del usuario: "realiza la montante con bandeja escalera, no con caños")
+  Cambio: de la llegada de la montante a cada UE ya no hay caños; troncal BE (ancho del montante) a lo largo de la llegada y un
+    ramal BE 150 a cada módulo. Tramos coincidentes (módulos en filas o de dos tableros en el mismo eje, ej. TS-04/08) se funden
+    en una sola bandeja (union_runs). Cálculo: el tramo de terraza pasa a bandeja con todos los módulos del tablero (máx. 9).
+  Resultado: UE 66 circuitos 3x25/16 Al PVC (antes 3x50/25); interiores 3x16 / 2x16; caída máx 0,8 %; 0 fallas.
+    Bandejas: ya no hay 750; la más ancha TRES-600-90 (3 tramos). Terraza: 114 tramos, 36 T, 32 reducciones, 0 superpuestos;
+    planta 51 tramos, 0 superpuestos. 11 unifilares verificados contra el cálculo: sin diferencias. 17 DWG exportados, ida y
+    vuelta sin diferencias.
+  Observación: algunos ramales pasan por encima de equipos de la fila de adelante (mismo recorrido que tenían los caños);
+    se resuelve en obra a la altura del soporte o se ajusta si el usuario lo pide.
+  Mejora para el harness: el tipo de canalización de cada tramo (bandeja/caño) debe ser una decisión del proyecto en un solo
+    lugar, y el cálculo y el dibujo deben leerla de ahí.
+
+[2026-12-17] E-118 - Agrupamiento de bandeja escalera calculado como bandeja perforada (error del harness / entrada)
+  El usuario preguntó de dónde sale 32,9 A para 16 mm² Al PVC. Tabla 771.16.III (pvc_b2ce_aluminium, E 3x): 16 -> 53 A.
+  32,9 = 53 x 0,73 (agrupamiento) x 0,85 (sol). El 0,73 es la fila 4 de la tabla 771.16.IV (bandeja PERFORADA, 6 circuitos).
+  La bandeja del proyecto es ESCALERA: fila 5 -> 6 circuitos 0,79, 9 circuitos 0,78.
+  Causa: el harness (771-16-method-rules.json / feeder-sizing) solo acepta tramos "tray_perforated" y "tray_solid"; no hay
+  "tray_ladder", y la fila 5 de la tabla 771.16.IV (ya cargada en knowledge) nunca se usa. Harness sin tocar (regla del usuario).
+  Efecto en el proyecto: con 0,79 -> 16 mm²: 53 x 0,79 x 0,85 = 35,6 A < In 40 A: sigue sin cumplir; 25 mm²: 68 x 0,79 x 0,85 = 45,7 A.
+    La sección no cambia; el cálculo queda del lado seguro.
+  Mejora para el harness: agregar el tipo de tramo "tray_ladder" (método E/F, fila 5 de 771.16.IV) y usarlo en bandeja escalera.
+
+[2026-12-17] E-118b - Verificación con bandeja escalera (proyecto, harness sin tocar)
+  Nuevo mejoras-harness/verificacion_escalera_v6.py: recalcula Iz de cada circuito con la fila 5 de 771.16.IV (escalera)
+  en los tramos de bandeja, 771.16.II.b en caños, tabla 771.16.III y sol 0,85; busca la menor sección que cumple Ib<=In<=Iz.
+  Resultado (03_datos/verificacion-escalera-v6.json): 115 circuitos, ninguna sección cambia.
+    25 mm² In 40: Iz mín 41,6 A (harness, perforada) / 45,1 A (escalera). 16 mm² In 20: 38,7 / 41,9 A.
+
+[2026-12-17] E-119 - Ancho mínimo de bandeja 300 mm (decisión del usuario: "no pongas ninguna en 150")
+  bandejas_v6: MIN_W = 300 (stock y rango filtrados). canalizaciones_v6: tamaño por defecto 300x65, ramales de terraza 300,
+  líneas de grilla y fusión de tramos a 0,30 m, separación de troncales UI 0,60 m (bandejas más anchas).
+  Resultado: planta 52 tramos, terraza 117, ancho mín 300, 0 superpuestos; TRES-300 (24 tramos), 450 (12), 600 (3);
+  montantes 300/450; UI 300. Ocupación máx 25,9 %. Cadena completa corrida; 11 unifilares verificados; 17 DWG ida y vuelta ok.
+  Mejora para el harness: ancho mínimo de bandeja como criterio de design-basis del proyecto.
+
+[2026-12-17] E-120 - Unifilares: código de blindobarra del cliente, sin marcas de cable
+  Pedido: no poner marcas (Retenax/Sintenax) en los unifilares; indicar a qué blindobarra se conecta cada tablero, con el
+  código del plano del cliente (01_entrada/planos-cliente/Planta Electrica.dwg).
+  En ese DWG los códigos NO son texto: son geometría de un PDF importado (capa PDF_Geometry); se leyeron en imagen.
+  Coordenadas del cliente = proyecto + (0.03, 500.05), mismo desplazamiento que PTA-BLINDOBARRA. Datos en 03_datos/blindobarras-cliente.json.
+    TS-01 L1 A C3 400 A/E5-6 | TS-02 L1 A C7 400 E/J9 | TS-05 L1 A C3 400 B/E10 | TS-04/06/08 L1 A C5 400 A/E11 |
+    TS-10 L1 A C6 400 E/J11 | TS-03/07/09/11 L1 A C6 400 E/J12.
+  Cambios: encabezado "BLINDOBARRA <código>"; W0 "… mm² - Al XLPE / PE Cu"; notas sin marcas; nota de carga por blindobarra.
+  HALLAZGO: dos blindobarras de 400 A quedan sobrecargadas solo con la carga HVAC (Ib):
+    L1 A C5 400 A/E11 = 601 A (TS-04+06+08); L1 A C6 400 E/J12 = 896 A (TS-03+07+09+11). Marcado en los unifilares, a definir con el cliente.
+  Mejora para el harness: leer textos de PDF importado (geometría) con OCR o pedir el plano con texto; chequear carga por blindobarra.
+  E-120b: por pedido del usuario, los unifilares muestran solo el código de la blindobarra (sin nota de carga);
+    la carga por blindobarra la revisa el usuario con el cliente. El dato de carga queda solo en este log.
+
+[2026-12-17] E-121 - Código de blindobarra en el plano de bandejas + listado de cables
+  PTA-BANDEJAS: rótulo de cada alimentación "Desde blindobarra <código>" y rótulo en cada caja de derivación
+  "CAJA DE DERIVACIÓN TS-CDM-xx / Blindobarra <código>" (03_datos/blindobarras-cliente.json). DWG ida y vuelta ok.
+  Nuevo mejoras-harness/listado_cables_v6.py -> 06_listados/listado-de-cables.xlsx: resumen por tablero, listado de 126 cables
+  (11 W0 + 115 circuitos: desde, hasta, carga, P, Ib, protección, diferencial, conductores, material/aislación, PE, largo,
+  recorrido, Iz, caída), cantidades por tipo (+10 % de compra) y notas. Caída de W0 con la sección instalada (R escalada 1/S).
+  Mejora para el harness: el módulo cable-list toma solo circuitos finales y cuenta el PE como un conductor más del cable;
+  debería incluir acometidas, PE unipolar aparte, recorrido y origen (blindobarra).
+
+[2026-12-17] E-122 - Unifilares: símbolos y notas
+  - RCCB: el bloque maestro del harness trae el texto "\U+0394" (código de escape) en vez de la letra Δ; en la copia del
+    bloque dentro de cada unifilar se pone "Δ" (biblioteca sin tocar). Verificado que el DWG exportado conserva Δ.
+  - PE: el bloque ya dice "PE"; se quitó el atributo TAG "PE" repetido.
+  - Salida de cable: sin "CABLE OUT" ni la designación (ya está en la fila DESIGNACIÓN de la tabla).
+  - Se quitaron todas las notas internas (cantidades según plano, criterios, herramienta, etc.) y el texto
+    "código según plano del cliente"; el encabezado queda "BLINDOBARRA <código>" / "400 A".
+  Mejora para el harness: corregir el "\U+0394" del bloque lv_rccb; no poner texto fijo de tipo (PE, CABLE OUT) cuando el
+    atributo TAG puede llevar lo mismo; separar notas internas de notas de plano.
+
+[2026-12-17] E-123 - Unifilares: un solo nombre por símbolo
+  Donde el dispositivo lleva nombre (TAG) se quitó el texto fijo de tipo del bloque en la copia del proyecto:
+  LBS 4P (sin SW), FI (sin FUSE), RST (sin H), TSH (sin SPD), TI (sin CT); medidor: sin TAG "PM5000" ni etiqueta "AR"
+  (queda la "AR" dentro del recuadro) y al lado "MEDIDOR DE ENERGÍA / tipo PM5000". 11 DWG ida y vuelta ok.
+  Mejora para el harness: los bloques de 291-dwg-module no deberían traer un texto fijo de tipo junto al atributo TAG.

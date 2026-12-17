@@ -1,0 +1,114 @@
+{
+ "incomers": [
+  {
+   "circuit": "TS-CDM-01",
+   "section_type": "sectional",
+   "length_m": 15.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 15.5,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1
+  },
+  {
+   "circuit": "TS-CDM-02",
+   "section_type": "sectional",
+   "length_m": 11.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 11.6,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1
+  },
+  {
+   "circuit": "TS-CDM-03",
+   "section_type": "sectional",
+   "length_m": 29.4,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 29.4,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1
+  },
+  {
+   "circuit": "TS-CDM-04",
+   "section_type": "sectional",
+   "length_m": 6.3,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.3,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1
+  },
+  {
+   "circuit": "TS-CDM-05",
+   "section_type": "sectional",
+   "length_m": 14.6,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 14.6,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1
+  }
+ ]
+}

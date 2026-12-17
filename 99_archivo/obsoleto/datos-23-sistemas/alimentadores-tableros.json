@@ -1,0 +1,135 @@
+{
+ "nota": "Alimentador de cada tablero desde el tramo de blindobarra más cercano. Blindobarra pasada a coordenadas de planta con el desplazamiento de las xrefs del master (+0,03; -500,05).",
+ "alimentadores": [
+  {
+   "tablero": "TS-CDM-01",
+   "caja_derivacion": [
+    6614.28,
+    -1882.43
+   ],
+   "distancia_directa_m": 11.51,
+   "bandeja": [
+    [
+     [
+      6614.28,
+      -1882.43
+     ],
+     [
+      6614.28,
+      -1870.92
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 11.51,
+   "cable": "sección a calcular (faltan corrientes reales de TM)"
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "caja_derivacion": [
+    6722.99,
+    -1827.35
+   ],
+   "distancia_directa_m": 6.74,
+   "bandeja": [
+    [
+     [
+      6722.99,
+      -1827.35
+     ],
+     [
+      6722.99,
+      -1834.04
+     ]
+    ],
+    [
+     [
+      6722.99,
+      -1834.04
+     ],
+     [
+      6723.87,
+      -1834.04
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 7.56,
+   "cable": "sección a calcular (faltan corrientes reales de TM)"
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "caja_derivacion": [
+    6676.48,
+    -1753.38
+   ],
+   "distancia_directa_m": 25.38,
+   "bandeja": [
+    [
+     [
+      6676.48,
+      -1753.38
+     ],
+     [
+      6676.48,
+      -1728.0
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 25.38,
+   "cable": "sección a calcular (faltan corrientes reales de TM)"
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "caja_derivacion": [
+    6614.18,
+    -1798.8
+   ],
+   "distancia_directa_m": 2.35,
+   "bandeja": [
+    [
+     [
+      6614.18,
+      -1798.8
+     ],
+     [
+      6614.18,
+      -1796.45
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 2.35,
+   "cable": "sección a calcular (faltan corrientes reales de TM)"
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "caja_derivacion": [
+    6620.94,
+    -1818.1
+   ],
+   "distancia_directa_m": 7.71,
+   "bandeja": [
+    [
+     [
+      6620.94,
+      -1818.1
+     ],
+     [
+      6620.94,
+      -1814.04
+     ]
+    ],
+    [
+     [
+      6620.94,
+      -1814.04
+     ],
+     [
+      6614.38,
+      -1814.04
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 10.62,
+   "cable": "sección a calcular (faltan corrientes reales de TM)"
+  }
+ ]
+}

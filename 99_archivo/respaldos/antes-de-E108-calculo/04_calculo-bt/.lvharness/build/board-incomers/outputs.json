@@ -1,0 +1,51 @@
+{
+ "contract_version": "1.0",
+ "discipline": "low-voltage",
+ "project": "es-ford-cdm-logistica-hvac",
+ "module": {
+  "id": "board-incomers",
+  "version": "1.0.0"
+ },
+ "revision": "4ec33bee8066c41a39ac9f0f3bb4e8a5da24897442708cbdb5877a5a1c82de68",
+ "outputs": [
+  {
+   "name": "incomers.sections",
+   "value": [
+    {
+     "circuit": "TS-CDM-01",
+     "ib_a": 234.40117060536076,
+     "length_m": 15.5,
+     "method": "E",
+     "section_mm2": 240.0,
+     "pe_mm2": 120.0,
+     "neutral_mm2": 120.0,
+     "iz_a": 287.0,
+     "material": "aluminium",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.1501875,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-05",
+     "ib_a": 288.79972070553276,
+     "length_m": 14.6,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 331.0,
+     "material": "aluminium",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.12015,
+     "x_ohm_km": 0.08
+    }
+   ],
+   "unit": "-",
+   "origin": "calculated",
+   "status": "preliminary"
+  }
+ ],
+ "requests": []
+}

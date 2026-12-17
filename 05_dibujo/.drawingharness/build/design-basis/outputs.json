@@ -1,0 +1,92 @@
+{
+ "contract_version": "1.0",
+ "discipline": "drawing",
+ "project": "es-ford-cdm-logistica-hvac",
+ "module": {
+  "id": "design-basis",
+  "version": "1.0.0"
+ },
+ "revision": "36f6c37eae50ce12b49722e3803019240b0cd8ee2bbf2e681fa84855ca6edb42",
+ "outputs": [
+  {
+   "name": "drawing.disciplines",
+   "value": [
+    "electrical",
+    "architecture",
+    "diagrams"
+   ],
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.free_zone",
+   "value": {
+    "x_mm": 30,
+    "y_mm": 15,
+    "width_mm": 375,
+    "height_mm": 194.5,
+    "real_width_m": 18.75,
+    "real_height_m": 9.725
+   },
+   "unit": "mm",
+   "origin": "calculated",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.identity",
+   "value": {
+    "client": "Ford Argentina",
+    "site": "CDM Logística - Planta Pacheco",
+    "locality": "General Pacheco, Buenos Aires"
+   },
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.modifications_list",
+   "value": true,
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.scale_denominator",
+   "value": 50,
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.sheet_format",
+   "value": "A3",
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.title_block",
+   "value": {
+    "company": "A completar",
+    "drawn_by": "A completar",
+    "checked_by": "A completar",
+    "approved_by": "A completar",
+    "revision": "A",
+    "status": "Para revisión",
+    "issue_date": "2026-12-15"
+   },
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  },
+  {
+   "name": "drawing.units",
+   "value": "mm",
+   "unit": "-",
+   "origin": "input",
+   "status": "preliminary"
+  }
+ ],
+ "requests": []
+}

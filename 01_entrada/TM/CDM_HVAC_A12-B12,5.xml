@@ -1,0 +1,925 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook
+xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+xmlns:html="http://www.w3.org/TR/REC-html40">
+<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office" />
+<ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+<ProtectStructure>False</ProtectStructure>
+<ProtectWindows>False</ProtectWindows>
+</ExcelWorkbook>
+<Styles>
+<Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="Arial" ss:Size="10"/> <Alignment ss:Vertical="Top" ss:WrapText="1"/></Style>
+<Style ss:ID="Percent" ss:Name="Percent"><NumberFormat ss:Format="0%"/></Style>
+<Style ss:ID="cs0"><Borders><Border ss:Position="Left" ss:LineStyle="Continuous"/><Border ss:Position="Right" ss:LineStyle="Continuous"/><Border ss:Position="Top" ss:LineStyle="Continuous"/><Border ss:Position="Bottom" ss:LineStyle="Continuous"/></Borders></Style>
+<Style ss:ID="cs1" ss:Parent="cs0"><Interior ss:Color="#E0E0E0" ss:Pattern="Solid"/></Style>
+<Style ss:ID="csp1" ss:Parent="cs0"><Interior ss:Color="#E0E0E0" ss:Pattern="Solid"/><NumberFormat ss:Format="0%"/></Style>
+<Style ss:ID="cs2" ss:Parent="cs0"></Style>
+<Style ss:ID="csp2" ss:Parent="cs0"><NumberFormat ss:Format="0%"/></Style>
+</Styles>
+<Worksheet ss:Name="Material List">
+<Table ss:ExpandedColumnCount="4" ss:ExpandedRowCount="26" x:FullColumns="1" x:FullRows="1">
+<Column ss:Width="86"/>
+<Column ss:Width="152"/>
+<Column ss:Width="45"/>
+<Column ss:Width="263"/>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model Type</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Qty</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Description</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Outdoor unit</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ14TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Heat pump VRV IV STANDARD LA</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ16TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Heat pump VRV IV STANDARD LA</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Indoor unit</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">FXVQ500NY16</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">VRV V6 - Floor Standing Duct (High static pressure type)</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Branch unit</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Outdoor unit multi connection piping kit</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">KHRP26A73T + KHRP26M73TP</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Refnet branch piping kit</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Gas tight joint</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB12/SDGTC12</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB15/SDGTC15</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB19</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">10</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB28</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">20</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BDGTA41</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB2825</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">SDGTB3428</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Daikin gas tight joint</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Tightfit insulation</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">ROHOZ12</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">10</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Tightfit insulation</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">ROHOZ19</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">10</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Tightfit insulation</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">ROHOZ25</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">22</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Tightfit insulation</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Option or add-on</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BRC1E63</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Wired Remote Controller (Navigation Remote Controller)</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Refrigerant</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">R410A</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">5,8kg</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Extra refrigerant charge</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Copper pipe</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Piping &#248; 15,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">13,0m</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Soft copper pipe</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Piping &#248; 19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">14,0m</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Hard copper pipe</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Piping &#248; 28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">13,0m</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Hard copper pipe</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Piping &#248; 41,3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">14,0m</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Hard copper pipe</Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="3" ss:StyleID="cs2"><Data ss:Type="String">The Tightfit insulation material is PE (polyethylene).</Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="3" ss:StyleID="cs2"><Data ss:Type="String">The flame-retardant performance conforms to Japanese standards (JCDA009).</Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="3" ss:StyleID="cs2"><Data ss:Type="String">Please check the fire prevention standards of your own country when using.</Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="3" ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+</Table>
+</Worksheet>
+<Worksheet ss:Name="Indoor Unit Details">
+<Table ss:ExpandedColumnCount="13" ss:ExpandedRowCount="16" x:FullColumns="1" x:FullRows="1">
+<Column ss:Width="107"/>
+<Column ss:Width="38"/>
+<Column ss:Width="79"/>
+<Column ss:Width="66"/>
+<Column ss:Width="40"/>
+<Column ss:Width="84"/>
+<Column ss:Width="41"/>
+<Column ss:Width="47"/>
+<Column ss:Width="38"/>
+<Column ss:Width="41"/>
+<Column ss:Width="41"/>
+<Column ss:Width="47"/>
+<Column ss:Width="42"/>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Out 1 - RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">FCU</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq TC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max TC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq SC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max SC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tevap</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp H</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Airflow</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">l/s</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">FXVQ500NY16</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">26,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">54.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">41.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">42.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">18.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">66.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2867</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">FXVQ500NY16</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">26,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">54.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">41.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">42.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">18.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">66.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2867</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Sound</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">PS</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">MCA</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">WxHxD</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Wght</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">dBA</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">A</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">mm</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kg</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">67-67</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">13.6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1470&#215;1900&#215;720</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">306</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">67-67</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">13.6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1470&#215;1900&#215;720</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">306</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Out 2 - RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">FCU</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq TC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max TC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq SC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max SC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tevap</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp H</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Max HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Airflow</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">l/s</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">FXVQ500NY16</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">26,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">54.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">41.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">42.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">18.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">66.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2867</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">FXVQ500NY16</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">26,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">54.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">41.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">42.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">6.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">18.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">51.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">66.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2867</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Sound</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">PS</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">MCA</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">WxHxD</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Wght</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">dBA</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">A</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">mm</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kg</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">67-67</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">13.6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1470&#215;1900&#215;720</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">306</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">UI_4</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">67-67</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">13.6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1470&#215;1900&#215;720</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">306</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+</Table>
+</Worksheet>
+<Worksheet ss:Name="Outdoor Unit Details">
+<Table ss:ExpandedColumnCount="12" ss:ExpandedRowCount="19" x:FullColumns="1" x:FullRows="1">
+<Column ss:Width="38"/>
+<Column ss:Width="77"/>
+<Column ss:Width="55"/>
+<Column ss:Width="61"/>
+<Column ss:Width="84"/>
+<Column ss:Width="45"/>
+<Column ss:Width="43"/>
+<Column ss:Width="47"/>
+<Column ss:Width="61"/>
+<Column ss:Width="43"/>
+<Column ss:Width="43"/>
+<Column ss:Width="48"/>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Comb</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">CC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq CC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">EER (*)</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Tmp H</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Rq HC</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">COP (*)</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">%</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">W/W</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">&#176;C</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kW</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">W/W</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">87</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">32.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">124.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">3.5</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">0,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">87</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">32.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">125.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">3.5</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">0,0 / 50%</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.8</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">102.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">4</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Piping</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Refrigerant</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">m</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Type</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Bse Refr</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Ex Refr</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kg</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kg</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">16.3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">R410A</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">3.0</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">14.5</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">R410A</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31.1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">2.8</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Name</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">PS</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">MCA</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">WxHxD</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Wght</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">A</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">mm</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">kg</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ16TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ16TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ14TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">28</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">RXYQ46THY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">400V 3ph</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ16TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ16TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">31</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#215; RXYQ14TY1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">28</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">1240&#215;1657&#215;765</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="Number">285</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+</Table>
+</Worksheet>
+<Worksheet ss:Name="Device Options">
+<Table ss:ExpandedColumnCount="5" ss:ExpandedRowCount="2" x:FullColumns="1" x:FullRows="1">
+<Column ss:Width="103"/>
+<Column ss:Width="72"/>
+<Column ss:Width="182"/>
+<Column ss:Width="107"/>
+<Column ss:Width="107"/>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Outdoor Unit Options</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Description</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Used by</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Outdoor unit multi connection piping kit</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2 [RXYQ46THY1]</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1 [RXYQ46THY1]</Data></Cell>
+</Row>
+</Table>
+</Worksheet>
+<Worksheet ss:Name="Pipe Connections">
+<Table ss:ExpandedColumnCount="7" ss:ExpandedRowCount="21" x:FullColumns="1" x:FullRows="1">
+<Column ss:Width="45"/>
+<Column ss:Width="47"/>
+<Column ss:Width="152"/>
+<Column ss:Width="65"/>
+<Column ss:Width="61"/>
+<Column ss:Width="52"/>
+<Column ss:Width="79"/>
+<Row>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">System</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Number</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Model</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Branch/Port</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Liquid pipe</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Gas pipe</Data></Cell>
+<Cell ss:StyleID="cs1"><Data ss:Type="String">Discharge pipe</Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="6" ss:StyleID="cs1"><Data ss:Type="String">Out 1 - RXYQ46THY1</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;1&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">34,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;2&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">41,3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">34,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;3&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">KHRP26A73T + KHRP26M73TP</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">41,3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">15,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">15,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:MergeAcross="6" ss:StyleID="cs1"><Data ss:Type="String">Out 2 - RXYQ46THY1</Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;1&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">34,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;2&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">BHFP22P100</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">41,3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">34,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">12,7</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">&#183;3&#183;</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">KHRP26A73T + KHRP26M73TP</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Inlet</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">19,1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">41,3</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 1</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">15,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">Out 2</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">15,9</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String">28,6</Data></Cell>
+<Cell ss:StyleID="cs2"><Data ss:Type="String"></Data></Cell>
+</Row>
+</Table>
+</Worksheet>
+</Workbook>

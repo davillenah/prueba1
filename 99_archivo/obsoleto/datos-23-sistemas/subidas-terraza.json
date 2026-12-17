@@ -1,0 +1,187 @@
+{
+ "nota": "Subida a terraza junto al montante termomecánico (bandeja propia, 0,3 m de separación). Montante elegido por menor recorrido: tablero->montante en planta + montante->unidades en terraza. Montantes: punta de los multileaders 'BPC ... TPR ... cañería de cobre' de la planta; suben hasta NPT +7,06 según el techo.",
+ "montantes_termomecanicos": [
+  {
+   "id": "MT-01",
+   "x": 6612.83,
+   "y": -1862.77,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-02",
+   "x": 6721.3,
+   "y": -1831.8,
+   "bandeja_mm": 600,
+   "texto": "BPC 600x50 | 2 x TPR (3x1,5) | 3 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 3 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-03",
+   "x": 6621.55,
+   "y": -1813.6,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-04",
+   "x": 6618.68,
+   "y": -1803.38,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-05",
+   "x": 6616.91,
+   "y": -1798.03,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-06",
+   "x": 6612.6,
+   "y": -1773.15,
+   "bandeja_mm": 300,
+   "texto": "BPC 300x50 | 2 x TPR (3x1,5) | CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-07",
+   "x": 6685.46,
+   "y": -1748.72,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-08",
+   "x": 6696.8,
+   "y": -1748.72,
+   "bandeja_mm": 450,
+   "texto": "BPC 450x50 | 2 x TPR (3x1,5) | 2 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 2 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-09",
+   "x": 6720.84,
+   "y": -1781.6,
+   "bandeja_mm": 300,
+   "texto": "BPC 300x50 | 2 x TPR (3x1,5) | CAÑERIA DE COBRE Ø 3/4\"- 1 3/8\" | CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-10",
+   "x": 6691.13,
+   "y": -1785.46,
+   "bandeja_mm": 600,
+   "texto": "BPC 600x50 | 2 x TPR (3x1,5) | 3 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 3 x CAÑERIA DE DRENAJE Ø 1  \""
+  },
+  {
+   "id": "MT-11",
+   "x": 6700.81,
+   "y": -1801.28,
+   "bandeja_mm": 600,
+   "texto": "BPC 600x50 | 2 x TPR (3x1,5) | 3 x CAÑERIA DE COBRE Ø 3/4\"- 1 5/8\" | 3 x CAÑERIA DE DRENAJE Ø 1  \""
+  }
+ ],
+ "subidas": [
+  {
+   "tablero": "TS-CDM-01",
+   "montante_termomecanico": "MT-01",
+   "montante_xy": [
+    6612.83,
+    -1862.77
+   ],
+   "subida_xy": [
+    6612.83,
+    -1863.37
+   ],
+   "bandeja_planta_m": 9.0,
+   "canos_terraza_m": 19.7,
+   "unidades": [
+    "EXT-08",
+    "EXT-09"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "montante_termomecanico": "MT-11",
+   "montante_xy": [
+    6700.81,
+    -1801.28
+   ],
+   "subida_xy": [
+    6700.81,
+    -1801.95
+   ],
+   "bandeja_planta_m": 55.14,
+   "canos_terraza_m": 234.94,
+   "unidades": [
+    "EXT-10",
+    "EXT-11",
+    "EXT-12",
+    "EXT-13",
+    "EXT-14",
+    "EXT-15",
+    "EXT-17",
+    "EXT-18",
+    "EXT-21"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "montante_termomecanico": "MT-07",
+   "montante_xy": [
+    6685.46,
+    -1748.72
+   ],
+   "subida_xy": [
+    6685.46,
+    -1748.12
+   ],
+   "bandeja_planta_m": 29.1,
+   "canos_terraza_m": 108.15,
+   "unidades": [
+    "EXT-16",
+    "EXT-19",
+    "EXT-20",
+    "EXT-22",
+    "EXT-23"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "montante_termomecanico": "MT-05",
+   "montante_xy": [
+    6616.91,
+    -1798.03
+   ],
+   "subida_xy": [
+    6616.31,
+    -1798.03
+   ],
+   "bandeja_planta_m": 3.71,
+   "canos_terraza_m": 77.53,
+   "unidades": [
+    "EXT-01",
+    "EXT-02",
+    "EXT-03",
+    "EXT-04",
+    "EXT-07"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "montante_termomecanico": "MT-03",
+   "montante_xy": [
+    6621.55,
+    -1813.6
+   ],
+   "subida_xy": [
+    6620.95,
+    -1813.6
+   ],
+   "bandeja_planta_m": 7.01,
+   "canos_terraza_m": 30.32,
+   "unidades": [
+    "EXT-05",
+    "EXT-06"
+   ]
+  }
+ ]
+}

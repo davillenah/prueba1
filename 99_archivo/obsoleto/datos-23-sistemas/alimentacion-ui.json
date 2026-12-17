@@ -1,0 +1,416 @@
+[
+ {
+  "board": "TS-CDM-01",
+  "unit": "UI_1",
+  "target": [
+   6613.003,
+   -1871.222
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-01",
+  "unit": "UI_2",
+  "target": [
+   6613.369,
+   -1869.649
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-01",
+  "unit": "UI_3",
+  "target": [
+   6613.369,
+   -1867.684
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_1",
+  "target": [
+   6720.044,
+   -1833.891
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_2",
+  "target": [
+   6720.044,
+   -1836.059
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "Ind 6",
+  "target": [
+   6720.044,
+   -1839.06
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_4",
+  "target": [
+   6721.187,
+   -1841.324
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "Ind 5",
+  "target": [
+   6723.195,
+   -1841.644
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_6",
+  "target": [
+   6707.499,
+   -1802.904
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_3",
+  "target": [
+   6705.933,
+   -1802.904
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_5",
+  "target": [
+   6707.899,
+   -1801.292
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_4",
+  "target": [
+   6706.331,
+   -1801.291
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_2",
+  "target": [
+   6704.365,
+   -1801.291
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_1",
+  "target": [
+   6702.797,
+   -1801.291
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "Ind 1",
+  "target": [
+   6721.87,
+   -1779.44
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "Ind 3",
+  "target": [
+   6721.87,
+   -1777.3
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_5",
+  "target": [
+   6689.113,
+   -1785.416
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_6",
+  "target": [
+   6689.112,
+   -1783.826
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_3",
+  "target": [
+   6685.977,
+   -1785.415
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_4",
+  "target": [
+   6687.545,
+   -1783.826
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_2",
+  "target": [
+   6684.409,
+   -1783.832
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_1",
+  "target": [
+   6682.841,
+   -1783.832
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_4",
+  "target": [
+   6674.165,
+   -1726.817
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_3",
+  "target": [
+   6672.605,
+   -1726.815
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_2",
+  "target": [
+   6670.629,
+   -1726.815
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_1",
+  "target": [
+   6669.061,
+   -1726.815
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_1",
+  "target": [
+   6697.549,
+   -1726.824
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_2",
+  "target": [
+   6699.117,
+   -1726.824
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_3",
+  "target": [
+   6701.085,
+   -1726.824
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_1",
+  "target": [
+   6613.222,
+   -1796.122
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_2",
+  "target": [
+   6613.222,
+   -1794.554
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_3",
+  "target": [
+   6613.222,
+   -1792.586
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_4",
+  "target": [
+   6613.219,
+   -1791.018
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_1",
+  "target": [
+   6613.021,
+   -1784.061
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-04",
+  "unit": "UI_2",
+  "target": [
+   6613.021,
+   -1779.119
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_4",
+  "target": [
+   6613.154,
+   -1814.019
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_3",
+  "target": [
+   6613.157,
+   -1815.587
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_2",
+  "target": [
+   6613.157,
+   -1817.555
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_1",
+  "target": [
+   6613.204,
+   -1808.619
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_1",
+  "target": [
+   6613.157,
+   -1819.123
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_2",
+  "target": [
+   6613.204,
+   -1807.051
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_3",
+  "target": [
+   6613.204,
+   -1805.083
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-05",
+  "unit": "UI_4",
+  "target": [
+   6613.204,
+   -1803.515
+  ],
+  "fuente": "estimado"
+ },
+ {
+  "board": "TS-CDM-01",
+  "unit": "UI_4",
+  "target": [
+   6613.369,
+   -1866.12
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ },
+ {
+  "board": "TS-CDM-02",
+  "unit": "UI_3",
+  "target": [
+   6721.04,
+   -1841.5
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ },
+ {
+  "board": "TS-CDM-03",
+  "unit": "UI_4",
+  "target": [
+   6702.75,
+   -1726.3
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ }
+]

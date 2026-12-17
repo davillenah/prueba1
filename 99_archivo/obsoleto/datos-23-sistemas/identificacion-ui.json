@@ -1,0 +1,419 @@
+[
+ {
+  "id": "UI-01-FX",
+  "board": "TS-CDM-01",
+  "label_original": "UI_1",
+  "target": [
+   6613.003,
+   -1871.222
+  ]
+ },
+ {
+  "id": "UI-02-FX",
+  "board": "TS-CDM-01",
+  "label_original": "UI_2",
+  "target": [
+   6613.369,
+   -1869.649
+  ]
+ },
+ {
+  "id": "UI-03-FX",
+  "board": "TS-CDM-01",
+  "label_original": "UI_3",
+  "target": [
+   6613.369,
+   -1867.684
+  ]
+ },
+ {
+  "id": "UI-04-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_1",
+  "target": [
+   6720.044,
+   -1833.891
+  ]
+ },
+ {
+  "id": "UI-05-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_2",
+  "target": [
+   6720.044,
+   -1836.059
+  ]
+ },
+ {
+  "id": "UI-06-FX",
+  "board": "TS-CDM-02",
+  "label_original": "Ind 6",
+  "target": [
+   6720.044,
+   -1839.06
+  ]
+ },
+ {
+  "id": "UI-07-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_4",
+  "target": [
+   6721.187,
+   -1841.324
+  ]
+ },
+ {
+  "id": "UI-08-FX",
+  "board": "TS-CDM-02",
+  "label_original": "Ind 5",
+  "target": [
+   6723.195,
+   -1841.644
+  ]
+ },
+ {
+  "id": "UI-09-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_6",
+  "target": [
+   6707.499,
+   -1802.904
+  ]
+ },
+ {
+  "id": "UI-10-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_3",
+  "target": [
+   6705.933,
+   -1802.904
+  ]
+ },
+ {
+  "id": "UI-11-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_5",
+  "target": [
+   6707.899,
+   -1801.292
+  ]
+ },
+ {
+  "id": "UI-12-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_4",
+  "target": [
+   6706.331,
+   -1801.291
+  ]
+ },
+ {
+  "id": "UI-13-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_2",
+  "target": [
+   6704.365,
+   -1801.291
+  ]
+ },
+ {
+  "id": "UI-14-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_1",
+  "target": [
+   6702.797,
+   -1801.291
+  ]
+ },
+ {
+  "id": "UI-15-FX",
+  "board": "TS-CDM-02",
+  "label_original": "Ind 1",
+  "target": [
+   6721.87,
+   -1779.44
+  ]
+ },
+ {
+  "id": "UI-16-FX",
+  "board": "TS-CDM-02",
+  "label_original": "Ind 3",
+  "target": [
+   6721.87,
+   -1777.3
+  ]
+ },
+ {
+  "id": "UI-17-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_5",
+  "target": [
+   6689.113,
+   -1785.416
+  ]
+ },
+ {
+  "id": "UI-18-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_6",
+  "target": [
+   6689.112,
+   -1783.826
+  ]
+ },
+ {
+  "id": "UI-19-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_3",
+  "target": [
+   6685.977,
+   -1785.415
+  ]
+ },
+ {
+  "id": "UI-20-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_4",
+  "target": [
+   6687.545,
+   -1783.826
+  ]
+ },
+ {
+  "id": "UI-21-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_2",
+  "target": [
+   6684.409,
+   -1783.832
+  ]
+ },
+ {
+  "id": "UI-22-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_1",
+  "target": [
+   6682.841,
+   -1783.832
+  ]
+ },
+ {
+  "id": "UI-23-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_4",
+  "target": [
+   6674.165,
+   -1726.817
+  ]
+ },
+ {
+  "id": "UI-24-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_3",
+  "target": [
+   6672.605,
+   -1726.815
+  ]
+ },
+ {
+  "id": "UI-25-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_2",
+  "target": [
+   6670.629,
+   -1726.815
+  ]
+ },
+ {
+  "id": "UI-26-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_1",
+  "target": [
+   6669.061,
+   -1726.815
+  ]
+ },
+ {
+  "id": "UI-27-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_1",
+  "target": [
+   6697.549,
+   -1726.824
+  ]
+ },
+ {
+  "id": "UI-28-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_2",
+  "target": [
+   6699.117,
+   -1726.824
+  ]
+ },
+ {
+  "id": "UI-29-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_3",
+  "target": [
+   6701.085,
+   -1726.824
+  ]
+ },
+ {
+  "id": "UI-30-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_1",
+  "target": [
+   6613.222,
+   -1796.122
+  ]
+ },
+ {
+  "id": "UI-31-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_2",
+  "target": [
+   6613.222,
+   -1794.554
+  ]
+ },
+ {
+  "id": "UI-32-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_3",
+  "target": [
+   6613.222,
+   -1792.586
+  ]
+ },
+ {
+  "id": "UI-33-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_4",
+  "target": [
+   6613.219,
+   -1791.018
+  ]
+ },
+ {
+  "id": "UI-34-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_1",
+  "target": [
+   6613.021,
+   -1784.061
+  ]
+ },
+ {
+  "id": "UI-35-FX",
+  "board": "TS-CDM-04",
+  "label_original": "UI_2",
+  "target": [
+   6613.021,
+   -1779.119
+  ]
+ },
+ {
+  "id": "UI-36-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_4",
+  "target": [
+   6613.154,
+   -1814.019
+  ]
+ },
+ {
+  "id": "UI-37-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_3",
+  "target": [
+   6613.157,
+   -1815.587
+  ]
+ },
+ {
+  "id": "UI-38-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_2",
+  "target": [
+   6613.157,
+   -1817.555
+  ]
+ },
+ {
+  "id": "UI-39-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_1",
+  "target": [
+   6613.204,
+   -1808.619
+  ]
+ },
+ {
+  "id": "UI-40-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_1",
+  "target": [
+   6613.157,
+   -1819.123
+  ]
+ },
+ {
+  "id": "UI-41-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_2",
+  "target": [
+   6613.204,
+   -1807.051
+  ]
+ },
+ {
+  "id": "UI-42-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_3",
+  "target": [
+   6613.204,
+   -1805.083
+  ]
+ },
+ {
+  "id": "UI-43-FX",
+  "board": "TS-CDM-05",
+  "label_original": "UI_4",
+  "target": [
+   6613.204,
+   -1803.515
+  ]
+ },
+ {
+  "id": "UI-44-FX",
+  "board": "TS-CDM-01",
+  "label_original": "UI_4",
+  "target": [
+   6613.369,
+   -1866.12
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ },
+ {
+  "id": "UI-45-FX",
+  "board": "TS-CDM-02",
+  "label_original": "UI_3",
+  "target": [
+   6721.04,
+   -1841.5
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ },
+ {
+  "id": "UI-46-FX",
+  "board": "TS-CDM-03",
+  "label_original": "UI_4",
+  "target": [
+   6702.75,
+   -1726.3
+  ],
+  "fuente": "M-PL-001 planta (E-092): unidad presente en el plano y omitida en la identificación"
+ }
+]

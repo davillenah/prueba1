@@ -1,0 +1,140 @@
+{
+  "nota": "Tableros colocados por el usuario en el XREF_Master (idea) y pasados a PTA-TABLEROS; coordenadas de planta.dwg en metros. Unidades asignadas por los óvalos del usuario (bandejas-autoruteo.png); las exteriores, por cercanía (pendiente tabla TM).",
+  "tableros": [
+    {
+      "id": "TS-CDM-01",
+      "x_m": 6614.28,
+      "y_m": -1870.92,
+      "size_m": [
+        0.3,
+        0.6
+      ],
+      "interiores": [
+        "UI-01-FX",
+        "UI-02-FX",
+        "UI-03-FX",
+        "UI-44-FX"
+      ],
+      "exteriores": [
+        "UE-08",
+        "UE-09"
+      ]
+    },
+    {
+      "id": "TS-CDM-02",
+      "x_m": 6723.87,
+      "y_m": -1834.04,
+      "size_m": [
+        0.3,
+        0.6
+      ],
+      "interiores": [
+        "UI-04-FX",
+        "UI-05-FX",
+        "UI-06-FX",
+        "UI-07-FX",
+        "UI-08-FX",
+        "UI-09-FX",
+        "UI-10-FX",
+        "UI-11-FX",
+        "UI-12-FX",
+        "UI-13-FX",
+        "UI-14-FX",
+        "UI-15-FX",
+        "UI-16-FX",
+        "UI-17-FX",
+        "UI-18-FX",
+        "UI-19-FX",
+        "UI-20-FX",
+        "UI-21-FX",
+        "UI-22-FX",
+        "UI-45-FX"
+      ],
+      "exteriores": [
+        "UE-10",
+        "UE-11",
+        "UE-12",
+        "UE-13",
+        "UE-14",
+        "UE-15",
+        "UE-17",
+        "UE-18",
+        "UE-21"
+      ]
+    },
+    {
+      "id": "TS-CDM-03",
+      "x_m": 6675.5,
+      "y_m": -1754.65,
+      "size_m": [
+        0.3,
+        0.6
+      ],
+      "interiores": [
+        "UI-23-FX",
+        "UI-24-FX",
+        "UI-25-FX",
+        "UI-26-FX",
+        "UI-27-FX",
+        "UI-28-FX",
+        "UI-29-FX",
+        "UI-46-FX"
+      ],
+      "exteriores": [
+        "UE-16",
+        "UE-19",
+        "UE-20",
+        "UE-22",
+        "UE-23"
+      ],
+      "fuente": "Movido por el usuario 2026-12-16 a su plataforma E/14,2 (capa PLATAFORMA PROPUESTA del DWG TM, x 6667,9-6675,9, y -1755,9/-1753,4), extremo este, junto al montante F/14,2."
+    },
+    {
+      "id": "TS-CDM-04",
+      "x_m": 6614.18,
+      "y_m": -1796.45,
+      "size_m": [
+        0.3,
+        0.6
+      ],
+      "interiores": [
+        "UI-30-FX",
+        "UI-31-FX",
+        "UI-32-FX",
+        "UI-33-FX",
+        "UI-34-FX",
+        "UI-35-FX"
+      ],
+      "exteriores": [
+        "UE-01",
+        "UE-02",
+        "UE-03",
+        "UE-04",
+        "UE-07"
+      ]
+    },
+    {
+      "id": "TS-CDM-05",
+      "x_m": 6614.38,
+      "y_m": -1814.04,
+      "size_m": [
+        0.3,
+        0.6
+      ],
+      "interiores": [
+        "UI-36-FX",
+        "UI-37-FX",
+        "UI-38-FX",
+        "UI-39-FX",
+        "UI-40-FX",
+        "UI-41-FX",
+        "UI-42-FX",
+        "UI-43-FX"
+      ],
+      "exteriores": [
+        "UE-05",
+        "UE-06"
+      ]
+    }
+  ]
+}

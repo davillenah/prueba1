@@ -1,0 +1,111 @@
+{
+ "contract_version": "1.0",
+ "discipline": "low-voltage",
+ "project": "es-ford-cdm-logistica-hvac",
+ "module": {
+  "id": "board-incomers",
+  "version": "1.0.0"
+ },
+ "revision": "e17b33d2b86f566b51611fb4042c4aa8929e966b8fdfe7ef4ad1071046e5382c",
+ "outputs": [
+  {
+   "name": "incomers.sections",
+   "value": [
+    {
+     "circuit": "TS-CDM-01",
+     "ib_a": 360.60386207895834,
+     "length_m": 15.5,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 432.0,
+     "material": "copper",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.07190964999999999,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-02",
+     "ib_a": 360.60386207895834,
+     "length_m": 11.6,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 432.0,
+     "material": "copper",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.07190964999999999,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-04",
+     "ib_a": 351.6017559080411,
+     "length_m": 6.3,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 432.0,
+     "material": "copper",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.07190964999999999,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-05",
+     "ib_a": 351.6017559080411,
+     "length_m": 14.6,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 432.0,
+     "material": "copper",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.07190964999999999,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-06",
+     "ib_a": 188.0019604190924,
+     "length_m": 24.1,
+     "method": "E",
+     "section_mm2": 150.0,
+     "pe_mm2": 95.0,
+     "neutral_mm2": 95.0,
+     "iz_a": 213.0,
+     "material": "aluminium",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.24750899999999998,
+     "x_ohm_km": 0.08
+    },
+    {
+     "circuit": "TS-CDM-07",
+     "ib_a": 286.6468119385809,
+     "length_m": 5.1,
+     "method": "E",
+     "section_mm2": 300.0,
+     "pe_mm2": 150.0,
+     "neutral_mm2": 150.0,
+     "iz_a": 331.0,
+     "material": "aluminium",
+     "insulation": "PVC",
+     "parallel": 1,
+     "r_ohm_km": 0.12015,
+     "x_ohm_km": 0.08
+    }
+   ],
+   "unit": "-",
+   "origin": "calculated",
+   "status": "preliminary"
+  }
+ ],
+ "requests": []
+}

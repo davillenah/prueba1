@@ -1,0 +1,195 @@
+{
+ "nota": "Sistemas v6 (E-110): un sistema por plataforma, con su tablero; manda el plano. Script mejoras-harness/sistemas_v6.py.",
+ "sistemas": [
+  {
+   "tablero": "TS-CDM-01",
+   "plataforma": "A/6,6",
+   "montante": "A/7",
+   "color_aci": 1,
+   "capa": "SIS-TS-CDM-01",
+   "exteriores": [
+    "UE-01",
+    "UE-02"
+   ],
+   "interiores": [
+    "UI-01",
+    "UI-02",
+    "UI-03",
+    "UI-04"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "montante": "J/9",
+   "color_aci": 3,
+   "capa": "SIS-TS-CDM-02",
+   "exteriores": [
+    "UE-03",
+    "UE-04",
+    "UE-05"
+   ],
+   "interiores": [
+    "UI-05",
+    "UI-06",
+    "UI-07",
+    "UI-08",
+    "UI-09",
+    "UI-10"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "plataforma": "E/14,2",
+   "montante": "F/14,2",
+   "color_aci": 8,
+   "capa": "SIS-TS-CDM-03",
+   "exteriores": [
+    "UE-06",
+    "UE-07"
+   ],
+   "interiores": [
+    "UI-11",
+    "UI-12",
+    "UI-13",
+    "UI-14"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "plataforma": "A/11,6",
+   "montante": "B/11 norte",
+   "color_aci": 6,
+   "capa": "SIS-TS-CDM-04",
+   "exteriores": [
+    "UE-08",
+    "UE-09"
+   ],
+   "interiores": [
+    "UI-15",
+    "UI-16",
+    "UI-17",
+    "UI-18"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "plataforma": "A/10,0",
+   "montante": "B/10,2",
+   "color_aci": 22,
+   "capa": "SIS-TS-CDM-05",
+   "exteriores": [
+    "UE-10",
+    "UE-11"
+   ],
+   "interiores": [
+    "UI-19",
+    "UI-20",
+    "UI-21",
+    "UI-22"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "plataforma": "A/12,4",
+   "montante": "A/13",
+   "color_aci": 30,
+   "capa": "SIS-TS-CDM-06",
+   "exteriores": [
+    "UE-12"
+   ],
+   "interiores": [
+    "UI-23",
+    "UI-24"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "plataforma": "J/14,4",
+   "montante": "J/14,2",
+   "color_aci": 5,
+   "capa": "SIS-TS-CDM-07",
+   "exteriores": [
+    "UE-13",
+    "UE-14"
+   ],
+   "interiores": [
+    "UI-25",
+    "UI-26",
+    "UI-27",
+    "UI-28"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "plataforma": "A/10,8",
+   "montante": "B/11 sur",
+   "color_aci": 40,
+   "capa": "SIS-TS-CDM-08",
+   "exteriores": [
+    "UE-15",
+    "UE-16"
+   ],
+   "interiores": [
+    "UI-29",
+    "UI-30",
+    "UI-31",
+    "UI-32"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-09",
+   "plataforma": "F/12,2",
+   "montante": "G/12,2",
+   "color_aci": 150,
+   "capa": "SIS-TS-CDM-09",
+   "exteriores": [
+    "UE-17",
+    "UE-18",
+    "UE-19"
+   ],
+   "interiores": [
+    "UI-33",
+    "UI-34",
+    "UI-35",
+    "UI-36",
+    "UI-37",
+    "UI-38"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-10",
+   "plataforma": "H/11",
+   "montante": "H/11",
+   "color_aci": 210,
+   "capa": "SIS-TS-CDM-10",
+   "exteriores": [
+    "UE-20",
+    "UE-21",
+    "UE-22"
+   ],
+   "interiores": [
+    "UI-39",
+    "UI-40",
+    "UI-41",
+    "UI-42",
+    "UI-43",
+    "UI-44"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-11",
+   "plataforma": "J/12 (cortina)",
+   "montante": "J/12,2",
+   "color_aci": 4,
+   "capa": "SIS-TS-CDM-11",
+   "exteriores": [
+    "UE-23"
+   ],
+   "interiores": [
+    "UI-45",
+    "UI-46"
+   ]
+  }
+ ]
+}

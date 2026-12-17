@@ -1,0 +1,38 @@
+{
+  "source": "XXXX-111-SOXXXXXX-E-DU-001_HVAC_Sistema_A7_C9.dwg (single-line diagram, text and block attributes read through an export to DXF)",
+  "board": "TS-HVAC-CDM-01",
+  "description": "Seccional de HVAC de CDM Logistica",
+  "supply": {
+    "source": "blindobarra 400 A (BdP = 400 A, BdT = 400 A), plug-in seccionable bajo carga",
+    "incomer": "LBS 4P 320 A",
+    "cable": "XLPE Al 1x(3x240/120) mm2",
+    "protection": "FTH NH00 63 A 40 kA (fusible, as labelled)",
+    "measurement": "Schneider Electric PM5000",
+    "surge": "TSH 20 kA",
+    "residual_current": "FI 2 A",
+    "voltage_label": "RST 220VAC"
+  },
+  "outgoing_circuits": [
+    {"circuit": "W01", "destination": "UE-1-1 (Unidad Exterior #1)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W02", "destination": "UE-1-2 (Unidad Exterior #2)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W03", "destination": "UE-1-3 (Unidad Exterior #3)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W04", "destination": "UE-2-1 (Unidad Exterior #4)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W05", "destination": "UE-2-2 (Unidad Exterior #5)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W06", "destination": "UE-2-3 (Unidad Exterior #6)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W07", "destination": "UE-3-1 (Unidad Exterior #7)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W08", "destination": "UE-3-2 (Unidad Exterior #8)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W09", "destination": "UE-3-3 (Unidad Exterior #9)", "type": "outdoor", "switch": "LBS 4P 40 A", "breaker": "MCB C40 6 kA", "cable": "PVC Al 16 mm2"},
+    {"circuit": "W10", "destination": "Unidad Interior #1", "designation_label": "UE-1-1", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"},
+    {"circuit": "W11", "destination": "Unidad Interior #2", "designation_label": "UE-1-2", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"},
+    {"circuit": "W12", "destination": "Unidad Interior #3", "designation_label": "UE-2-1", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"},
+    {"circuit": "W13", "destination": "Unidad Interior #4", "designation_label": "UE-2-2", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"},
+    {"circuit": "W14", "destination": "Unidad Interior #5", "designation_label": "UE-3-1", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"},
+    {"circuit": "W15", "destination": "Unidad Interior #6", "designation_label": "UE-3-2", "type": "indoor", "switch": null, "breaker": "MCB C20 6 kA", "cable": "PVC Al 6 mm2"}
+  ],
+  "open_points": [
+    "Interior designations (UE-x-y) use the outdoor nomenclature; mapping to UI units must be confirmed.",
+    "Indoor outgoing circuits have no LBS in the drawing; confirm whether that is intended.",
+    "Equipment electrical data (power, FLA, MCA, MFA) are not in the drawings.",
+    "Breaker type on the incomer reads FTH NH00 fuse in a 63 A label while the bus is 400 A; confirm."
+  ]
+}

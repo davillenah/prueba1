@@ -1,0 +1,335 @@
+"""Routing v6 (E-110): trays, drops, risers, terrace conduits and busway feeders for the 11 boards of tableros-TS-CDM.json v6.
+
+The DWG rules the quantities and every platform is one system: its board feeds the indoor units of the platform and the
+outdoor systems that rise through the riser of the platform (as many as copper pipes in the riser multileader).
+Rules kept from E-067/E-068/E-072/E-073:
+- indoor: one straight tray under the platform along its long axis, at the board's coordinate; drops in conduit perpendicular to each feed point;
+- outdoor: tray from the board to the thermo riser of its platform, 0.3 m beside the thermo tray, up to the
+  terrace, then one conduit per module in L;
+- feeder and outdoor trays share one tray network wherever their routes go the same way (E-113): the feeder ends at a junction
+  box on the busway run its route reaches first; each tray piece records the circuits it carries (grouping of the LV calc).
+Usage: canalizaciones_v6.py <project folder>
+"""
+import json, math, os, re, sys
+import ezdxf
+from ezdxf.fonts import fonts
+from scipy.optimize import linear_sum_assignment
+
+PR = sys.argv[1]; D = PR + "/02_planos/"; DAT = PR + "/03_datos/"
+W = 0.15; DX = 500.0; H = 0.4; MARGIN = 0.10
+font = fonts.make_font("arial.ttf", 1.0)
+L_TRAY, L_JBOX, L_FEED, L_CNDT, L_CABL, L_EQPM, L_ANNO = ("291-E-CABL-TRAY-N", "291-E-POWR-JBOX-N", "291-E-POWR-FEED-N",
+                                                        "291-E-POWR-CNDT-N", "291-E-POWR-CABL-N", "291-E-POWR-EQPM-N", "291-E-ANNO-IDEN")
+# platforms: outlines of the client layers PLATAFORMA PROPUESTA, PLATAFORMAS EXISTENTES and CORTINA DE AIRE + PLATAFORMA EXISTENTE
+PLAT = {"A/6,6": (6611.93, -1872.14, 6614.43, -1865.2), "A/10,0": (6611.83, -1820.58, 6614.53, -1812.76),
+        "A/10,8": (6611.83, -1810.07, 6614.53, -1801.99), "A/11,6": (6611.83, -1797.66, 6614.33, -1789.58),
+        "A/12,4": (6611.83, -1785.54, 6614.33, -1777.46), "J/8,7": (6719.54, -1842.19, 6724.02, -1832.94),
+        "J/14,4": (6721.18, -1754.89, 6724.02, -1746.77), "E/14,2": (6667.92, -1755.85, 6675.92, -1753.35),
+        "F/12,2": (6681.92, -1785.85, 6689.92, -1783.35), "H/11": (6701.92, -1803.34, 6709.92, -1800.84),
+        "J/12 (cortina)": (6722.24, -1780.6, 6725.06, -1776.04)}
+# feed point of each indoor unit (unit label in the DWG). Measured on the DWG: E-031/E-092 (A and J platforms, F/12,2 and H/11,
+# checked again on the new base in E-110); J/14,4 in E-107; E/14,2 moved with its platform (-27,885 m in Y) and the air curtain
+# units at their electrical box (E-110: the old points were 0,7 m off, outside the units).
+UI = [
+    ("A/6,6", "UI_1", (6613.003, -1871.222)), ("A/6,6", "UI_2", (6613.369, -1869.649)), ("A/6,6", "UI_3", (6613.369, -1867.684)), ("A/6,6", "UI_4", (6613.369, -1866.12)),
+    ("J/8,7", "UI_1", (6720.044, -1833.891)), ("J/8,7", "UI_2", (6720.044, -1836.059)), ("J/8,7", "Ind 6", (6720.044, -1839.06)),
+    ("J/8,7", "UI_4", (6720.044, -1841.03)), ("J/8,7", "UI_3", (6721.04, -1841.5)), ("J/8,7", "Ind 5", (6723.195, -1841.644)),
+    ("E/14,2", "UI_1", (6669.061, -1754.70)), ("E/14,2", "UI_2", (6670.629, -1754.70)), ("E/14,2", "UI_3", (6672.605, -1754.70)), ("E/14,2", "UI_4", (6674.165, -1754.70)),
+    ("A/11,6", "UI_1", (6613.22, -1796.12)), ("A/11,6", "UI_2", (6613.22, -1794.55)), ("A/11,6", "UI_3", (6613.22, -1792.59)), ("A/11,6", "UI_4", (6613.22, -1791.02)),
+    ("A/10,0", "UI_4", (6613.15, -1814.02)), ("A/10,0", "UI_3", (6613.16, -1815.59)), ("A/10,0", "UI_2", (6613.16, -1817.56)), ("A/10,0", "UI_1", (6613.16, -1819.12)),
+    ("A/12,4", "UI_1", (6613.02, -1784.06)), ("A/12,4", "UI_2", (6613.02, -1779.12)),
+    ("J/14,4", "UI_1", (6722.807, -1754.08)), ("J/14,4", "UI_2", (6722.807, -1752.52)), ("J/14,4", "UI_3", (6722.29, -1750.55)), ("J/14,4", "UI_4", (6723.14, -1748.99)),
+    ("A/10,8", "UI_4", (6613.2, -1803.52)), ("A/10,8", "UI_3", (6613.2, -1805.08)), ("A/10,8", "UI_2", (6613.2, -1807.05)), ("A/10,8", "UI_1", (6613.2, -1808.62)),
+    ("F/12,2", "UI_1", (6682.841, -1783.832)), ("F/12,2", "UI_2", (6684.409, -1783.832)), ("F/12,2", "UI_3", (6685.977, -1785.415)),
+    ("F/12,2", "UI_4", (6687.545, -1783.826)), ("F/12,2", "UI_5", (6689.113, -1785.416)), ("F/12,2", "UI_6", (6689.112, -1783.826)),
+    ("H/11", "UI_1", (6702.797, -1801.291)), ("H/11", "UI_2", (6704.365, -1801.291)), ("H/11", "UI_3", (6705.933, -1802.904)),
+    ("H/11", "UI_4", (6706.331, -1801.291)), ("H/11", "UI_5", (6707.899, -1801.292)), ("H/11", "UI_6", (6707.499, -1802.904)),
+    ("J/12 (cortina)", "Ind 3", (6722.52, -1776.52)), ("J/12 (cortina)", "Ind 1", (6722.52, -1778.66)),
+]
+# thermo risers: tip of the client multileaders "BPC ... n x CAÑERIA DE COBRE" (BASE-PLANTA): x, y, tray width mm
+RISER = {"A/7": (6612.83, -1862.77, 450), "J/9": (6721.3, -1831.8, 600), "B/10,2": (6621.55, -1813.6, 450),
+         "B/11 sur": (6618.68, -1803.38, 450), "B/11 norte": (6616.91, -1798.03, 450), "A/13": (6612.6, -1773.15, 300),
+         "J/14,2": (6722.23, -1756.9, 450), "J/12,2": (6720.84, -1781.6, 300), "F/14,2": (6679.45, -1756.37, 450),
+         "G/12,2": (6691.13, -1785.46, 600), "H/11": (6700.81, -1801.28, 600)}
+
+
+def rect(a, b, w=None):
+    w = W if w is None else w
+    if abs(a[0] - b[0]) < 1e-6:
+        return [(a[0] - w / 2, min(a[1], b[1])), (a[0] + w / 2, min(a[1], b[1])), (a[0] + w / 2, max(a[1], b[1])), (a[0] - w / 2, max(a[1], b[1]))]
+    return [(min(a[0], b[0]), a[1] - w / 2), (max(a[0], b[0]), a[1] - w / 2), (max(a[0], b[0]), a[1] + w / 2), (min(a[0], b[0]), a[1] + w / 2)]
+
+
+def label(msp, x, y, lines, dx=2.0, dy=-1.6):
+    w = max(font.text_width(s) for s in lines) * H + 0.2; ex, ey = x + dx, y + dy
+    shelf = [(ex, ey), (ex + w, ey)] if dx >= 0 else [(ex, ey), (ex - w, ey)]
+    msp.add_lwpolyline([(x, y)] + shelf, dxfattribs={"layer": L_ANNO})
+    x0 = ex if dx >= 0 else ex - w
+    msp.add_text(lines[0], dxfattribs={"layer": L_ANNO, "style": "ARIAL", "height": H}).set_placement((x0 + 0.1, ey + 0.08))
+    for i, s in enumerate(lines[1:]):
+        msp.add_text(s, dxfattribs={"layer": L_ANNO, "style": "ARIAL", "height": H}).set_placement((x0 + 0.1, ey - 0.08 - H - i * (H + 0.15)))
+
+
+def riser_mark(msp, x, y, layer):
+    msp.add_circle((x, y), 0.35, dxfattribs={"layer": layer})
+    msp.add_line((x - 0.25, y - 0.25), (x + 0.25, y + 0.25), dxfattribs={"layer": layer})
+    msp.add_line((x - 0.25, y + 0.25), (x + 0.25, y - 0.25), dxfattribs={"layer": layer})
+
+
+def length(path): return sum(math.dist(*s) for s in path)
+
+
+boards = {b["id"]: b for b in json.load(open(DAT + "tableros-TS-CDM.json", encoding="utf-8"))["tableros"]}
+docs = {n: ezdxf.readfile(D + n + ".dxf") for n in ("PTA-BANDEJAS", "PTA-CANALIZACIONES", "PTA-TERRAZA")}
+for d in docs.values():
+    for e in list(d.modelspace()): d.modelspace().delete_entity(e)
+    for n, c in ((L_TRAY, 5), (L_JBOX, 30), (L_FEED, 1), (L_CNDT, 2), (L_CABL, 1), (L_EQPM, 6), (L_ANNO, 7)):
+        if not d.layers.has_entry(n): d.layers.add(n, color=c)
+    if not d.styles.has_entry("ARIAL"): d.styles.add("ARIAL", font="arial.ttf")
+bm, cm, tm = (docs[n].modelspace() for n in ("PTA-BANDEJAS", "PTA-CANALIZACIONES", "PTA-TERRAZA"))
+trays = []  # all tray segments drawn, to choose L paths that do not run over them
+
+
+def add_tray(a, b, msp=None, w=None):
+    if math.dist(a, b) < 1e-6: return
+    (msp or bm).add_lwpolyline(rect(a, b, w), close=True, dxfattribs={"layer": L_TRAY}); trays.append((a, b))
+
+
+# tray sizes from bandejas_v6.py (E-113): drawn width and label; 150x50 until the sizes exist
+SZ = json.load(open(DAT + "bandejas-v6.json", encoding="utf-8")) if os.path.exists(DAT + "bandejas-v6.json") else {"tramos": [], "montantes": [], "bandejas_ui": []}
+UIW = {x["tablero"]: (x["ancho_mm"], x["alto_mm"]) for x in SZ["bandejas_ui"]}
+RSW = {x["tablero"]: (x["ancho_mm"], x["alto_mm"]) for x in SZ["montantes"]}
+RISER_W = 0.45   # electric riser tray kept 0.3 m clear of the thermo tray for the widest electric riser (450 mm)
+
+
+def overlap(seg):
+    (a, b) = seg; n = max(1, int(math.dist(a, b) / 0.1)); hit = 0
+    for i in range(n + 1):
+        x = a[0] + (b[0] - a[0]) * i / n; y = a[1] + (b[1] - a[1]) * i / n
+        hit += any(min(p[0], q[0]) - 0.3 <= x <= max(p[0], q[0]) + 0.3 and min(p[1], q[1]) - 0.3 <= y <= max(p[1], q[1]) + 0.3 for p, q in trays)
+    return hit
+
+
+def best_L(p, q):
+    A = [(p, (q[0], p[1])), ((q[0], p[1]), q)]; B = [(p, (p[0], q[1])), ((p[0], q[1]), q)]
+    return [s for s in min((A, B), key=lambda P: sum(overlap(s) for s in P if math.dist(*s) > 1e-6)) if math.dist(*s) > 1e-6]
+
+
+
+# ---------- indoor units: ids, trunks and drops
+plat_board = {b["plataforma"]: bid for bid, b in boards.items()}
+ids = []; n = 0
+for bid, b in boards.items():
+    us = [u for u in UI if u[0] == b["plataforma"]]
+    assert len(us) == b["interiores"][0]["cantidad"], (bid, len(us))   # the DWG count rules: board data and feed points must agree
+    for pl, lab, p in us:
+        n += 1; ids.append({"id": f"UI-{n:02d}", "tablero": bid, "plataforma": pl, "modelo": b["interiores"][0]["modelo"], "rotulo_dwg": lab, "punto": list(p)})
+res = {}
+for bid, b in boards.items():
+    us = [u for u in ids if u["tablero"] == bid]
+    bx, by = b["x_m"], b["y_m"]; r = {"bandejas_ui": [], "bajadas": []}
+    x0, y0, x1, y1 = PLAT[b["plataforma"]]
+    horiz = (x1 - x0) > (y1 - y0)   # tray along the long axis of the platform
+    if horiz:
+        y = min(max(by, y0 + MARGIN + W / 2), y1 - MARGIN - W / 2); xs = [u["punto"][0] for u in us] + [bx]
+        a, c = (min(xs), y), (max(xs), y)
+        if abs(y - by) > 1e-6: add_tray((bx, by), (bx, y))
+    else:
+        x = min(max(bx, x0 + MARGIN + W / 2), x1 - MARGIN - W / 2); ys = [u["punto"][1] for u in us] + [by]
+        a, c = (x, min(ys)), (x, max(ys))
+        if abs(x - bx) > 1e-6: add_tray((bx, by), (x, by))
+    uw = UIW.get(bid, (150, 50)); add_tray(a, c, w=uw[0] / 1000); r["bandejas_ui"].append([list(a), list(c)])
+    for u in us:
+        p = tuple(u["punto"])
+        s = (p[0], a[1] - W / 2 if p[1] < a[1] else a[1] + W / 2) if horiz else (a[0] - W / 2 if p[0] < a[0] else a[0] + W / 2, p[1])
+        cm.add_lwpolyline([s, p], dxfattribs={"layer": L_CNDT}); r["bajadas"].append({"unidad": u["id"], "desde": [round(v, 3) for v in s], "hasta": list(p), "largo_m": round(math.dist(s, p), 2)})
+    label(bm, (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, [f"BPC {uw[0]}x{uw[1]} - CIRCUITOS UI {bid}", "NPT +2.95"], dx=2.0, dy=1.2)
+    res[bid] = r
+    for u in us:
+        p = tuple(u["punto"]); cm.add_circle(p, 0.08, dxfattribs={"layer": L_CABL})
+        label(cm, p[0], p[1], [f"{u['id']} {u['rotulo_dwg']} ({u['plataforma']})", "NPT +2.60"], dx=-1.2, dy=0.9)
+
+# ---------- outdoor: systems of each riser (as many as its copper pipes), modules, tray board -> riser, conduits
+tt = ezdxf.readfile(D + "BASE-TECHO.dxf").modelspace()
+MOD = [(e.dxf.insert.x, e.dxf.insert.y, e.dxf.text.strip()) for e in tt.query("TEXT") if re.fullmatch(r"RXYQ\d+TY1", e.dxf.text.strip())]
+SYST = [(e.dxf.insert.x, e.dxf.insert.y, e.dxf.text.strip()) for e in tt.query("TEXT") if re.fullmatch(r"RXYQ\d+THY1", e.dxf.text.strip())]
+slots = [(bid, b["montante"]) for bid, b in boards.items() for _ in range(b["sistemas"][0]["cantidad"])]
+assert len(slots) == len(SYST), (len(slots), len(SYST))   # 23 copper pipes = 23 systems on the roof
+cost = [[math.hypot(s[0] - (RISER[rk][0] + DX), s[1] - RISER[rk][1]) for s in SYST] for bid, rk in slots]
+rows_, cols_ = linear_sum_assignment(cost)   # each system to the riser that rises nearest, with the pipe count of every riser
+ue = []; k = 0
+for bid, b in boards.items():
+    mine = sorted([SYST[j] for i, j in zip(rows_, cols_) if slots[i][0] == bid], key=lambda s: (-s[1], s[0]))
+    for st in mine:
+        assert st[2] == b["sistemas"][0]["modelo"], (bid, st)
+        ms = sorted([m for m in MOD if abs(m[1] - (st[1] - 0.1)) < 0.3 and abs(m[0] - st[0]) < 2.2], key=lambda m: abs(m[0] - st[0]))[:3]
+        ms = sorted(ms, key=lambda m: m[0]); k += 1
+        ue.append({"id": f"UE-{k:02d}", "tablero": bid, "montante": b["montante"], "plataforma": b["plataforma"], "modelo": st[2], "texto_sistema": [round(st[0], 2), round(st[1], 2)],
+                   "distancia_a_montante_m": round(math.hypot(st[0] - RISER[b["montante"]][0] - DX, st[1] - RISER[b["montante"]][1]), 1),
+                   "modulos": [{"id": f"UE-{k:02d}{'abc'[i]}", "modelo": m[2], "punto_terraza": [round(m[0] + 0.45, 2), round(m[1] - 0.45, 2)]} for i, m in enumerate(ms)]})
+# ---------- shared trays (E-113): feeders (busway -> board) and outdoor circuits (board -> riser) on one tray network.
+# Routes run on the Hanan grid of boards, riser points and busway runs; an edge already used costs SHARE of its length and
+# every bend costs BEND, so routes join where they go the same way. Rip-up and reroute until nothing changes.
+import heapq
+from collections import defaultdict
+SHARE, BEND = 0.25, 1.0
+bb = ezdxf.readfile(D + "PTA-BLINDOBARRA.dxf"); OX, OY = 0.03, -500.05
+runs = []
+for e in bb.modelspace().query("LWPOLYLINE"):
+    p = [(x + OX, y + OY) for x, y, *_ in e.get_points("xy")]
+    if sum(math.dist(a, c) for a, c in zip(p, p[1:])) > 5 and len(p) <= 3: runs.append(p)
+assert all(abs(a[1] - c[1]) < 0.01 for p in runs for a, c in zip(p, p[1:])), "busway runs must be horizontal"
+RUNS = [(min(a[0] for a in p), max(a[0] for a in p), p[0][1]) for p in runs]   # x0, x1, y
+nmod_of = {bid: sum(len(m["modulos"]) for m in ue if m["tablero"] == bid) for bid in boards}
+conns = {}
+for bid, b in boards.items():
+    q = (round(b["x_m"], 3), round(b["y_m"], 3)); rk = b["montante"]; mx_, my_, bw = RISER[rk]
+    off = bw / 2000 + 0.3 + RISER_W / 2
+    r = (mx_ + math.copysign(off, q[0] - mx_), my_) if abs(q[0] - mx_) >= abs(q[1] - my_) else (mx_, my_ + math.copysign(off, q[1] - my_))
+    conns["UE " + bid] = dict(kind="ue", board=bid, start=q, end=(round(r[0], 3), round(r[1], 3)), weight=nmod_of[bid])
+    conns["ALIM " + bid] = dict(kind="alim", board=bid, start=q, end=None, weight=1)
+XS = sorted({c["start"][0] for c in conns.values()} | {c["end"][0] for c in conns.values() if c["end"]} | {round(v, 3) for x0, x1, _ in RUNS for v in (x0, x1)})
+YS = sorted({c["start"][1] for c in conns.values()} | {c["end"][1] for c in conns.values() if c["end"]} | {round(y, 3) for *_, y in RUNS})
+XI, YI = {x: i for i, x in enumerate(XS)}, {y: j for j, y in enumerate(YS)}
+
+
+def on_busway(i, j):
+    return any(abs(YS[j] - y) < 2e-3 and x0 - 2e-3 <= XS[i] <= x1 + 2e-3 for x0, x1, y in RUNS)
+
+
+used = defaultdict(set)   # edge ((i, j), (i2, j2)) sorted -> connection ids
+
+
+def route(cid):
+    c = conns[cid]; s = (XI[c["start"][0]], YI[c["start"][1]])
+    goal = (lambda n: n == (XI[c["end"][0]], YI[c["end"][1]])) if c["end"] else (lambda n: on_busway(*n))
+    pq = [(0.0, s, None)]; best = {(s, None): 0.0}; prev = {}
+    while pq:
+        d, n, dr = heapq.heappop(pq)
+        if d > best.get((n, dr), 9e9) + 1e-9: continue
+        if goal(n):
+            path = [n]; st = (n, dr)
+            while st in prev: st = prev[st]; path.append(st[0])
+            return path[::-1]
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            m = (n[0] + di, n[1] + dj)
+            if not (0 <= m[0] < len(XS) and 0 <= m[1] < len(YS)): continue
+            e = tuple(sorted((n, m))); L = abs(XS[m[0]] - XS[n[0]]) + abs(YS[m[1]] - YS[n[1]])
+            others = used[e] - {cid}
+            nd = d + L * (SHARE if others else 1.0) + (BEND if dr is not None and dr != (di, dj) else 0.0)
+            if nd < best.get((m, (di, dj)), 9e9) - 1e-9:
+                best[(m, (di, dj))] = nd; prev[(m, (di, dj))] = (n, dr); heapq.heappush(pq, (nd, m, (di, dj)))
+    raise RuntimeError(f"no route for {cid}")
+
+
+paths = {}
+order = sorted(conns, key=lambda k: -abs(conns[k]["start"][1] - (conns[k]["end"] or conns[k]["start"])[1]))
+for it in range(6):
+    changed = 0
+    for cid in order:
+        if cid in paths:
+            for e in zip(paths[cid], paths[cid][1:]): used[tuple(sorted(e))].discard(cid)
+        p = route(cid); changed += p != paths.get(cid); paths[cid] = p
+        for e in zip(p, p[1:]): used[tuple(sorted(e))].add(cid)
+    if not changed: break
+print("red de bandejas: pasadas", it + 1)
+used = {e: s for e, s in used.items() if s}
+P = lambda n: (XS[n[0]], YS[n[1]])
+# merge collinear edges that carry the same connections into straight tray runs
+net = []
+for e, s in sorted(used.items()):
+    a, b = P(e[0]), P(e[1]); hz = abs(a[1] - b[1]) < 1e-9
+    for t in net:
+        if t["cids"] == s and t["hz"] == hz and (abs(t["a"][1] - a[1]) < 1e-9 if hz else abs(t["a"][0] - a[0]) < 1e-9) and (t["b"] == a or t["a"] == b):
+            t["a"], t["b"] = (t["a"], b) if t["b"] == a else (a, t["b"]); break
+    else:
+        net.append(dict(a=a, b=b, hz=hz, cids=s))
+changed = True
+while changed:   # second merge pass (edges came in any order)
+    changed = False
+    for t in net:
+        for u in net:
+            if t is not u and t["cids"] == u["cids"] and t["hz"] == u["hz"] and (t["b"] == u["a"] or u["b"] == t["a"]) and \
+               (abs(t["a"][1] - u["a"][1]) < 1e-9 if t["hz"] else abs(t["a"][0] - u["a"][0]) < 1e-9):
+                t["a"], t["b"] = (t["a"], u["b"]) if t["b"] == u["a"] else (u["a"], t["b"]); net.remove(u); changed = True; break
+        if changed: break
+SIZE = {(tuple(t["desde"]), tuple(t["hasta"])): (t["ancho_mm"], t["alto_mm"]) for t in SZ["tramos"]}
+short = lambda bid: bid[-2:]
+for k, t in enumerate(net, 1):
+    t["id"] = f"BR-{k:02d}"; t["largo_m"] = round(math.dist(t["a"], t["b"]), 2)
+    t["circuitos"] = sum(conns[c]["weight"] for c in t["cids"])
+    key = (tuple(round(v, 3) for v in t["a"]), tuple(round(v, 3) for v in t["b"]))
+    if SZ["tramos"] and key not in SIZE: print("AVISO: tramo sin tamaño, correr bandejas_v6.py otra vez:", t["id"], key)
+    t["ancho_mm"], t["alto_mm"] = SIZE.get(key, (150, 50))
+    add_tray(t["a"], t["b"], w=t["ancho_mm"] / 1000)
+# one label per set of connections, on its longest run
+for s in {frozenset(t["cids"]) for t in net}:
+    mine = [t for t in net if frozenset(t["cids"]) == s]; t = max(mine, key=lambda t: t["largo_m"])
+    if sum(x["largo_m"] for x in mine) < 0.5: continue
+    al = sorted(conns[c]["board"] for c in s if conns[c]["kind"] == "alim"); uu = sorted(conns[c]["board"] for c in s if conns[c]["kind"] == "ue")
+    wtxt = f"BPC {t['ancho_mm']}x{t['alto_mm']}"
+    if len(s) == 1:
+        lines = [f"{wtxt} - ALIMENTACIÓN {al[0]}", "Desde caja de derivación en blindobarra"] if al else [f"{wtxt} - CIRCUITOS UE {uu[0]}"]
+    else:
+        parts = ([f"ALIM. TS-CDM-{'/'.join(short(b) for b in al)}"] if al else []) + ([f"UE TS-CDM-{'/'.join(short(b) for b in uu)}"] if uu else [])
+        lines = [f"{wtxt} COMPARTIDA (un carril c/u)", " + ".join(parts)]
+    m_ = ((t["a"][0] + t["b"][0]) / 2, (t["a"][1] + t["b"][1]) / 2); label(bm, m_[0], m_[1], lines, dx=-2.0, dy=-1.5)
+
+
+def pieces(cid):
+    """Tray pieces of one route: length and circuits in the tray (all the connections that share it)."""
+    out = []
+    for e in zip(paths[cid], paths[cid][1:]):
+        s = used[tuple(sorted(e))]; L = math.dist(P(e[0]), P(e[1])); n = sum(conns[c]["weight"] for c in s)
+        others = sorted(c for c in s if c != cid)
+        if out and out[-1]["circuitos"] == n and out[-1]["comparte_con"] == others: out[-1]["largo_m"] += L
+        else: out.append({"largo_m": L, "circuitos": n, "comparte_con": others})
+    for o in out: o["largo_m"] = round(o["largo_m"], 2)
+    return out
+
+
+segs_of_path = lambda cid: [[[round(v, 3) for v in P(a)], [round(v, 3) for v in P(b)]] for a, b in zip(paths[cid], paths[cid][1:])]
+subidas = []
+for bid, b in boards.items():
+    c = conns["UE " + bid]; r = c["end"]; rk = b["montante"]; bw = RISER[rk][2]
+    us = [u for u in ue if u["tablero"] == bid]; nmod = nmod_of[bid]
+    rw = RSW.get(bid, (150, 50))
+    bm.add_lwpolyline(rect((r[0], r[1] - 0.2), (r[0], r[1] + 0.2), w=rw[0] / 1000), close=True, dxfattribs={"layer": L_FEED})
+    riser_mark(cm, *r, L_FEED)
+    label(cm, r[0], r[1], [f"MONTANTE ELÉCTRICO {bid} ({nmod} módulos UE) - BPC {rw[0]}x{rw[1]} vertical", f"Junto a montante termomecánico {rk} (BPC {bw})", "Sube a terraza - ver lámina 2"])
+    R = (r[0] + DX, r[1]); riser_mark(tm, *R, L_FEED)
+    label(tm, R[0], R[1], [f"LLEGA MONTANTE ELÉCTRICO {bid}", f"Junto a {rk} ({nmod} módulos)"], dx=-2.0, dy=-1.6)
+    Lr = 0
+    for u in us:
+        for m in u["modulos"]:
+            U = tuple(m["punto_terraza"]); tm.add_lwpolyline([R, (U[0], R[1]), U], dxfattribs={"layer": L_CNDT}); Lr += abs(R[0] - U[0]) + abs(R[1] - U[1])
+            tm.add_circle(U, 0.15, dxfattribs={"layer": L_EQPM})
+        x0_ = min(m["punto_terraza"][0] for m in u["modulos"]); y0_ = max(m["punto_terraza"][1] for m in u["modulos"])
+        label(tm, x0_, y0_, [f"{u['id']} {u['modelo']} ({bid}, {u['plataforma']})", "LBS a pie de máquina por módulo"], dx=-1.5, dy=1.4)
+    pc = pieces("UE " + bid)
+    subidas.append({"tablero": bid, "montante_termomecanico": rk, "subida_planta": [round(r[0], 2), round(r[1], 2)], "llegada_terraza": [round(R[0], 2), round(R[1], 2)],
+                    "bandeja_planta": segs_of_path("UE " + bid), "bandeja_planta_m": round(sum(p["largo_m"] for p in pc), 2), "tramos": pc,
+                    "canos_terraza_m": round(Lr, 2), "sistemas": [u["id"] for u in us]})
+alim = []; taps = defaultdict(int)
+for bid, b in boards.items():
+    cid = "ALIM " + bid; tap = P(paths[cid][-1]); k_ = taps[tap]; taps[tap] += 1
+    tx = tap[0] + 0.6 * k_   # boxes side by side when several feeders reach the busway at the same point
+    bm.add_lwpolyline([(tx - 0.25, tap[1] - 0.2), (tx + 0.25, tap[1] - 0.2), (tx + 0.25, tap[1] + 0.2), (tx - 0.25, tap[1] + 0.2)], close=True, dxfattribs={"layer": L_JBOX})
+    pc = pieces(cid)
+    alim.append({"tablero": bid, "ib_a": b["ib_a"], "caja_derivacion": [round(tx, 2), round(tap[1], 2)], "distancia_directa_m": round(math.dist(tap, conns[cid]["start"]), 2),
+                 "bandeja": segs_of_path(cid), "largo_bandeja_m": round(sum(p["largo_m"] for p in pc), 2), "tramos": pc})
+red = [{"id": t["id"], "desde": [round(v, 3) for v in t["a"]], "hasta": [round(v, 3) for v in t["b"]], "largo_m": t["largo_m"], "conexiones": sorted(t["cids"]),
+        "circuitos": t["circuitos"], "ancho_mm": t["ancho_mm"], "alto_mm": t["alto_mm"]} for t in net]
+tot_sep = sum(math.dist(P(a), P(b)) for cid in paths for a, b in zip(paths[cid], paths[cid][1:]))
+print("bandeja de alimentación + UE: tramos", len(net), "largo instalado", round(sum(t["largo_m"] for t in net), 1), "m; suma de recorridos", round(tot_sep, 1), "m")
+
+for nme, d in docs.items(): d.saveas(D + nme + ".dxf")
+json.dump({"nota": "Canalizaciones v6 (E-110), tableros v6: manda el plano, cada plataforma es un sistema. Coordenadas de planta en metros; terraza = planta + 500 m en X. Script mejoras-harness/canalizaciones_v6.py.",
+           "interiores": ids, "exteriores": ue, "bandejas_y_bajadas_ui": res, "subidas_terraza": subidas, "alimentadores": alim, "red_bandejas": red},
+          open(DAT + "canalizaciones-v6.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for bid in boards:
+    r = res.get(bid, {}); sb = [s for s in subidas if s["tablero"] == bid]; a = next((x for x in alim if x["tablero"] == bid), {"largo_bandeja_m": 0})
+    print(bid, "| bandeja UI", round(sum(math.dist(*s) for s in r.get("bandejas_ui", [])), 1), "| bajadas", len(r.get("bajadas", [])),
+          round(sum(x["largo_m"] for x in r.get("bajadas", [])), 1), "m max", max([x["largo_m"] for x in r.get("bajadas", [])] or [0]),
+          "| UE", [(s["montante_termomecanico"], s["bandeja_planta_m"], s["canos_terraza_m"]) for s in sb], "| alim", a["largo_bandeja_m"], "m")
+print("UI", len(ids), "UE", len(ue), "modulos", sum(len(u["modulos"]) for u in ue))

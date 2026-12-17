@@ -1,0 +1,1942 @@
+{
+ "nota": "Canalizaciones v5 (E-107), tableros v5c. Coordenadas de planta en metros; terraza = planta + 500 m en X. Script mejoras-harness/canalizaciones_v5.py.",
+ "interiores": [
+  {
+   "id": "UI-01",
+   "tablero": "TS-CDM-01",
+   "plataforma": "A/6,6",
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6613.003,
+    -1871.222
+   ]
+  },
+  {
+   "id": "UI-02",
+   "tablero": "TS-CDM-01",
+   "plataforma": "A/6,6",
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6613.369,
+    -1869.649
+   ]
+  },
+  {
+   "id": "UI-03",
+   "tablero": "TS-CDM-01",
+   "plataforma": "A/6,6",
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6613.369,
+    -1867.684
+   ]
+  },
+  {
+   "id": "UI-04",
+   "tablero": "TS-CDM-01",
+   "plataforma": "A/6,6",
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6613.369,
+    -1866.12
+   ]
+  },
+  {
+   "id": "UI-05",
+   "tablero": "TS-CDM-01",
+   "plataforma": null,
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": null,
+   "punto": null,
+   "nota": "Está en TM y no en el DWG: sin ubicación, no se dibuja (E-101)."
+  },
+  {
+   "id": "UI-06",
+   "tablero": "TS-CDM-01",
+   "plataforma": null,
+   "archivo_tm": "A5-B7",
+   "rotulo_dwg": null,
+   "punto": null,
+   "nota": "Está en TM y no en el DWG: sin ubicación, no se dibuja (E-101)."
+  },
+  {
+   "id": "UI-07",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6720.044,
+    -1833.891
+   ]
+  },
+  {
+   "id": "UI-08",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6720.044,
+    -1836.059
+   ]
+  },
+  {
+   "id": "UI-09",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "Ind 6",
+   "punto": [
+    6720.044,
+    -1839.06
+   ]
+  },
+  {
+   "id": "UI-10",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6720.044,
+    -1841.03
+   ]
+  },
+  {
+   "id": "UI-11",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6721.04,
+    -1841.5
+   ]
+  },
+  {
+   "id": "UI-12",
+   "tablero": "TS-CDM-02",
+   "plataforma": "J/8,7",
+   "archivo_tm": "H7-J9",
+   "rotulo_dwg": "Ind 5",
+   "punto": [
+    6723.195,
+    -1841.644
+   ]
+  },
+  {
+   "id": "UI-13",
+   "tablero": "TS-CDM-04",
+   "plataforma": "A/11,6",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6613.22,
+    -1796.12
+   ]
+  },
+  {
+   "id": "UI-14",
+   "tablero": "TS-CDM-04",
+   "plataforma": "A/11,6",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6613.22,
+    -1794.55
+   ]
+  },
+  {
+   "id": "UI-15",
+   "tablero": "TS-CDM-04",
+   "plataforma": "A/11,6",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6613.22,
+    -1792.59
+   ]
+  },
+  {
+   "id": "UI-16",
+   "tablero": "TS-CDM-04",
+   "plataforma": "A/11,6",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6613.22,
+    -1791.02
+   ]
+  },
+  {
+   "id": "UI-17",
+   "tablero": "TS-CDM-05",
+   "plataforma": "A/10,0",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6613.15,
+    -1814.02
+   ]
+  },
+  {
+   "id": "UI-18",
+   "tablero": "TS-CDM-05",
+   "plataforma": "A/10,0",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6613.16,
+    -1815.59
+   ]
+  },
+  {
+   "id": "UI-19",
+   "tablero": "TS-CDM-05",
+   "plataforma": "A/10,0",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6613.16,
+    -1817.56
+   ]
+  },
+  {
+   "id": "UI-20",
+   "tablero": "TS-CDM-05",
+   "plataforma": "A/10,0",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6613.16,
+    -1819.12
+   ]
+  },
+  {
+   "id": "UI-21",
+   "tablero": "TS-CDM-06",
+   "plataforma": "A/12,4",
+   "archivo_tm": "A11",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6613.02,
+    -1784.06
+   ]
+  },
+  {
+   "id": "UI-22",
+   "tablero": "TS-CDM-06",
+   "plataforma": "A/12,4",
+   "archivo_tm": "A11",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6613.02,
+    -1779.12
+   ]
+  },
+  {
+   "id": "UI-23",
+   "tablero": "TS-CDM-06",
+   "plataforma": null,
+   "archivo_tm": "A11",
+   "rotulo_dwg": null,
+   "punto": null,
+   "nota": "Está en TM y no en el DWG: sin ubicación, no se dibuja (E-101)."
+  },
+  {
+   "id": "UI-24",
+   "tablero": "TS-CDM-07",
+   "plataforma": "J/14,4",
+   "archivo_tm": "G15-J15,5",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6722.807,
+    -1754.08
+   ]
+  },
+  {
+   "id": "UI-25",
+   "tablero": "TS-CDM-07",
+   "plataforma": "J/14,4",
+   "archivo_tm": "G15-J15,5",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6722.807,
+    -1752.52
+   ]
+  },
+  {
+   "id": "UI-26",
+   "tablero": "TS-CDM-07",
+   "plataforma": "J/14,4",
+   "archivo_tm": "G15-J15,5",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6722.29,
+    -1750.55
+   ]
+  },
+  {
+   "id": "UI-27",
+   "tablero": "TS-CDM-07",
+   "plataforma": "J/14,4",
+   "archivo_tm": "G15-J15,5",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6723.14,
+    -1748.99
+   ]
+  },
+  {
+   "id": "UI-28",
+   "tablero": "TS-CDM-07",
+   "plataforma": null,
+   "archivo_tm": "Cortina",
+   "rotulo_dwg": "Ind 1",
+   "punto": [
+    6721.87,
+    -1779.44
+   ]
+  },
+  {
+   "id": "UI-29",
+   "tablero": "TS-CDM-07",
+   "plataforma": null,
+   "archivo_tm": "Cortina",
+   "rotulo_dwg": "Ind 3",
+   "punto": [
+    6721.87,
+    -1777.3
+   ]
+  },
+  {
+   "id": "UI-30",
+   "tablero": "TS-CDM-08",
+   "plataforma": "A/10,8",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_4",
+   "punto": [
+    6613.2,
+    -1803.52
+   ]
+  },
+  {
+   "id": "UI-31",
+   "tablero": "TS-CDM-08",
+   "plataforma": "A/10,8",
+   "archivo_tm": "A12-B12,5",
+   "rotulo_dwg": "UI_3",
+   "punto": [
+    6613.2,
+    -1805.08
+   ]
+  },
+  {
+   "id": "UI-32",
+   "tablero": "TS-CDM-08",
+   "plataforma": "A/10,8",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_2",
+   "punto": [
+    6613.2,
+    -1807.05
+   ]
+  },
+  {
+   "id": "UI-33",
+   "tablero": "TS-CDM-08",
+   "plataforma": "A/10,8",
+   "archivo_tm": "A9,5-B10,5",
+   "rotulo_dwg": "UI_1",
+   "punto": [
+    6613.2,
+    -1808.62
+   ]
+  }
+ ],
+ "exteriores": [
+  {
+   "id": "UE-01",
+   "tablero": "TS-CDM-01",
+   "montante": "A/7",
+   "archivo_tm": "A5-B7",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7116.72,
+    -1858.79
+   ],
+   "modulos": [
+    {
+     "id": "UE-01a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7115.89,
+      -1859.4
+     ]
+    },
+    {
+     "id": "UE-01b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7117.21,
+      -1859.4
+     ]
+    },
+    {
+     "id": "UE-01c",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7118.53,
+      -1859.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-02",
+   "tablero": "TS-CDM-01",
+   "montante": "A/7",
+   "archivo_tm": "A5-B7",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7116.7,
+    -1856.63
+   ],
+   "modulos": [
+    {
+     "id": "UE-02a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7115.87,
+      -1857.24
+     ]
+    },
+    {
+     "id": "UE-02b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7117.19,
+      -1857.24
+     ]
+    },
+    {
+     "id": "UE-02c",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7118.51,
+      -1857.24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-03",
+   "tablero": "TS-CDM-02",
+   "montante": "J/9",
+   "archivo_tm": "H7-J9",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7213.71,
+    -1828.31
+   ],
+   "modulos": [
+    {
+     "id": "UE-03a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7212.88,
+      -1828.92
+     ]
+    },
+    {
+     "id": "UE-03b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7214.2,
+      -1828.92
+     ]
+    },
+    {
+     "id": "UE-03c",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7215.52,
+      -1828.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-04",
+   "tablero": "TS-CDM-02",
+   "montante": "J/9",
+   "archivo_tm": "H7-J9",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7217.63,
+    -1828.31
+   ],
+   "modulos": [
+    {
+     "id": "UE-04a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7216.8,
+      -1828.92
+     ]
+    },
+    {
+     "id": "UE-04b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7218.12,
+      -1828.92
+     ]
+    },
+    {
+     "id": "UE-04c",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7219.44,
+      -1828.92
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-05",
+   "tablero": "TS-CDM-02",
+   "montante": "J/9",
+   "archivo_tm": "H7-J9",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7217.63,
+    -1825.51
+   ],
+   "modulos": [
+    {
+     "id": "UE-05a",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7216.8,
+      -1826.12
+     ]
+    },
+    {
+     "id": "UE-05b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7218.12,
+      -1826.12
+     ]
+    },
+    {
+     "id": "UE-05c",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7218.12,
+      -1826.12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-06",
+   "tablero": "TS-CDM-04",
+   "montante": "B/11 norte",
+   "archivo_tm": "A12-B12,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7123.65,
+    -1799.02
+   ],
+   "modulos": [
+    {
+     "id": "UE-06a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7122.82,
+      -1799.63
+     ]
+    },
+    {
+     "id": "UE-06b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7124.14,
+      -1799.63
+     ]
+    },
+    {
+     "id": "UE-06c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7125.46,
+      -1799.63
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-07",
+   "tablero": "TS-CDM-04",
+   "montante": "B/11 norte",
+   "archivo_tm": "A12-B12,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7123.65,
+    -1796.53
+   ],
+   "modulos": [
+    {
+     "id": "UE-07a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7122.82,
+      -1797.14
+     ]
+    },
+    {
+     "id": "UE-07b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7124.14,
+      -1797.14
+     ]
+    },
+    {
+     "id": "UE-07c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7125.46,
+      -1797.14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-08",
+   "tablero": "TS-CDM-04",
+   "montante": "B/11 norte",
+   "archivo_tm": "A12-B12,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7127.65,
+    -1796.53
+   ],
+   "modulos": [
+    {
+     "id": "UE-08a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7126.82,
+      -1797.14
+     ]
+    },
+    {
+     "id": "UE-08b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7128.14,
+      -1797.14
+     ]
+    },
+    {
+     "id": "UE-08c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7129.46,
+      -1797.14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-09",
+   "tablero": "TS-CDM-05",
+   "montante": "B/10,2",
+   "archivo_tm": "A9,5-B10,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7127.65,
+    -1799.02
+   ],
+   "modulos": [
+    {
+     "id": "UE-09a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7126.82,
+      -1799.63
+     ]
+    },
+    {
+     "id": "UE-09b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7128.14,
+      -1799.63
+     ]
+    },
+    {
+     "id": "UE-09c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7129.46,
+      -1799.63
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-10",
+   "tablero": "TS-CDM-05",
+   "montante": "B/10,2",
+   "archivo_tm": "A9,5-B10,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7129.65,
+    -1817.97
+   ],
+   "modulos": [
+    {
+     "id": "UE-10a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7128.82,
+      -1818.58
+     ]
+    },
+    {
+     "id": "UE-10b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7130.14,
+      -1818.58
+     ]
+    },
+    {
+     "id": "UE-10c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7131.46,
+      -1818.58
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-11",
+   "tablero": "TS-CDM-05",
+   "montante": "B/10,2",
+   "archivo_tm": "A9,5-B10,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7133.65,
+    -1817.97
+   ],
+   "modulos": [
+    {
+     "id": "UE-11a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7132.82,
+      -1818.58
+     ]
+    },
+    {
+     "id": "UE-11b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7134.14,
+      -1818.58
+     ]
+    },
+    {
+     "id": "UE-11c",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7135.46,
+      -1818.58
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-12",
+   "tablero": "TS-CDM-06",
+   "montante": "A/13",
+   "archivo_tm": "A11",
+   "modelo": "RXYQ50THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7121.64,
+    -1769.28
+   ],
+   "modulos": [
+    {
+     "id": "UE-12a",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7120.81,
+      -1769.89
+     ]
+    },
+    {
+     "id": "UE-12b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7122.13,
+      -1769.89
+     ]
+    },
+    {
+     "id": "UE-12c",
+     "modelo": "RXYQ18TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7123.45,
+      -1769.89
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-13",
+   "tablero": "TS-CDM-07",
+   "montante": "J/14,2",
+   "archivo_tm": "G15-J15,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7218.47,
+    -1760.63
+   ],
+   "modulos": [
+    {
+     "id": "UE-13a",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7217.62,
+      -1761.24
+     ]
+    },
+    {
+     "id": "UE-13b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7218.94,
+      -1761.24
+     ]
+    },
+    {
+     "id": "UE-13c",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7220.26,
+      -1761.24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-14",
+   "tablero": "TS-CDM-07",
+   "montante": "J/14,2",
+   "archivo_tm": "G15-J15,5",
+   "modelo": "RXYQ46THY1",
+   "modelo_dwg": "RXYQ50THY1",
+   "texto_sistema": [
+    7218.46,
+    -1758.36
+   ],
+   "modulos": [
+    {
+     "id": "UE-14a",
+     "modelo": "RXYQ14TY1",
+     "modelo_dwg": "RXYQ18TY1",
+     "punto_terraza": [
+      7217.61,
+      -1758.97
+     ]
+    },
+    {
+     "id": "UE-14b",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7218.93,
+      -1758.97
+     ]
+    },
+    {
+     "id": "UE-14c",
+     "modelo": "RXYQ16TY1",
+     "modelo_dwg": "RXYQ16TY1",
+     "punto_terraza": [
+      7220.25,
+      -1758.97
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-15",
+   "tablero": "TS-CDM-07",
+   "montante": "J/12,2",
+   "archivo_tm": "Cortina",
+   "modelo": "RXYQ24THY1",
+   "modelo_dwg": "RXYQ24THY1",
+   "texto_sistema": [
+    7218.67,
+    -1787.24
+   ],
+   "modulos": [
+    {
+     "id": "UE-15a",
+     "modelo": "RXYQ8TY1",
+     "modelo_dwg": "RXYQ8TY1",
+     "punto_terraza": [
+      7217.84,
+      -1787.85
+     ]
+    },
+    {
+     "id": "UE-15b",
+     "modelo": "RXYQ8TY1",
+     "modelo_dwg": "RXYQ8TY1",
+     "punto_terraza": [
+      7219.16,
+      -1787.85
+     ]
+    },
+    {
+     "id": "UE-15c",
+     "modelo": "RXYQ8TY1",
+     "modelo_dwg": "RXYQ8TY1",
+     "punto_terraza": [
+      7220.48,
+      -1787.85
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UE-16",
+   "tablero": "TS-CDM-01",
+   "montante": null,
+   "archivo_tm": "A5-B7",
+   "modelo": "RXYQ50THY1",
+   "modulos": [],
+   "nota": "Está en TM y no en el DWG: sin ubicación, no se dibuja (E-101)."
+  },
+  {
+   "id": "UE-17",
+   "tablero": "TS-CDM-06",
+   "montante": null,
+   "archivo_tm": "A11",
+   "modelo": "RXYQ26THY1",
+   "modulos": [],
+   "nota": "Está en TM y no en el DWG: sin ubicación, no se dibuja (E-101)."
+  }
+ ],
+ "bandejas_y_bajadas_ui": {
+  "TS-CDM-01": {
+   "bandejas_ui": [
+    [
+     [
+      6614.255,
+      -1871.222
+     ],
+     [
+      6614.255,
+      -1866.12
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-01",
+     "desde": [
+      6614.18,
+      -1871.222
+     ],
+     "hasta": [
+      6613.003,
+      -1871.222
+     ],
+     "largo_m": 1.18
+    },
+    {
+     "unidad": "UI-02",
+     "desde": [
+      6614.18,
+      -1869.649
+     ],
+     "hasta": [
+      6613.369,
+      -1869.649
+     ],
+     "largo_m": 0.81
+    },
+    {
+     "unidad": "UI-03",
+     "desde": [
+      6614.18,
+      -1867.684
+     ],
+     "hasta": [
+      6613.369,
+      -1867.684
+     ],
+     "largo_m": 0.81
+    },
+    {
+     "unidad": "UI-04",
+     "desde": [
+      6614.18,
+      -1866.12
+     ],
+     "hasta": [
+      6613.369,
+      -1866.12
+     ],
+     "largo_m": 0.81
+    }
+   ]
+  },
+  "TS-CDM-02": {
+   "bandejas_ui": [
+    [
+     [
+      6723.845,
+      -1841.644
+     ],
+     [
+      6723.845,
+      -1833.891
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-07",
+     "desde": [
+      6723.77,
+      -1833.891
+     ],
+     "hasta": [
+      6720.044,
+      -1833.891
+     ],
+     "largo_m": 3.73
+    },
+    {
+     "unidad": "UI-08",
+     "desde": [
+      6723.77,
+      -1836.059
+     ],
+     "hasta": [
+      6720.044,
+      -1836.059
+     ],
+     "largo_m": 3.73
+    },
+    {
+     "unidad": "UI-09",
+     "desde": [
+      6723.77,
+      -1839.06
+     ],
+     "hasta": [
+      6720.044,
+      -1839.06
+     ],
+     "largo_m": 3.73
+    },
+    {
+     "unidad": "UI-10",
+     "desde": [
+      6723.77,
+      -1841.03
+     ],
+     "hasta": [
+      6720.044,
+      -1841.03
+     ],
+     "largo_m": 3.73
+    },
+    {
+     "unidad": "UI-11",
+     "desde": [
+      6723.77,
+      -1841.5
+     ],
+     "hasta": [
+      6721.04,
+      -1841.5
+     ],
+     "largo_m": 2.73
+    },
+    {
+     "unidad": "UI-12",
+     "desde": [
+      6723.77,
+      -1841.644
+     ],
+     "hasta": [
+      6723.195,
+      -1841.644
+     ],
+     "largo_m": 0.58
+    }
+   ]
+  },
+  "TS-CDM-04": {
+   "bandejas_ui": [
+    [
+     [
+      6614.155,
+      -1796.45
+     ],
+     [
+      6614.155,
+      -1791.02
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-13",
+     "desde": [
+      6614.08,
+      -1796.12
+     ],
+     "hasta": [
+      6613.22,
+      -1796.12
+     ],
+     "largo_m": 0.86
+    },
+    {
+     "unidad": "UI-14",
+     "desde": [
+      6614.08,
+      -1794.55
+     ],
+     "hasta": [
+      6613.22,
+      -1794.55
+     ],
+     "largo_m": 0.86
+    },
+    {
+     "unidad": "UI-15",
+     "desde": [
+      6614.08,
+      -1792.59
+     ],
+     "hasta": [
+      6613.22,
+      -1792.59
+     ],
+     "largo_m": 0.86
+    },
+    {
+     "unidad": "UI-16",
+     "desde": [
+      6614.08,
+      -1791.02
+     ],
+     "hasta": [
+      6613.22,
+      -1791.02
+     ],
+     "largo_m": 0.86
+    }
+   ]
+  },
+  "TS-CDM-05": {
+   "bandejas_ui": [
+    [
+     [
+      6614.355,
+      -1819.12
+     ],
+     [
+      6614.355,
+      -1814.02
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-17",
+     "desde": [
+      6614.28,
+      -1814.02
+     ],
+     "hasta": [
+      6613.15,
+      -1814.02
+     ],
+     "largo_m": 1.13
+    },
+    {
+     "unidad": "UI-18",
+     "desde": [
+      6614.28,
+      -1815.59
+     ],
+     "hasta": [
+      6613.16,
+      -1815.59
+     ],
+     "largo_m": 1.12
+    },
+    {
+     "unidad": "UI-19",
+     "desde": [
+      6614.28,
+      -1817.56
+     ],
+     "hasta": [
+      6613.16,
+      -1817.56
+     ],
+     "largo_m": 1.12
+    },
+    {
+     "unidad": "UI-20",
+     "desde": [
+      6614.28,
+      -1819.12
+     ],
+     "hasta": [
+      6613.16,
+      -1819.12
+     ],
+     "largo_m": 1.12
+    }
+   ]
+  },
+  "TS-CDM-06": {
+   "bandejas_ui": [
+    [
+     [
+      6614.155,
+      -1784.06
+     ],
+     [
+      6614.155,
+      -1778.75
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-21",
+     "desde": [
+      6614.08,
+      -1784.06
+     ],
+     "hasta": [
+      6613.02,
+      -1784.06
+     ],
+     "largo_m": 1.06
+    },
+    {
+     "unidad": "UI-22",
+     "desde": [
+      6614.08,
+      -1779.12
+     ],
+     "hasta": [
+      6613.02,
+      -1779.12
+     ],
+     "largo_m": 1.06
+    }
+   ]
+  },
+  "TS-CDM-07": {
+   "bandejas_ui": [
+    [
+     [
+      6723.845,
+      -1754.08
+     ],
+     [
+      6723.845,
+      -1748.99
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-24",
+     "desde": [
+      6723.77,
+      -1754.08
+     ],
+     "hasta": [
+      6722.807,
+      -1754.08
+     ],
+     "largo_m": 0.96
+    },
+    {
+     "unidad": "UI-25",
+     "desde": [
+      6723.77,
+      -1752.52
+     ],
+     "hasta": [
+      6722.807,
+      -1752.52
+     ],
+     "largo_m": 0.96
+    },
+    {
+     "unidad": "UI-26",
+     "desde": [
+      6723.77,
+      -1750.55
+     ],
+     "hasta": [
+      6722.29,
+      -1750.55
+     ],
+     "largo_m": 1.48
+    },
+    {
+     "unidad": "UI-27",
+     "desde": [
+      6723.77,
+      -1748.99
+     ],
+     "hasta": [
+      6723.14,
+      -1748.99
+     ],
+     "largo_m": 0.63
+    },
+    {
+     "unidad": "UI-28",
+     "desde": [
+      6720.915,
+      -1779.44
+     ],
+     "hasta": [
+      6721.87,
+      -1779.44
+     ],
+     "largo_m": 0.95,
+     "nota": "desde la bandeja de TS-CDM-07 al montante J/12,2"
+    },
+    {
+     "unidad": "UI-29",
+     "desde": [
+      6720.915,
+      -1777.3
+     ],
+     "hasta": [
+      6721.87,
+      -1777.3
+     ],
+     "largo_m": 0.95,
+     "nota": "desde la bandeja de TS-CDM-07 al montante J/12,2"
+    }
+   ]
+  },
+  "TS-CDM-08": {
+   "bandejas_ui": [
+    [
+     [
+      6614.355,
+      -1808.62
+     ],
+     [
+      6614.355,
+      -1802.44
+     ]
+    ]
+   ],
+   "bajadas": [
+    {
+     "unidad": "UI-30",
+     "desde": [
+      6614.28,
+      -1803.52
+     ],
+     "hasta": [
+      6613.2,
+      -1803.52
+     ],
+     "largo_m": 1.08
+    },
+    {
+     "unidad": "UI-31",
+     "desde": [
+      6614.28,
+      -1805.08
+     ],
+     "hasta": [
+      6613.2,
+      -1805.08
+     ],
+     "largo_m": 1.08
+    },
+    {
+     "unidad": "UI-32",
+     "desde": [
+      6614.28,
+      -1807.05
+     ],
+     "hasta": [
+      6613.2,
+      -1807.05
+     ],
+     "largo_m": 1.08
+    },
+    {
+     "unidad": "UI-33",
+     "desde": [
+      6614.28,
+      -1808.62
+     ],
+     "hasta": [
+      6613.2,
+      -1808.62
+     ],
+     "largo_m": 1.08
+    }
+   ]
+  }
+ },
+ "subidas_terraza": [
+  {
+   "tablero": "TS-CDM-01",
+   "montante_termomecanico": "A/7",
+   "subida_planta": [
+    6612.83,
+    -1863.37
+   ],
+   "llegada_terraza": [
+    7112.83,
+    -1863.37
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6614.28,
+      -1870.92
+     ],
+     [
+      6612.83,
+      -1870.92
+     ]
+    ],
+    [
+     [
+      6612.83,
+      -1870.92
+     ],
+     [
+      6612.83,
+      -1863.37
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 9.0,
+   "canos_terraza_m": 56.52,
+   "sistemas": [
+    "UE-01",
+    "UE-02"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "montante_termomecanico": "J/9",
+   "subida_planta": [
+    6721.98,
+    -1831.8
+   ],
+   "llegada_terraza": [
+    7221.98,
+    -1831.8
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6723.87,
+      -1834.04
+     ],
+     [
+      6721.975,
+      -1834.04
+     ]
+    ],
+    [
+     [
+      6721.975,
+      -1834.04
+     ],
+     [
+      6721.975,
+      -1831.8
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 4.13,
+   "canos_terraza_m": 82.1,
+   "sistemas": [
+    "UE-03",
+    "UE-04",
+    "UE-05"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "montante_termomecanico": "B/11 norte",
+   "subida_planta": [
+    6616.31,
+    -1798.03
+   ],
+   "llegada_terraza": [
+    7116.31,
+    -1798.03
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6614.18,
+      -1796.45
+     ],
+     [
+      6616.31,
+      -1796.45
+     ]
+    ],
+    [
+     [
+      6616.31,
+      -1796.45
+     ],
+     [
+      6616.31,
+      -1798.03
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 3.71,
+   "canos_terraza_m": 92.61,
+   "sistemas": [
+    "UE-06",
+    "UE-07",
+    "UE-08"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "montante_termomecanico": "B/10,2",
+   "subida_planta": [
+    6620.95,
+    -1813.6
+   ],
+   "llegada_terraza": [
+    7120.95,
+    -1813.6
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6614.38,
+      -1814.04
+     ],
+     [
+      6620.95,
+      -1814.04
+     ]
+    ],
+    [
+     [
+      6620.95,
+      -1814.04
+     ],
+     [
+      6620.95,
+      -1813.6
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 7.01,
+   "canos_terraza_m": 160.5,
+   "sistemas": [
+    "UE-09",
+    "UE-10",
+    "UE-11"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "montante_termomecanico": "A/13",
+   "subida_planta": [
+    6612.6,
+    -1773.68
+   ],
+   "llegada_terraza": [
+    7112.6,
+    -1773.68
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6614.18,
+      -1778.75
+     ],
+     [
+      6614.18,
+      -1773.675
+     ]
+    ],
+    [
+     [
+      6614.18,
+      -1773.675
+     ],
+     [
+      6612.6,
+      -1773.675
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 6.65,
+   "canos_terraza_m": 39.94,
+   "sistemas": [
+    "UE-12"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "montante_termomecanico": "J/12,2",
+   "subida_planta": [
+    6720.84,
+    -1781.07
+   ],
+   "llegada_terraza": [
+    7220.84,
+    -1781.07
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6723.87,
+      -1753.6
+     ],
+     [
+      6720.84,
+      -1753.6
+     ]
+    ],
+    [
+     [
+      6720.84,
+      -1753.6
+     ],
+     [
+      6720.84,
+      -1781.075
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 30.5,
+   "canos_terraza_m": 25.37,
+   "sistemas": [
+    "UE-15"
+   ]
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "montante_termomecanico": "J/14,2",
+   "subida_planta": [
+    6722.23,
+    -1756.3
+   ],
+   "llegada_terraza": [
+    7222.23,
+    -1756.3
+   ],
+   "bandeja_planta": [
+    [
+     [
+      6723.87,
+      -1753.6
+     ],
+     [
+      6723.87,
+      -1756.3
+     ]
+    ],
+    [
+     [
+      6723.87,
+      -1756.3
+     ],
+     [
+      6722.23,
+      -1756.3
+     ]
+    ]
+   ],
+   "bandeja_planta_m": 4.34,
+   "canos_terraza_m": 42.6,
+   "sistemas": [
+    "UE-13",
+    "UE-14"
+   ]
+  }
+ ],
+ "alimentadores": [
+  {
+   "tablero": "TS-CDM-01",
+   "ib_a": 360.6,
+   "caja_derivacion": [
+    6614.28,
+    -1882.43
+   ],
+   "distancia_directa_m": 11.51,
+   "bandeja": [
+    [
+     [
+      6614.28,
+      -1882.43
+     ],
+     [
+      6614.28,
+      -1870.92
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 11.51
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "ib_a": 360.6,
+   "caja_derivacion": [
+    6722.99,
+    -1827.35
+   ],
+   "distancia_directa_m": 6.74,
+   "bandeja": [
+    [
+     [
+      6722.99,
+      -1827.35
+     ],
+     [
+      6723.87,
+      -1827.35
+     ]
+    ],
+    [
+     [
+      6723.87,
+      -1827.35
+     ],
+     [
+      6723.87,
+      -1834.04
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 7.56
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "ib_a": 324.4,
+   "caja_derivacion": [
+    6614.18,
+    -1798.8
+   ],
+   "distancia_directa_m": 2.35,
+   "bandeja": [
+    [
+     [
+      6614.18,
+      -1798.8
+     ],
+     [
+      6614.18,
+      -1796.45
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 2.35
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "ib_a": 324.4,
+   "caja_derivacion": [
+    6620.94,
+    -1818.1
+   ],
+   "distancia_directa_m": 7.71,
+   "bandeja": [
+    [
+     [
+      6620.94,
+      -1818.1
+     ],
+     [
+      6614.38,
+      -1818.1
+     ]
+    ],
+    [
+     [
+      6614.38,
+      -1818.1
+     ],
+     [
+      6614.38,
+      -1814.04
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 10.62
+  },
+  {
+   "tablero": "TS-CDM-06",
+   "ib_a": 188.0,
+   "caja_derivacion": [
+    6614.18,
+    -1798.8
+   ],
+   "distancia_directa_m": 20.05,
+   "bandeja": [
+    [
+     [
+      6614.18,
+      -1798.8
+     ],
+     [
+      6614.18,
+      -1778.75
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 20.05
+  },
+  {
+   "tablero": "TS-CDM-07",
+   "ib_a": 288.6,
+   "caja_derivacion": [
+    6722.99,
+    -1753.38
+   ],
+   "distancia_directa_m": 0.9,
+   "bandeja": [
+    [
+     [
+      6722.99,
+      -1753.38
+     ],
+     [
+      6723.87,
+      -1753.38
+     ]
+    ],
+    [
+     [
+      6723.87,
+      -1753.38
+     ],
+     [
+      6723.87,
+      -1753.6
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 1.1
+  },
+  {
+   "tablero": "TS-CDM-08",
+   "ib_a": 54.4,
+   "caja_derivacion": [
+    6614.38,
+    -1798.8
+   ],
+   "distancia_directa_m": 3.64,
+   "bandeja": [
+    [
+     [
+      6614.38,
+      -1798.8
+     ],
+     [
+      6614.38,
+      -1802.44
+     ]
+    ]
+   ],
+   "largo_bandeja_m": 3.64
+  }
+ ]
+}

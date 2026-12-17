@@ -1,0 +1,2524 @@
+{
+ "nota": "Cargas de 01_entrada/TM (diagramas de cableado Daikin): un circuito por módulo exterior y uno por unidad interior, como el tablero modelo TS-HVAC-CDM-01. In = calibre normal siguiente a 1,25 x Ib (criterio del modelo: 31 A -> C40, 13,6 A -> C20). Modelo de cada exterior según la etiqueta del techo.",
+ "circuitos": [
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W01",
+   "descripcion": "UE-08 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W02",
+   "descripcion": "UE-08 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W03",
+   "descripcion": "UE-08 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W04",
+   "descripcion": "UE-09 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W05",
+   "descripcion": "UE-09 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W06",
+   "descripcion": "UE-09 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "01-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "01-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W07",
+   "descripcion": "UI-01-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "01-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W07",
+     "01-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W08",
+   "descripcion": "UI-02-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "01-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W07",
+     "01-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W09",
+   "descripcion": "UI-03-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "01-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W09",
+     "01-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-01",
+   "circuito": "01-W10",
+   "descripcion": "UI-44-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "01-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "01-W09",
+     "01-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W01",
+   "descripcion": "UE-10 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W02",
+   "descripcion": "UE-10 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W03",
+   "descripcion": "UE-10 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W04",
+   "descripcion": "UE-11 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W05",
+   "descripcion": "UE-11 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W06",
+   "descripcion": "UE-11 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W07",
+   "descripcion": "UE-12 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W08",
+   "descripcion": "UE-12 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W09",
+   "descripcion": "UE-12 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W10",
+   "descripcion": "UE-13 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W11",
+   "descripcion": "UE-13 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W12",
+   "descripcion": "UE-13 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W12"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W13",
+   "descripcion": "UE-14 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID13",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W14",
+   "descripcion": "UE-14 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID14",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W14"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W15",
+   "descripcion": "UE-14 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID15",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W16",
+   "descripcion": "UE-15 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID16",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W16"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W17",
+   "descripcion": "UE-15 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID17",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W17"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W18",
+   "descripcion": "UE-15 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID18",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W18"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W19",
+   "descripcion": "UE-17 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID19",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W19"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W20",
+   "descripcion": "UE-17 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID20",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W20"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W21",
+   "descripcion": "UE-17 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID21",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W21"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W22",
+   "descripcion": "UE-18 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID22",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W22"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W23",
+   "descripcion": "UE-18 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID23",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W23"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W24",
+   "descripcion": "UE-18 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 3)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID24",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W24"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W25",
+   "descripcion": "UE-21 módulo 1 RXYQ8TY1 (RXYQ24THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID25",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W25"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W26",
+   "descripcion": "UE-21 módulo 2 RXYQ8TY1 (RXYQ24THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID26",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W26"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W27",
+   "descripcion": "UE-21 módulo 3 RXYQ8TY1 (RXYQ24THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 16.1,
+   "in_a": 25,
+   "seccionador": true,
+   "diferencial": {
+    "id": "02-ID27",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "02-W27"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W28",
+   "descripcion": "UI-04-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID28",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W28",
+     "02-W29"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W29",
+   "descripcion": "UI-05-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID28",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W28",
+     "02-W29"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W30",
+   "descripcion": "UI-06-FX (Ind 6) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID29",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W30",
+     "02-W31"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W31",
+   "descripcion": "UI-07-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID29",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W30",
+     "02-W31"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W32",
+   "descripcion": "UI-08-FX (Ind 5) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID30",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W32",
+     "02-W33"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W33",
+   "descripcion": "UI-09-FX (UI_6) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID30",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W32",
+     "02-W33"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W34",
+   "descripcion": "UI-10-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID31",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W34",
+     "02-W35"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W35",
+   "descripcion": "UI-11-FX (UI_5) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID31",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W34",
+     "02-W35"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W36",
+   "descripcion": "UI-12-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID32",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W36",
+     "02-W37"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W37",
+   "descripcion": "UI-13-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID32",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W36",
+     "02-W37"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W38",
+   "descripcion": "UI-14-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID33",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W38"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W39",
+   "descripcion": "UI-15-FX (Ind 1) FXMQ250PVM",
+   "tipo": "interior",
+   "fases": 1,
+   "fase": "R",
+   "ib_a": 5.9,
+   "in_a": 10,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID34",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W39",
+     "02-W40"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W40",
+   "descripcion": "UI-16-FX (Ind 3) FXMQ250PVM",
+   "tipo": "interior",
+   "fases": 1,
+   "fase": "S",
+   "ib_a": 5.9,
+   "in_a": 10,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID34",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W39",
+     "02-W40"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W41",
+   "descripcion": "UI-17-FX (UI_5) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID35",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W41",
+     "02-W42"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W42",
+   "descripcion": "UI-18-FX (UI_6) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID35",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W41",
+     "02-W42"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W43",
+   "descripcion": "UI-19-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID36",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W43",
+     "02-W44"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W44",
+   "descripcion": "UI-20-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID36",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W43",
+     "02-W44"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W45",
+   "descripcion": "UI-21-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID37",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W45",
+     "02-W46"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W46",
+   "descripcion": "UI-22-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID37",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W45",
+     "02-W46"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-02",
+   "circuito": "02-W47",
+   "descripcion": "UI-45-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "02-ID38",
+    "polos": 4,
+    "in_a": 25,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "02-W47"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W01",
+   "descripcion": "UE-16 módulo 1 RXYQ18TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W02",
+   "descripcion": "UE-16 módulo 2 RXYQ16TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W03",
+   "descripcion": "UE-16 módulo 3 RXYQ16TY1 (RXYQ50THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W04",
+   "descripcion": "UE-19 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W05",
+   "descripcion": "UE-19 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W06",
+   "descripcion": "UE-19 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W07",
+   "descripcion": "UE-20 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W08",
+   "descripcion": "UE-20 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W09",
+   "descripcion": "UE-20 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W10",
+   "descripcion": "UE-22 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W11",
+   "descripcion": "UE-22 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W12",
+   "descripcion": "UE-22 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W12"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W13",
+   "descripcion": "UE-23 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID13",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W14",
+   "descripcion": "UE-23 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID14",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W14"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W15",
+   "descripcion": "UE-23 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "03-ID15",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "03-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W16",
+   "descripcion": "UI-23-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID16",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W16",
+     "03-W17"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W17",
+   "descripcion": "UI-24-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID16",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W16",
+     "03-W17"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W18",
+   "descripcion": "UI-25-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID17",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W18",
+     "03-W19"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W19",
+   "descripcion": "UI-26-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID17",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W18",
+     "03-W19"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W20",
+   "descripcion": "UI-27-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID18",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W20",
+     "03-W21"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W21",
+   "descripcion": "UI-28-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID18",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W20",
+     "03-W21"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W22",
+   "descripcion": "UI-29-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID19",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W22",
+     "03-W23"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-03",
+   "circuito": "03-W23",
+   "descripcion": "UI-46-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "03-ID19",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "03-W22",
+     "03-W23"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W01",
+   "descripcion": "UE-01 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W02",
+   "descripcion": "UE-01 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W03",
+   "descripcion": "UE-01 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W04",
+   "descripcion": "UE-02 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W05",
+   "descripcion": "UE-02 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W06",
+   "descripcion": "UE-02 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W07",
+   "descripcion": "UE-03 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W07"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W08",
+   "descripcion": "UE-03 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W09",
+   "descripcion": "UE-03 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W09"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W10",
+   "descripcion": "UE-04 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W11",
+   "descripcion": "UE-04 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID11",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W11"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W12",
+   "descripcion": "UE-04 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID12",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W12"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W13",
+   "descripcion": "UE-07 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID13",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W13"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W14",
+   "descripcion": "UE-07 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID14",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W14"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W15",
+   "descripcion": "UE-07 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "04-ID15",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "04-W15"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W16",
+   "descripcion": "UI-30-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID16",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W16",
+     "04-W17"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W17",
+   "descripcion": "UI-31-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID16",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W16",
+     "04-W17"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W18",
+   "descripcion": "UI-32-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID17",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W18",
+     "04-W19"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W19",
+   "descripcion": "UI-33-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID17",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W18",
+     "04-W19"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W20",
+   "descripcion": "UI-34-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID18",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W20",
+     "04-W21"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-04",
+   "circuito": "04-W21",
+   "descripcion": "UI-35-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "04-ID18",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "04-W20",
+     "04-W21"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W01",
+   "descripcion": "UE-05 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID01",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W01"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W02",
+   "descripcion": "UE-05 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID02",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W02"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W03",
+   "descripcion": "UE-05 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 2)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID03",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W03"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W04",
+   "descripcion": "UE-06 módulo 1 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID04",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W04"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W05",
+   "descripcion": "UE-06 módulo 2 RXYQ16TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 31,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID05",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W05"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W06",
+   "descripcion": "UE-06 módulo 3 RXYQ14TY1 (RXYQ46THY1, Out 1)",
+   "tipo": "exterior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 28,
+   "in_a": 40,
+   "seccionador": true,
+   "diferencial": {
+    "id": "05-ID06",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 300,
+    "tipo": "B",
+    "circuitos": [
+     "05-W06"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W07",
+   "descripcion": "UI-36-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W07",
+     "05-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W08",
+   "descripcion": "UI-37-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID07",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W07",
+     "05-W08"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W09",
+   "descripcion": "UI-38-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W09",
+     "05-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W10",
+   "descripcion": "UI-39-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID08",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W09",
+     "05-W10"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W11",
+   "descripcion": "UI-40-FX (UI_1) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W11",
+     "05-W12"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W12",
+   "descripcion": "UI-41-FX (UI_2) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID09",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W11",
+     "05-W12"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W13",
+   "descripcion": "UI-42-FX (UI_3) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W13",
+     "05-W14"
+    ]
+   }
+  },
+  {
+   "tablero": "TS-CDM-05",
+   "circuito": "05-W14",
+   "descripcion": "UI-43-FX (UI_4) FXVQ500NY16",
+   "tipo": "interior",
+   "fases": 3,
+   "fase": "",
+   "ib_a": 13.6,
+   "in_a": 20,
+   "seccionador": false,
+   "diferencial": {
+    "id": "05-ID10",
+    "polos": 4,
+    "in_a": 40,
+    "sensibilidad_ma": 30,
+    "tipo": "A",
+    "circuitos": [
+     "05-W13",
+     "05-W14"
+    ]
+   }
+  }
+ ],
+ "balance_y_diferenciales": {
+  "criterio": "Residual current devices of the TS-CDM boards and phase balance (written into 03_datos/circuitos-tableros.json).\n\nOutdoor VRV modules (inverter compressors): one RCD per module, type B, 300 mA, fast (Daikin manuals: high-frequency leakage\nof the inverter, 200-300 mA high-speed protector; 03_datos/investigacion-canalizacion.json). Indoor units: type A, 30 mA,\ntwo consecutive circuits of the same kind per RCD (the single-phase units together, on different phases). RCD rating >= sum of the downstream MCB ratings,\nrounded up to a standard rating. Phase balance per board: three-phase loads add to the three phases, single-phase to their phase.",
+  "tableros": {
+   "TS-CDM-01": {
+    "fases_a": {
+     "R": 234.4,
+     "S": 234.4,
+     "T": 234.4
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 8,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 2
+   },
+   "TS-CDM-02": {
+    "fases_a": {
+     "R": 1034.0,
+     "S": 1034.0,
+     "T": 1028.1
+    },
+    "desbalance_pct": 0.57,
+    "diferenciales": 38,
+    "tipo_B_300mA": 27,
+    "tipo_A_30mA": 11
+   },
+   "TS-CDM-03": {
+    "fases_a": {
+     "R": 561.8,
+     "S": 561.8,
+     "T": 561.8
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 19,
+    "tipo_B_300mA": 15,
+    "tipo_A_30mA": 4
+   },
+   "TS-CDM-04": {
+    "fases_a": {
+     "R": 531.6,
+     "S": 531.6,
+     "T": 531.6
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 18,
+    "tipo_B_300mA": 15,
+    "tipo_A_30mA": 3
+   },
+   "TS-CDM-05": {
+    "fases_a": {
+     "R": 288.8,
+     "S": 288.8,
+     "T": 288.8
+    },
+    "desbalance_pct": 0.0,
+    "diferenciales": 10,
+    "tipo_B_300mA": 6,
+    "tipo_A_30mA": 4
+   }
+  }
+ }
+}

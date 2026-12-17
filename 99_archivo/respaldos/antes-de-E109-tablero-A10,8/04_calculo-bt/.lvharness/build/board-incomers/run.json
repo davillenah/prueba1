@@ -1,0 +1,17 @@
+{
+ "warnings": [
+  "input structure $.incomers[0]: unexpected 'protection_in_a'",
+  "input structure $.incomers[0]: unexpected 'protection_type'",
+  "input structure $.incomers[1]: unexpected 'protection_in_a'",
+  "input structure $.incomers[1]: unexpected 'protection_type'",
+  "input structure $.incomers[2]: unexpected 'protection_in_a'",
+  "input structure $.incomers[2]: unexpected 'protection_type'",
+  "input structure $.incomers[3]: unexpected 'protection_in_a'",
+  "input structure $.incomers[3]: unexpected 'protection_type'",
+  "input structure $.incomers[4]: unexpected 'protection_in_a'",
+  "input structure $.incomers[4]: unexpected 'protection_type'",
+  "input structure $.incomers[5]: unexpected 'protection_in_a'",
+  "input structure $.incomers[5]: unexpected 'protection_type'"
+ ],
+ "blockers": []
+}
