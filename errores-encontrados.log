@@ -1227,3 +1227,267 @@ Para mejorar el harness:
   como LFS en el índice. El .rar viejo sigue en el historial como archivo normal (los commits ya subidos no se reescriben).
   Cambios en el índice, sin commit ni push. Sin seguimiento: "Libreria CAD 2021/" y "06 - Accesorios/" (descompresión del .rar).
   E-133b: por pedido del usuario se ignora también la carpeta "Libreria CAD 2021/" (.gitignore); commit y push a origin/main.
+
+[2026-12-17] E-134 - Montantes eléctricas al lado de las montantes termomecánicas reales (pedido del usuario)
+  Fuente: 01_entrada/TM/107-XXXX-SOXXXXXX-M-PL-001-HVAC_Sistema_Climatizacion.dwg. El usuario marcó una montante TM en la
+  capa montante-tm: es el bloque Montante_Perforada_300 (ancho = 300 mm x escala X). 22 inserciones: 11 en planta y 11 en techo.
+  Nuevo mejoras-harness/montantes_tm_v6.py: lee las inserciones, las empareja con los nombres de montante ya usados
+  (asignación óptima, el ancho debe coincidir) y escribe 03_datos/montantes-tm.json con centro, extensión y las bandejas TM
+  cercanas (insertos de la capa ES-E-LV-CMS-W-AE-1PH a menos de 3 m). Las montantes TM se movieron 0,5 a 5,6 m respecto de
+  los valores que usaba el proyecto (el mayor: F/14,2, 5,63 m).
+  canalizaciones_v6.py: RISER y TM_BOX salen de montantes-tm.json. La montante eléctrica (BE 300 o 450) va pegada a la TM
+  (separación 0,15 m) en uno de sus 4 lados, centrada o corrida 0,35/0,70 m a lo largo del lado; se elige la posición
+  libre más cercana al tablero que no pisa otra montante TM, una bandeja TM ni otra montante eléctrica. Las 11 encontraron
+  lugar libre (sin avisos), también el par B/11 norte/sur, a 1,1 m entre sí.
+  Lección para el harness: la posición de las montantes de otra disciplina debe leerse de su plano por bloque o capa, no
+  copiarse a mano; el router necesita las bandejas de las otras disciplinas como obstáculo.
+
+[2026-12-17] E-135 - Bandejas dibujadas con el módulo de bandejas del harness de dibujo (pedido del usuario)
+  El harness 291-dwg-module (dev, CHG-048) trae drawingharness.shared.trays: vista en planta de bandeja escalera, piezas
+  (curva 90, T, cruz, reducción central, tapa) y códigos propios (BN-ESC-...). Se usa sin modificar el harness
+  (import desde 291-dwg-module/src). Antes canalizaciones_v6 dibujaba la escalera con un código propio heredado de EPC-291.
+  Cambios en canalizaciones_v6.py: tamaños de dibujo de drawing-sizes.json / catalogue.json (tramo 3 m); cada tramo lleva
+  ancho y alto de ala (65 o 90 mm, de bandejas_v6); en las uniones manda la bandeja más ancha con su propia ala; las
+  reducciones llevan el ala del tramo; en terraza se dibuja la tapa (capa nueva 291-E-CABL-TRAY-COVR, color 8).
+  Errores corregidos al probar: desempaque de tuplas de 3 a 4 valores; TraySizes es dataclass (atributos, no claves);
+  tramo de tapa de largo 0 (división por cero); el alto del tramo se tomaba después de recortar los extremos.
+  Salida nueva: 03_datos/bandejas-materiales-v6.json y hoja "Bandejas" en listado-de-cables.xlsx (código, pieza, cantidad,
+  tramos de 3 m), para que el usuario optimice el recorrido. Totales: escalera 300x65 317,9 m, 300x90 54,2 m, 450x65 23,0 m,
+  450x90 13,4 m, 600x90 18,2 m; 25 curvas 90; 46 T; 5 cruces; 29 reducciones; tapa 300 166,2 m y 450 13,1 m (terraza).
+  Lección para el harness: el BOM de piezas sale del mismo dibujo; conviene que el módulo de bandejas devuelva las piezas
+  dibujadas para no contarlas aparte; falta en el catálogo la tapa como pieza por metro con código por ala.
+
+[2026-12-17] E-136 - Multileaders alineados y todos con la misma inclinación (pedido del usuario)
+  declutter_xref.py: todas las líneas guía salen a 45° (a derecha o a izquierda) y el apoyo horizontal de cada rótulo cae
+  en filas cada 0,5 m, así los textos quedan alineados. El largo horizontal sale de la altura (largo = altura / tan 45°);
+  altura mínima 0,75 m. Si no hay lugar libre, igual se usa la posición más cercana a 45° (sin excepción de ángulo).
+  Resultado: 186 multileaders, todos a 45°, todos en fila; DWG ida y vuelta OK en 17 planos. Queda 1 roce de caja de texto
+  en PTA-BANDEJAS (TS-CDM-02: "BE 450x65 - CIRCUITOS UE" bajo la 2.ª línea de "PLUG-IN ... E/J9"), revisado en imagen: no
+  se tapan letras. Respaldo: 99_archivo/respaldos/antes-de-E114-xlpe-escalera/declutter_xref.antes-E136.py.
+  Cadena completa usada: asignacion_blindobarras_v6 -> montantes_tm_v6 -> canalizaciones_v6 -> bt_inputs_v6 -> rcd_assign
+  -> lvharness (04_calculo-bt) -> interiores_cu_v6 -> acometidas_v6 -> bandejas_v6 -> (canalizaciones..bandejas x2) ->
+  canalizaciones_v6 -> sistemas_v6 -> PTA-TABLEROS desde respaldo -> declutter (planta y terraza) -> unifilar_compacto_v6 ->
+  verificacion_escalera_v6 -> listado_cables_v6 -> multileader_v6 -> exportar DWG con prueba de ida y vuelta.
+  Lección para el harness: el estilo de rótulo (ángulo fijo, filas) debería ser un parámetro del colocador de rótulos.
+
+[2026-12-17] E-137 - Bandejas con los bloques reales de las piezas, sin nombre de fabricante (pedido del usuario)
+  Problema (reclamo del usuario): E-135 dibujaba las bandejas con líneas generadas por el módulo genérico del harness de
+  dibujo. Las curvas, T y reducciones no tenían la forma ni el tamaño de las piezas reales, aunque el usuario había dejado la
+  librería CAD del fabricante en la carpeta del proyecto ("Libreria CAD 2021"). Ese fue el error: no revisar primero la
+  librería que el usuario dio.
+  Regla del usuario: está prohibido usar el nombre del fabricante y su atributo. Solo se usa la geometría del bloque, con
+  nombre propio, y en ningún lado se nombra al fabricante.
+  Nuevo mejoras-harness/bloques_bandeja_v6.py: toma la vista en planta de cada pieza (anchos 300/450/600, alas 65/90: tramo
+  recto 3 m, curva plana 90, T, cruz, reducción central y las tapas de tramo, curva, T y cruz) y escribe
+  03_datos/bloques-bandeja/<código propio>.dxf (42 bloques). Cada bloque queda en mm, en capa 0, con color y tipo de línea
+  BYBLOCK, sin atributos ni textos, con nombres BN-ESC-..., BN-ESC-C90/T/X-..., BN-ESC-RC-<ancho>x<ala>-R<ancho menor> y
+  BN-ESC-TP-...
+  canalizaciones_v6.py, nueva draw_ladders: inserta los bloques a escala 1/1000 y con rotación. Hay una curva en cada esquina,
+  una T o una cruz en cada unión, y una reducción donde baja el ancho (también a la salida de una T o curva más ancha).
+  Los tramos rectos van en piezas de 3 m y el último se corta a medida. En terraza se agregan las tapas de cada pieza (capa
+  291-E-CABL-TRAY-COVR). Las cantidades salen contadas de los bloques insertados. La medida de las piezas se tomó de los bloques:
+  del centro de una curva o T a cada extremo hay ancho/2 + 0,445 m, y la reducción mide 0,45 m.
+  bandejas_v6.py: el código de bandeja pasa a BN-ESC-<ancho>x<ala>; se quitó el nombre del fabricante de "tipo" y "nota".
+  Comprobado: ningún bloque, plano, JSON de bandejas ni DWG contiene el nombre del fabricante. DWG de ida y vuelta OK:
+  PTA-BANDEJAS 141 bloques, PTA-TERRAZA 337 bloques, multileaders intactos.
+  Solapes: como las piezas reales son grandes (una T de 300 mide 1,19 m), en 26 tramos de la ruta (6 en planta y 20 en terraza)
+  no entra la pieza de cada extremo y las piezas se pisan. Se dejaron dibujadas tal cual, para que el usuario optimice el
+  recorrido. La lista está en 03_datos/bandejas-materiales-v6.json ("solapes") y en la hoja "Bandejas" del listado:
+  planta [6612.9, -1777.6] [6613.3, -1777.6] 300 falta 0.83 m
+  planta [6613.3, -1777.6] [6614.0, -1777.6] 300 falta 0.45 m
+  planta [6620.5, -1820.4] [6620.9, -1820.4] 300 falta 1.31 m
+  planta [6620.5, -1818.1] [6620.9, -1818.1] 300 falta 0.72 m
+  planta [6620.5, -1803.0] [6621.3, -1803.0] 300 falta 0.98 m
+  planta [6653.7, -1753.7] [6653.7, -1753.6] 300 falta 0.53 m
+  terraza [7122.8, -1800.6] [7122.8, -1800.1] 300 falta 0.62 m
+  terraza [7124.1, -1800.6] [7124.1, -1800.1] 300 falta 0.62 m
+  terraza [7125.5, -1800.6] [7125.5, -1800.1] 300 falta 0.62 m
+  terraza [7126.8, -1800.6] [7126.8, -1800.1] 300 falta 0.62 m
+  terraza [7128.1, -1800.6] [7128.1, -1800.1] 300 falta 0.62 m
+  terraza [7129.5, -1800.6] [7129.5, -1800.1] 300 falta 0.62 m
+  terraza [7183.2, -1785.7] [7184.5, -1785.7] 450 falta 0.02 m
+  terraza [7185.9, -1785.7] [7186.9, -1785.7] 450 falta 0.39 m
+  terraza [7186.9, -1785.7] [7187.2, -1785.7] 450 falta 0.97 m
+  terraza [7187.2, -1785.7] [7188.2, -1785.7] 450 falta 0.39 m
+  terraza [7188.2, -1785.7] [7188.5, -1785.7] 450 falta 0.97 m
+  terraza [7188.5, -1785.7] [7189.5, -1785.7] 450 falta 0.39 m
+  terraza [7189.5, -1785.7] [7189.8, -1785.7] 450 falta 0.33 m
+  terraza [7193.2, -1801.1] [7194.5, -1801.1] 450 falta 0.02 m
+  terraza [7195.9, -1801.1] [7197.1, -1801.1] 450 falta 0.12 m
+  terraza [7198.4, -1801.1] [7199.7, -1801.1] 450 falta 0.02 m
+  terraza [7212.9, -1831.1] [7214.2, -1831.1] 450 falta 0.02 m
+  terraza [7215.5, -1831.1] [7216.8, -1831.1] 450 falta 0.06 m
+  terraza [7216.8, -1831.1] [7218.1, -1831.1] 450 falta 0.02 m
+  terraza [7218.1, -1831.1] [7219.4, -1831.1] 450 falta 0.02 m
+  Lección para el harness: el router de bandejas debe conocer el largo real de cada pieza (curva, T, reducción) para separar
+  las uniones, y el dibujo debe usar bloques de una librería de piezas en planta, no líneas genéricas. Antes de dibujar,
+  revisar siempre las librerías que el usuario deja en la carpeta del proyecto. Nunca se nombra al fabricante: solo
+  geometría con códigos propios.
+  Respaldos: canalizaciones_v6.antes-E137.py y bandejas_v6.antes-E137.py.
+
+[2026-12-17] E-138 - Recorrido de bandejas sin choques entre piezas (pedido del usuario: "que no choquen T con curvas, que se vea limpio")
+  Causa: el recorrido se armaba sin conocer el tamaño de las piezas reales (E-137). Una T o curva de 300 ocupa 0,595 m hacia
+  cada lado y una de 450 ocupa 0,67 m; la reducción mide 0,45 m. Había 26 tramos más cortos que las piezas de sus extremos.
+  Cambios (todos en mejoras-harness, el harness sin tocar):
+  1. canalizaciones_v6 beside_tm: la montante eléctrica prefiere quedar en línea con otra montante eléctrica cercana (menos
+     de 4 m). Así TS-CDM-04 y TS-CDM-08 (B/11 norte y sur) llegan a la terraza sobre el mismo eje.
+  2. Terraza: los tableros cuyas troncales caen sobre el mismo eje (a menos de 0,30 m) comparten una troncal. Se dimensiona en
+     bandejas_v6 (nueva lista "terraza", un carril por tablero): TS-04 + TS-08 = BE 600x65 compartida. Los módulos a menos de
+     0,45 m entre sí a lo largo de la troncal comparten ramal (una columna atiende las dos filas de módulos). Las columnas se
+     separan lo justo para que entren dos T o una T y una curva (mínimos cuadrados con orden, pool adjacent violators). El
+     extremo del ramal se corre hasta 0,78 m sobre el módulo y se dibuja la línea de cable hasta el punto de conexión.
+     union_runs de terraza ahora une solo tramos exactamente superpuestos (tol 0,01): antes juntaba ejes de 0,30 m y desarmaba
+     la separación. Rótulo de terraza: uno por troncal, con ancho real y "COMPARTIDA (un carril c/u)" cuando corresponde.
+  3. Planta: el extremo de una blindobarra a menos de 1,2 m de otra línea de la grilla se une a esa línea, porque la caja
+     plug-in puede correrse sobre la blindobarra. Ya no aparece una bandeja paralela a 0,4 m solo para llegar al extremo.
+     El tramo corto de E-129 entre la grilla y la blindobarra solo se dibuja si mide 1,2 m o más; si es menor, lo cubre la caja.
+  4. Router: girar hacia un tramo de menos de 1,35 m cuesta +4 m equivalentes (FIT_MIN, FIT_PEN), así evita los desvíos cortos
+     en Z. La red de alimentación + UE pasó de 192 a 205 m de bandeja instalada; las secciones no cambiaron.
+     W0 TS-CDM-11 3x50/25 Al, 33,6 m. PE 95 Cu total 117,4 m.
+  5. draw_ladders: un tramo demasiado corto para su reducción toma el ancho de la pieza más ancha de su extremo y la reducción
+     pasa al tramo siguiente. En un tablero, las bandejas que llegan de costado terminan en el borde de la bandeja pasante
+     y no la cruzan.
+  6. Nuevo mejoras-harness/verificar_piezas_bandeja_v6.py: superposición real entre rectángulos de todas las piezas dibujadas.
+     Resultado: terraza 162 piezas, 0 superpuestas; planta 142 piezas, 1 roce de 7 cm en TS-CDM-01. Ahí la T de la troncal
+     450 de 6613,29 llega contra la bandeja UI que entra al tablero (los ejes están a 0,74 m y la T pide 0,82 m). Se deja así.
+     Para eliminarlo hay que correr 8 cm la troncal o la bandeja UI de TS-CDM-01.
+  Piezas: BN-ESC-300x65 274.6 m; BN-ESC-300x90 52.4 m; BN-ESC-450x65 8.9 m; BN-ESC-450x90 19.2 m; BN-ESC-600x65 2.2 m; BN-ESC-600x90 11.9 m; BN-ESC-C90-300x65 12; BN-ESC-C90-300x90 1; BN-ESC-C90-450x65 5; BN-ESC-C90-450x90 4; BN-ESC-C90-600x65 1; BN-ESC-C90-600x90 2; BN-ESC-RC-450x65-R300 19; BN-ESC-RC-450x90-R300 9; BN-ESC-RC-600x65-R300 6; BN-ESC-RC-600x90-R300 5; BN-ESC-RC-600x90-R450 1; BN-ESC-T-300x65 15; BN-ESC-T-300x90 1; BN-ESC-T-450x65 16; BN-ESC-T-450x90 3; BN-ESC-T-600x65 5; BN-ESC-T-600x90 2; BN-ESC-TP-300 133.3 m; BN-ESC-TP-450 3.1 m; BN-ESC-TP-600 2.2 m; BN-ESC-TP-C90-300 6; BN-ESC-TP-C90-450 3; BN-ESC-TP-C90-600 1; BN-ESC-TP-T-300 15; BN-ESC-TP-T-450 16; BN-ESC-TP-T-600 5
+  DWG ida y vuelta OK en los 6 planos de planta y terraza (186 multileaders). Ninguna salida nombra al fabricante.
+  Respaldos: canalizaciones_v6.antes-E138.py, bandejas_v6.antes-E138.py.
+  Lección para el harness: el router debe usar el largo de las piezas como separación mínima entre nodos (uniones, curvas,
+  reducciones). Debe unir troncales paralelas cercanas en una compartida y separar los ramales a lo largo de la troncal.
+  Después hay que verificar superposición real con la geometría dibujada.
+
+[2026-12-17] E-139 - Terraza con la menor cantidad de bandejas: un tramo recto bajo cada fila de unidades (regla del usuario)
+  Regla del usuario: usar siempre la menor cantidad de bandejas y piezas posible. En terraza, una curva y un tramo recto que
+  pasa bajo la fila de unidades exteriores, en vez de una troncal con una T por módulo.
+  canalizaciones_v6 (terraza): las unidades se agrupan en filas (puntos de conexión a menos de 0,60 m en y). Cada fila lleva UN
+  tramo recto bajo sus unidades, y una columna vertical desde la llegada de la montante une las filas con una curva (última
+  fila) o una T. Una fila a menos de un largo de pieza de la línea de la montante va sobre esa línea. Solo comparten red los
+  tableros cuyas unidades comparten fila. TS-04 y TS-08 quedan separados: cada montante sube y dobla una vez hacia su fila,
+  así que ya no hace falta la troncal 600 compartida de E-138.
+  Resultado terraza: 39 T + 5 cruces + 25 reducciones (E-137) -> 36 T + 25 reducciones (E-138) -> 6 T + 11 curvas, 0 cruces,
+  0 reducciones (E-139). Son 78 piezas (antes 162), 0 superpuestas, y los cables bajan de la bandeja a la unidad sin desvío.
+  Harness actualizado por el usuario (291-dwg-module dev, CHG-049 a CHG-051): trae assembly.assemble (piezas de catálogo en
+  los nodos, rectos de 3 m con el corte junto a la pieza, soportes trapecio cada 2 m como máximo y a 0,6 m de las piezas),
+  modelos dibujados desde su librería privada y perforaciones. No optimiza el recorrido: arma la red que recibe. De ahí se
+  usa sin modificar assembly.lengths con assembly.rules() (recto 3 m, corte mínimo 0,6 m: un corte menor reparte el último
+  largo con el recto anterior). Los soportes son del modelo 3D y no se dibujan en esta planta.
+  Pendiente: los unifilares TS-CDM-09, 10 y 11 no se regeneraron porque UNIFILAR-TS-CDM-09.dxf estaba abierto en el CAD del
+  usuario (PermissionError). Las secciones no cambiaron (115 circuitos, caída máx 0,73 %).
+  Piezas: BN-ESC-300x65 224,9 m; 300x90 52,4 m; 450x65 48,4 m; 450x90 19,2 m; 600x90 11,9 m; 26 curvas 90; 12 T; 15 reducciones;
+  tapas 300 83,7 m y 450 42,7 m, más 11 tapas de curva y 6 de T (terraza).
+  Respaldo: canalizaciones_v6.antes-E139.py.
+  Lección para el harness: hace falta un trazador que minimice piezas y largo (filas de cargas en línea, una corrida por fila
+  y uniones solo donde una corrida no alcanza las cargas). assemble/lengths sirven para armar, no para trazar.
+
+[2026-12-17] E-140 - Reglas nuevas del usuario: escalera que choca con bandeja perforada existente, y unifilar sin línea dentro del símbolo
+  Fuentes del usuario (en la carpeta del proyecto): bandejas-en-clash.png, bandejas-en-clash-resuelto.png, solucion-2.png y
+  solucion-de-diagrama-unifilar.png.
+  REGLA 1 (choque entre bandejas): nuestra bandeja escalera nunca va sobre una bandeja perforada existente. Las bases tienen
+  bandejas perforadas del sistema termomecánico (TM): en BASE-TECHO (70 piezas) y en BASE-PLANTA (58).
+    - Están en la capa ES-E-LV-CMS-W-AE-1PH (bloques dinámicos DV_PerforatedTray_ST y CPS-300-90-Z_Planta).
+    - Además, en X-BASE-CAPA-0 están sus montantes (Montante_Perforada_300 = la montante TM), sus T (T450) y sus reducciones
+      (RED450-300, RED600-xxx).
+    - En el techo arman un "peine": la montante TM, una vertical y una bandeja perforada bajo cada fila de unidades.
+  Solución del usuario (solucion-2.png): la escalera va del lado de adentro del peine, pegada al costado de cada fila
+  perforada. Las filas se unen con una vertical por fuera del extremo lejano de las filas, rodeándolas. No quedan cruces y se
+  usan solo curvas. La montante eléctrica queda del lado de la montante TM que mira a las unidades.
+  Lo hecho en canalizaciones_v6 (terraza):
+    - Las piezas existentes de la base son obstáculos (EXIST).
+    - Por cada red se prueban posiciones de la vertical (cerca de la montante o pasando el extremo lejano de las filas, como
+      el usuario) y de cada tramo de fila (donde estaría, o pegado a cada lado de la perforada).
+    - Se elige la posición sin piezas sobre una existente y con menor costo: 2 por cruce en escuadra (a otro nivel), la
+      bajada de cable, 3 más por metro de cable fuera de bandeja pasado 1 m, y el largo/10.
+    - Las T y curvas se modelan con su caja completa: el barrido de la esquina ocupa el espacio entre los brazos. Antes eran
+      dos brazos finos y el modelo no veía choques que el plano sí tenía.
+    - Un tramo más corto que sus piezas se cuenta como choque.
+  Montantes: la planta de techo dibuja cada montante TM corrida respecto de la de planta (hasta 0,53 m, no exactamente +500 m).
+  La montante eléctrica en el techo ahora usa el mismo corrimiento (ROOF_SHIFT). Además, beside_tm rechaza un lugar cuya
+  imagen en el techo pise una bandeja perforada.
+  verificar_piezas_bandeja_v6 ahora también compara nuestras piezas con las existentes (planta y techo). Un tramo recto que
+  cruza una existente de lado a lado y en escuadra cuenta como cruce a otro nivel, no como choque.
+  PENDIENTE (encontrado por el verificador): en planta, el trazado de bandejas (router de grilla) también pasa sobre bandejas
+  perforadas TM (34 piezas). Falta llevar la misma regla al router de planta.
+  REGLA 2 (unifilar): la línea del conductor (blanca) no debe verse dentro de un símbolo. Se corta en el borne superior y
+  sigue en el inferior. Estaba en unifilar_compacto_v6: la línea MCB -> flecha pasaba de corrido por el LBS al pie de cada
+  máquina. Corregido. Nuevo verificar_unifilar_simbolos_v6.py: 0 líneas dentro de símbolos en los 11 unifilares.
+  Se regeneraron los unifilares 09, 10 y 11 (pendientes de E-139).
+  Respaldos: canalizaciones_v6.antes-E140.py, unifilar_compacto_v6.antes-E140.py, verificar_piezas_bandeja_v6.antes-E140.py.
+  Lecciones para el harness:
+    (a) el trazador debe leer las canalizaciones existentes de otras disciplinas como obstáculos y correr al costado;
+    (b) un cruce en escuadra se acepta a otro nivel; una pieza apoyada encima, nunca;
+    (c) el contorno de una pieza para choques es su caja completa;
+    (d) en los bloques de símbolos del unifilar, el conductor se corta entre bornes.
+  E-140 (continuación, 2026-12-18), resultado:
+  TERRAZA: se aplicó solucion-2.png. La vertical puede ir del lado de la montante o por fuera del extremo lejano de las filas;
+  se elige sola en cada red: 6 redes por fuera y 5 junto a la montante. Las montantes eléctricas se ubican del lado de la
+  montante TM que mira a las unidades (beside_tm: -6 si la imagen en el techo queda hacia las unidades).
+  Resultado: 0 piezas sobre perforadas, 0 cruces, 0 T, 22 curvas, 33 tramos, 86 piezas, 0 superpuestas.
+  PLANTA: el router de grilla ahora evita las bandejas existentes de BASE-PLANTA:
+    - agrega líneas de grilla al costado de cada pieza, solo donde no hay otra línea a menos de 0,8 m (evita bandejas mellizas);
+    - bloquea aristas cuya franja pisa una existente; un cruce en escuadra cuesta 2; el primer tramo que sale de un tablero o
+      de una montante queda abierto, con costo 8;
+    - una curva o T que pisaría una existente cuesta 25 (se usa su caja completa).
+  Montante a menos de 1,5 m de una blindobarra: costo 8 (no hubo otro lugar en J/14,2).
+  Piezas de planta sobre existentes: 34 -> 6. Quedan en dos lugares:
+    (1) J/14,2: plug-ins de TS-07 y TS-11 en el mismo punto de la blindobarra, montante TS-07 a 1,3 m y una curva TM
+        (CPS-300-90) al lado; además 2 T se encimen;
+    (2) J/12,2: la bandeja UI de TS-11 (trazado fijo de interiores) y la subida UE de TS-11 junto a la vertical TM.
+  También sigue el roce de 7 cm de TS-CDM-01 (E-138). PENDIENTE resolverlos.
+  Cadena completa: 115 circuitos, caída máx 0,85 % (antes 0,73 %: las montantes se movieron); sin cambio de secciones;
+  PE 95 Cu 114,5 m. Unifilar: 0 líneas dentro de símbolos. DWG ida y vuelta OK (6 planos + 11 unifilares). Sin nombre de fabricante.
+
+[2026-12-18] E-141 - Tramos rectos cortados: se RECORTA el bloque, nunca se estira ni se achica (regla del usuario)
+  El usuario vio que la distancia entre peldaños cambiaba de un tramo a otro. Causa: canalizaciones_v6 dibujaba el tramo cortado
+  insertando el bloque de 3 m con escala en x (xscale = largo/3 m). Un tramo de 0,5 m quedaba con los 10 peldaños del tramo
+  entero apretados. Mal: en obra se corta la pieza y los peldaños conservan su separación; solo quedan los que entran.
+  REGLA: una pieza de bandeja nunca se escala. Un recto cortado se dibuja recortando su vista: los largueros llegan hasta el
+  corte, quedan solo los peldaños, perforaciones y detalles que caen dentro y se dibuja la línea del corte. Escala siempre 1.
+  Además (usuario: "el harness ya sabe como dibujar bandejas"): el harness 291-dwg-module ya trae esto y se usa sin modificarlo.
+    - views.lines(código, "plan") da la vista en planta de cada pieza, desde su biblioteca privada library/trays: rectos,
+      curvas, T, cruces, reducciones y todas las tapas (TP, TC90, TT, TX).
+    - views.cut(polilíneas, largo) corta un recto así.
+    - assembly.lengths() da los largos: rectos de 3 m, el cortado al final, junto a la pieza.
+  Ahora canalizaciones_v6 dibuja todas las piezas con las vistas del harness. Cada pieza recortada es un bloque propio
+  (código-L<mm>), insertado a escala 1.
+  Las vistas del harness tienen el origen en la esquina más baja. El trazado usa el marco de la pieza (boca de entrada en
+  (W/2, 0)), así que cada vista se traslada a ese marco. El cruce estaba corrido 446 mm; las otras piezas 2 a 6 mm.
+  Lección para el harness: sus vistas y su corte deben ser la única fuente del dibujo de bandejas en los proyectos. Conviene
+  que el harness publique también el punto de cada boca (ports) en el marco de su vista, para no medirlo en el proyecto.
+  Respaldo: canalizaciones_v6.antes-E141.py.
+
+[2026-12-18] E-142 - Plataforma TS-CDM-01: dos bandejas en paralelo -> una sola recta con una T (pedido del usuario)
+  Usuario: "en la plataforma del cdm-01 tienes 2 bandejas en paralelo, podrias solucionarlo solo con 1 bandeja recta y la t".
+  Causa: la troncal UI de cada tablero se ubicaba sobre el eje de la plataforma (recorte por margen) y E-115 prohibía que
+  alimentación y circuitos UE corrieran sobre ella (CLEAR 0,6 m, incluida la distancia 0). Resultado: dos rectas paralelas a 0,74 m.
+  Cambio (canalizaciones_v6):
+    - si la montante del tablero está en la plataforma a menos de 1 m de la línea de la troncal UI, la troncal UI pasa a la
+      línea de la montante: una sola recta lleva alimentación, UE y UI, y el tablero entra con una T;
+    - near_trunk: correr SOBRE la troncal ya no está prohibido (solo al costado, a menos de 0,6 m); una arista que termina
+      en la troncal es una T, no un cruce;
+    - las bajadas a las unidades UI se dibujan después, desde la línea final.
+  Usuario: "verifica que no choque con la bandeja de tm ni con la escalera". La escalera es el bloque "cat ladder pl" de
+  BASE-PLANTA: escalera marinera de acceso en el borde sur de la plataforma (x 6613,43..6614,43). La bandeja TM es la
+  perforada vertical (x 6612,18..6612,93).
+    - las escaleras de acceso (bloques con ladder/escalera en el nombre) se suman a los obstáculos del ruteo de planta;
+    - la recta compartida se ubica donde deja más holgura a la bandeja TM (sobre la plataforma, ancho hasta 450) y a la
+      escalera (tramo de alimentación hacia la blindobarra, 300). La montante se corre con ella, si sigue libre de la montante TM.
+  TS-CDM-01: línea x = 6613,219, montante corrida 7 cm, holgura 6 cm a la TM y a la escalera.
+  TS-CDM-09: el mismo criterio unió su troncal UI a la línea de la montante (holgura 29 cm).
+  Lección: no se dibujan dos bandejas paralelas si una sola puede llevar todo. La regla E-115 (no correr al lado) no debe
+  impedir compartir la misma bandeja. Los elementos de acceso (escaleras marineras) son obstáculos.
+  Respaldo: canalizaciones_v6.antes-E142.py.
+  E-142 (resultado):
+    - TS-CDM-01: una sola recta x = 6613,184 de la blindobarra a la montante (450x90 sobre la plataforma, 300x90 hacia la
+      blindobarra) y una T al tablero. La montante se corrió 10,5 cm y sigue libre de la montante TM.
+    - Holgura mínima: 6 cm a la bandeja TM. Contra la escalera, la T y la reducción quedan a unos 2 cm del aro.
+      Para medirlo se consideró que el brazo de la T más la reducción (0,67 + 0,45 m bajo el tablero) siguen siendo 450.
+    - draw_ladders: un cambio de ancho en línea más cerca de un accesorio que su brazo ponía la reducción dentro de la T.
+      Ahora los dos tramos se unen en uno del ancho menor y la reducción va al final del brazo.
+    - verificar_piezas_bandeja_v6 ahora también revisa las escaleras de acceso. Marca la T-450 de TS-CDM-01 por caja
+      envolvente: la caja de la T incluye el rincón vacío entre la derivación y el tramo. En el dibujo la T no toca el aro
+      (render revisado). Falso positivo conocido.
+    - Planta: 129 piezas (antes 148), 4 T, 11 curvas, 13 reducciones. Siguen pendientes 5 piezas sobre perforadas existentes
+      (CPS en 6621,78 / -1803,04 y J/12,2 TS-CDM-11) y 1 solape T/C90 en J/14,2.
+    - Cadena: caída máx 0,85 %, sin cambio de secciones, PE 95 Cu 113,2 m. Unifilar 0 líneas en símbolos. DWG ida y vuelta OK.

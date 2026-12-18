@@ -17,6 +17,7 @@ MOVABLE = sys.argv[2].split(",")
 OBST = [f for f in sys.argv[3].split(",") if f]
 ANNO = "291-E-ANNO-IDEN"
 GAP, CELL, NEAR = 0.3, 2.0, 10.0
+ANGLE, ROW, MIN_RISE = 45.0, 0.5, 0.75   # E-136: leader inclination (degrees), row pitch of the landings, least rise
 
 
 def hit(a, b, gap=GAP):
@@ -220,13 +221,17 @@ for g in groups:
     (ax, ay), (ex, ey) = g["pts"][0], g["pts"][-2]
     side0 = 1 if g["pts"][-1][0] >= ex else -1
     dy0, run0 = ey - ay, abs(ex - ax) or 1.2
+    # E-136 (user): every leader at the same inclination (ANGLE from the horizontal, to the right or to the left) and the
+    # landings on rows ROW apart, so the texts line up. The run follows from the rise: run = |dy| / tan(ANGLE).
     cands = []
-    for k in range(0, 30):
-        for run in (run0, run0 + 2.0, run0 + 4.0, run0 + 7.0, run0 + 10.0):
+    row0 = round(ay / ROW)
+    for j in range(1, 80):
+        for sign in (1, -1):
+            dy = (row0 + sign * j) * ROW - ay
+            if abs(dy) < MIN_RISE: continue
             for s_ in (side0, -side0):
-                for sign in (1, -1):
-                    cands.append((s_, math.copysign(abs(dy0) + 0.9 * k, sign * (dy0 or -1)), run))
-    cost = lambda c: abs(c[1] - dy0) + abs(c[2] - run0) + (3 if c[0] != side0 else 0)
+                cands.append((s_, dy, abs(dy) / math.tan(math.radians(ANGLE))))
+    cost = lambda c: abs(c[1]) + (1.0 if c[0] != side0 else 0)
     cands.sort(key=cost)
     best = None
     for level in (3, 2, 1.5, 1, 0):   # 1.5 (E-111): still off fills and lines, longer leaders that may cross
@@ -258,8 +263,8 @@ for g in groups:
         if best:
             break
     txt = g["texts"][0].dxf.text if g["texts"] else "?"
-    if best is None:
-        report.append((None, txt)); placed += g["boxes"]; continue
+    if best is None:   # no free place: the nearest one at the same angle all the same, reported
+        boxes, mv, newpts = place(g, *cands[0]); best = (None, boxes, mv, newpts, list(zip(newpts[:-1], newpts[1:])))
     level, boxes, (mx, my), newpts, lines = best
     report.append((level, txt))
     if any(math.dist(p, q) > 1e-6 for p, q in zip(newpts, g["pts"])) or len(newpts) != len(g["pts"]):

@@ -21,10 +21,10 @@ Se adopta la menor sección que lleva la corriente con los factores de correcci�
 | TS-CDM-05 | 240,4 | E | 277 | 150 | 95 | 95 | capacidad de conducción |
 | TS-CDM-06 | 120,2 | E | 170 | 70 | 35 | 35 | caída de tensión |
 | TS-CDM-07 | 240,4 | E | 277 | 150 | 95 | 95 | capacidad de conducción |
-| TS-CDM-08 | 240,4 | E | 316 | 185 | 95 | 95 | caída de tensión |
+| TS-CDM-08 | 240,4 | E | 277 | 150 | 95 | 95 | capacidad de conducción |
 | TS-CDM-09 | 360,6 | E | 429 | 300 | 150 | 150 | capacidad de conducción |
 | TS-CDM-10 | 360,6 | E | 429 | 300 | 150 | 150 | capacidad de conducción |
-| TS-CDM-11 | 52,2 | E | 109 | 35 | 16 | 25 | caída de tensión |
+| TS-CDM-11 | 52,2 | E | 133 | 50 | 25 | 25 | caída de tensión |
 
 # Resultados
 

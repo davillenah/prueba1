@@ -16,7 +16,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 16.37,
+   "largo_m": 25.96,
    "proteccion_a": 250
   },
   {
@@ -34,7 +34,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 11.56,
+   "largo_m": 12.17,
    "proteccion_a": 400
   },
   {
@@ -70,7 +70,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 15.95,
+   "largo_m": 18.47,
    "proteccion_a": 250
   },
   {
@@ -88,7 +88,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 26.06,
+   "largo_m": 18.52,
    "proteccion_a": 250
   },
   {
@@ -106,7 +106,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 28.07,
+   "largo_m": 30.589999999999996,
    "proteccion_a": 125
   },
   {
@@ -124,7 +124,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 6.61,
+   "largo_m": 5.09,
    "proteccion_a": 250
   },
   {
@@ -134,15 +134,15 @@
    "cable_catalogo": "185/95",
    "fase_instalada_mm2": 185.0,
    "neutro_instalado_mm2": 95.0,
-   "seccion_mm2": 185.0,
+   "seccion_mm2": 150.0,
    "neutro_mm2": 95.0,
    "pe_mm2": 95.0,
    "ib_a": 240.4,
-   "iz_a": 316.0,
+   "iz_a": 277.0,
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 38.49,
+   "largo_m": 26.68,
    "proteccion_a": 250
   },
   {
@@ -160,7 +160,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 6.69,
+   "largo_m": 6.56,
    "proteccion_a": 400
   },
   {
@@ -178,7 +178,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 8.25,
+   "largo_m": 9.92,
    "proteccion_a": 400
   },
   {
@@ -188,15 +188,15 @@
    "cable_catalogo": "50/25",
    "fase_instalada_mm2": 50.0,
    "neutro_instalado_mm2": 25.0,
-   "seccion_mm2": 35.0,
+   "seccion_mm2": 50.0,
    "neutro_mm2": 25.0,
-   "pe_mm2": 16,
+   "pe_mm2": 25.0,
    "ib_a": 52.2,
-   "iz_a": 109.0,
+   "iz_a": 133.0,
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 31.26,
+   "largo_m": 41.07,
    "proteccion_a": 63
   }
  ]

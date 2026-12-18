@@ -235,10 +235,11 @@ def build(bid):
                     L([(x, y), (x, 168)])
             L([(x, 170), (x, 168)])
             y = sym("lv_mcb", x, 168, {"poles": "4P" if r["fases"] == 3 else "2P", "curve_rating": f"C{r['in_a']}", "breaking_capacity": "6 kA"})
-            L([(x, y), (x, 100)])
+            L([(x, y), (x, 118.5)])   # E-140 (user): the conductor stops at the top port of the LBS ...
             if r["fases"] == 3:
                 sym("lv_three_phase_marker", x, 133.5, {})
-            sym("lv_switch_disconnector", x, 118.5, {"rated_current": f"{r['lbs_a']} A {r['lbs_polos']}P"})   # LBS at every unit (E-105)
+            ys = sym("lv_switch_disconnector", x, 118.5, {"rated_current": f"{r['lbs_a']} A {r['lbs_polos']}P"})   # LBS at every unit (E-105)
+            L([(x, ys), (x, 100)])   # ... and starts again at its bottom port: no white line inside the symbol
             box(x - 15, 102, x + 3.5, 119.5)
             sym("lv_cable_arrow_out", x, 100, {})   # E-122: designation only in the table
         rowsT = [("DESIGNACIÓN", lambda r, f, v: r["circuito"], 4),

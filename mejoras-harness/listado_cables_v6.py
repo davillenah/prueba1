@@ -101,6 +101,16 @@ data = [[k[0], k[1], round(v, 1), round(v * 1.10, 1)] for k, v in sorted(q.items
 sheet(ws, ["Cable [mm²]", "Material / aislación", "Largo calculado [m]", "Largo a proveer +10 % [m]"], data, [16, 22, 18, 22])
 ws.append([]); ws.append(["Largos de cálculo: recorrido por bandeja + 2 m por extremo (W0) o + reserva de conexión (circuitos). El +10 % es reserva de compra."])
 
+# 4. tray parts (E-135): from canalizaciones_v6, codes of the drawing harness
+_bm = json.load(open(PR + "/03_datos/bandejas-materiales-v6.json", encoding="utf-8"))
+ws = wb.create_sheet("Bandejas")
+data = [[r["codigo"], r["descripcion"], r["unidad"], r["cantidad"], r.get("tramos_3m", "")] for r in _bm["piezas"]]
+sheet(ws, ["Código", "Pieza", "Unidad", "Cantidad", "Tramos de 3 m"], data, [26, 40, 8, 10, 14])
+ws.append([]); ws.append([_bm["nota"]])
+if _bm.get("solapes"):
+    ws.append([]); ws.append(["Solapes de piezas (plano, desde, hasta, ancho mm, falta m)"])
+    for x in _bm["solapes"]: ws.append([x["plano"], f"{x['desde'][0]:.2f}, {x['desde'][1]:.2f}", f"{x['hasta'][0]:.2f}, {x['hasta'][1]:.2f}", x["ancho_mm"], x["falta_m"]])
+
 ws = wb.create_sheet("Notas")
 for t in ["Listado de cables - HVAC CDM Logística (tableros TS-CDM-01 a 11).",
           "Cálculo: 291-lv-module, AEA 90364-7-771, ambiente 40 °C; secciones verificadas con bandeja escalera (fila 5 de 771.16.IV).",

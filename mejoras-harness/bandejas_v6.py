@@ -66,13 +66,13 @@ def size(lanes):
     ala, h = next(a for a in ALAS if a[1] >= max(max(l["cables"]) for l in lanes))   # the inner height holds the thickest cable
     area = sum(math.pi * d * d / 4 for l in lanes for d in l["cables"])
     w = next(w for w in WIDTHS if w >= need and 100 * area / (w * h) <= limit)
-    return {"tipo": "escalera Samet Smarttray", "codigo": f"TRES-{w}-{ala}", "ancho_mm": w, "alto_mm": ala, "alto_util_mm": h,
+    return {"tipo": "escalera", "codigo": f"BN-ESC-{w}x{ala}", "ancho_mm": w, "alto_mm": ala, "alto_util_mm": h,
             "consultar_disponibilidad": w not in STOCK,
             "ancho_necesario_mm": round(need), "ocupacion_pct": round(100 * area / (w * h), 1), "limite_pct": limit,
             "carriles": [{"recorrido": l["recorrido"], "cables": len(l["cables"]), "ancho_mm": round(sum(l["cables"])), "detalle": l["detalle"]} for l in lanes]}
 
 
-out = {"nota": "Bandeja escalera Samet Smarttray TRES (E-114; alto = ala, ocupación sobre el alto útil). Ancho de bandejas (E-113): un carril por recorrido, cables en una capa, carriles separados más de dos diámetros "
+out = {"nota": "Bandeja escalera (E-114; alto = ala, ocupación sobre el alto útil). Ancho de bandejas (E-113): un carril por recorrido, cables en una capa, carriles separados más de dos diámetros "
                "(AEA 771.16.IV, sin factor de agrupamiento entre carriles); ocupación = área de cables / (ancho x alto), límite del proyecto. "
                "Diámetros: 03_datos/cables-diametros-prysmian.json (Prysmian Sintenax Valio). Script mejoras-harness/bandejas_v6.py.",
        "tramos": [], "montantes": [], "bandejas_ui": []}
@@ -81,11 +81,14 @@ for t in can["red_bandejas"]:
     out["tramos"].append({"id": t["id"], "desde": t["desde"], "hasta": t["hasta"], "largo_m": t["largo_m"], **size(lanes)})
 for s in can["subidas_terraza"]:
     out["montantes"].append({"tablero": s["tablero"], "montante": s["montante_termomecanico"], **size([lane("UE", s["tablero"])])})
+out["terraza"] = []   # E-138: terrace trunks shared by several boards, one lane per board
+for bids in can.get("terraza_compartida", []):
+    out["terraza"].append({"tableros": bids, **size([lane("UE", b) for b in bids])})
 for bid in can["bandejas_y_bajadas_ui"]:
     out["bandejas_ui"].append({"tablero": bid, **size([lane("UI", bid, "interior")])})
 json.dump(out, open(DAT + "bandejas-v6.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 from collections import Counter
-for k in ("tramos", "montantes", "bandejas_ui"):
+for k in [k_ for k_ in ("tramos", "montantes", "bandejas_ui", "terraza") if out[k_]]:
     print(k, Counter(x["codigo"] + ("*" if x["consultar_disponibilidad"] else "") for x in out[k]), "ocupación máx", max(x["ocupacion_pct"] for x in out[k]), "%")
 for t in out["tramos"]:
     if len(t["carriles"]) > 1: print(" ", t["id"], t["largo_m"], "m", f"{t['ancho_mm']}x{t['alto_mm']}", t["ancho_necesario_mm"], "mm", t["ocupacion_pct"], "%", [c["recorrido"] for c in t["carriles"]])

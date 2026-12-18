@@ -51,3 +51,13 @@ Definir las bandejas (puntos 1 a 6) y recién entonces calcular con el harness d
 Proyecto consistente: cálculos (UE Al PVC 3x25/16, UI Cu PVC 3x4/2x4, mínimo 4 mm², W0 Al XLPE), bandejas escalera mín. 300 (terraza con tapa), plug-in con código de blindobarra del cliente en planos y unifilares, listado de cables 06_listados/listado-de-cables.xlsx. Mejoras pendientes del harness: resumen al final de errores-encontrados.log (E-115 a E-128).
 E-129: tableros repartidos en 9 blindobarras del cliente, ninguna pasa 400 A con la carga HVAC (03_datos/blindobarras-cliente.json, mejoras-harness/asignacion_blindobarras_v6.py, se corre antes de canalizaciones_v6).
 E-130: rótulos de los 6 planos de planta como MULTILEADER con el estilo del ejemplo del usuario (Planta Electrica.dwg, capa Multileader_ejemplo); mejoras-harness/multileader_v6.py corre al final.
+E-134: montantes eléctricas pegadas a las montantes termomecánicas reales (leídas del plano TM, bloque Montante_Perforada_300; 03_datos/montantes-tm.json).
+E-135: bandejas dibujadas con el módulo de bandejas del harness de dibujo (piezas, tapas en terraza); piezas en 03_datos/bandejas-materiales-v6.json y hoja "Bandejas" del listado.
+E-136: multileaders todos a 45° y alineados en filas de 0,5 m.
+E-137: bandejas con bloques de piezas reales (curva, T, cruz, reducción, tapas) en 03_datos/bloques-bandeja, nombres propios, sin fabricante; 26 solapes listados para optimizar el recorrido.
+E-138: recorrido sin choques entre piezas (troncal compartida TS-04+TS-08 en terraza 600x65, ramales por columna separados para que entren las T, router evita desvíos cortos); 1 roce de 7 cm en TS-CDM-01.
+E-139: terraza con un tramo recto bajo cada fila de unidades (6 T, 11 curvas, 0 reducciones, 78 piezas); unifilares 09-11 pendientes porque el DXF 09 estaba abierto.
+E-140: reglas nuevas del usuario. Escalera nunca sobre bandeja perforada existente (al costado, unión por fuera de las filas, solucion-2.png). Unifilar: línea cortada en los bornes del símbolo. Planta pendiente.
+E-140 (18/12): terraza sin choques ni cruces (patrón solucion-2.png); planta 34->6 piezas sobre perforadas existentes, quedan J/14,2 y J/12,2 + roce TS-01; unifilares corregidos.
+E-141: rectos cortados se recortan (vista del harness, views.cut), nunca se escalan; todas las piezas dibujadas desde las vistas del harness.
+E-142: TS-CDM-01 y TS-CDM-09 con una sola recta compartida + T (troncal UI sobre la línea de la montante); escaleras de acceso como obstáculo.
