@@ -4,7 +4,7 @@ Parte de 02_planos/XREF_Master.dxf (láminas A0-01-PLANTA y A0-02-TERRAZA) y lo 
   - las 9 XREF (bases de arquitectura y capas eléctricas) se insertan como bloques normales, igual que "Unir/Bind" de CAD:
     capas renombradas <XREF>$0$<capa>; el estado de cada capa en el maestro (encendida, inutilizada, bloqueada, color) se pasa
     a la capa nueva y se borran las capas dependientes "XREF|capa";
-  - E-152: sin unifilares (se entregan aparte, un DWG por documento); el rótulo A0 lleva el número E-PL-001.
+  - E-155: sin unifilares (se entregan aparte, un DWG por documento); el rótulo A0 lleva el número E-PL-001.
 Al final no queda ninguna definición de XREF. Los archivos de 02_planos no se modifican.
 Uso: python unificar_planos.py <carpeta del proyecto> <salida.dxf>
 """
@@ -40,7 +40,7 @@ for lay in list(doc.layers):
 for nm in removed:
     doc.layers.remove(nm)
 
-# ---- 2. E-152: los unifilares NO van en este archivo (pedido del usuario: un DWG por documento, ver generar_entregables.sh).
+# ---- 2. E-155: los unifilares NO van en este archivo (pedido del usuario: un DWG por documento, ver generar_entregables.sh).
 #      Número de plano del rótulo de las láminas A0: el maestro trae el de ejemplo; en el entregable va el del documento.
 for lay in [l for l in doc.layouts if l.name != "Model"]:
     for t in lay.query("TEXT"):

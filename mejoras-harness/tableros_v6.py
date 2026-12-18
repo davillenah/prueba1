@@ -75,7 +75,7 @@ for e in list(m): m.delete_entity(e)
 for b in out:
     x, y = b["x_m"], b["y_m"]; w, h = b["size_m"]
     m.add_lwpolyline([(x + w/2, y + h/2), (x - w/2, y + h/2), (x - w/2, y - h/2), (x + w/2, y - h/2)], close=True, dxfattribs={"layer": "291-E-POWR-PANL-N"})
-    m.add_line((x - w/2, y - h/2), (x + w/2, y + h/2), dxfattribs={"layer": "291-E-POWR-PANL-N"})   # E-153: diagonal (dos triángulos)
+    m.add_line((x - w/2, y - h/2), (x + w/2, y + h/2), dxfattribs={"layer": "291-E-POWR-PANL-N"})   # E-156: diagonal (dos triángulos)
     tw = len(b["id"]) * 0.4 * 0.62 + 0.2; ex, ey = x + w/2 + 1.0, y + 0.9   # name on a leader, movable by declutter_xref.py (E-108)
     m.add_lwpolyline([(x + w/2, y), (ex, ey), (ex + tw, ey)], dxfattribs={"layer": "291-E-ANNO-IDEN"})
     m.add_text(b["id"], height=0.4, dxfattribs={"layer": "291-E-ANNO-IDEN", "style": "ARIAL", "insert": (ex + 0.1, ey + 0.08)})

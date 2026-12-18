@@ -1,5 +1,5 @@
 #!/bin/sh
-# E-152: entregables DWG desde los DXF editables de 02_planos (se trabaja en DXF; al cliente va DWG sin XREF).
+# E-155: entregables DWG desde los DXF editables de 02_planos (se trabaja en DXF; al cliente va DWG sin XREF).
 #   - 1 plano eléctrico (planta + terraza, láminas A0) con las XREF unidas: E-PL-001
 #   - 1 DWG por diagrama unifilar: E-DU-001 (TS-CDM-01) .. E-DU-011 (TS-CDM-11)
 # Uso: sh mejoras-harness/generar_entregables.sh   (desde la carpeta del proyecto)

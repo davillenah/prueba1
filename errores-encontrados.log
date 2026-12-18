@@ -1783,10 +1783,10 @@ Para mejorar el harness:
   Script: 07_memorias/_fuentes/quitar_cantidades_cotizacion.ps1. Respaldo: 99_archivo/respaldos/antes-de-E152-sin-cantidades/.
   Nota: el pliego (08_pliego) no lleva cantidades de bandejas ni cables; remite al listado de cables y a la planilla. Sin commit.
 
-[2026-12-18] E-152 | MULTILEADER sin la regla de 30° y entregables: 1 DWG de planos + 1 DWG por unifilar (pedido del usuario)
+[2026-12-18] E-155 | MULTILEADER sin la regla de 30° y entregables: 1 DWG de planos + 1 DWG por unifilar (pedido del usuario)
   Pedido: "ignora la regla de los 30 grados en los Mleader, optimízalos que se vean bien" y "saca los unifilares del documento
   entregable; los unifilares se deben entregar como un (1) .dwg por cada documento, y nosotros debemos trabajar en .dxf en entorno
-  editable". (Número E-152: E-150 y E-151 los usó otra sesión en paralelo, pliego 08_pliego y cotización.)
+  editable". (Número E-155: E-150 y E-151 los usó otra sesión en paralelo, pliego 08_pliego y cotización.)
   1) Rótulos: nuevo mejoras-harness/mleader_optimizar_v6.py <planos> planta|terraza (paso final de la cadena, después de
      multileader_v6; deja sin efecto la columna a 30° de declutter_xref E-136/E-144). Trabaja sobre los MULTILEADER existentes:
      para cada uno prueba 16 direcciones (sin horizontal ni vertical) y distancias de 0,8 a 12 m, texto del lado contrario al punto.
@@ -1833,3 +1833,23 @@ Para mejorar el harness:
   E-154 (ajuste): la otra sesión renumeró los unifilares a E-DU-001 (TS-CDM-01) .. E-DU-011 (TS-CDM-11). El árbol 4.1 y 4.13.1
   siguen esa numeración; se quitó del árbol la entrada del cliente E-DU-001_TS-HVAC_Sistema_Climatizacion (dwg y pdf), que
   duplicaba el código E-DU-001 y era el unifilar genérico que reemplazan los once documentos. 96 páginas; pág. 23 revisada.
+
+[2026-12-18] E-156 | Referencias de las láminas A0, símbolo de tablero con diagonal y numeración E-DU desde 001 (pedido del usuario)
+  1) Referencias y notas de A0-01-PLANTA y A0-02-TERRAZA (XREF_Master.dxf, capa X-LAYOUT-TEXTO): seguían con "Bandeja portacables
+     perforada 150x50 mm (NPT +2,95)", "Caño a unidad exterior (recorrido en revisión)", "Recorridos provisorios: falta definir
+     montante", "Tableros ... a la intemperie" (no hay tableros en terraza), sin plug-in ni límites de sistema. Se borró lo de esa
+     capa y se redibujó con mejoras-harness/leyenda_layouts_v6.py: planta 8 referencias (bandeja escalera BE bajo plataforma +4,20,
+     caño a UI, punto de alimentación UI con LBS, tablero sobre plataforma +4,65, montante, blindobarra +9,00 con plug-in seccionable
+     con fusibles NH, límite de sistema, base) y 8 notas (alturas +4,50/+4,20/+4,65/+7,06/+9,00, W0, unifilares E-DU-001..011 y
+     E-LC-001); terraza 6 referencias (bandeja escalera con tapa +7,06, llegada de montante, derivación a LBS, UE con LBS por módulo,
+     límite de sistema, base) y 6 notas. Buscado en todos los DXF de planos: no queda otro texto con 150x50 / +2,95 / +2,60
+     (los "Montante_Perforada" son bloques de la base TM).
+  2) Tablero: el símbolo era solo el rectángulo; se agrega la diagonal de esquina a esquina (dos triángulos) en los 11 tableros de
+     PTA-TABLEROS.dxf (LINE en 291-E-POWR-PANL-N), en tableros_v6.py (para regenerar) y en la referencia de la lámina.
+  3) Unifilares: E-DU es serie propia, distinta de E-PL: TS-CDM-01 = E-DU-001 .. TS-CDM-11 = E-DU-011 (E-155 había empezado en 002).
+     Cambiado en unifilar_compacto_v6.py (rótulo) y generar_entregables.sh (nombre de archivo); unifilares regenerados; los 11 DWG
+     E-DU-002..012 de entregable borrados y generados de nuevo.
+  Verificado (DWG -> DXF): 12 entregables sin XREF, número de plano correcto en cada uno, ningún texto viejo en las láminas;
+  referencias y tablero revisados en imagen. DWG exportados: PTA-TABLEROS, XREF_Master, UNIFILAR-TS-CDM-01..11.
+  08_pliego: la otra sesión (E-154) ya lista E-DU-001..011, uno por tablero; coincide.
+  Respaldo: 99_archivo/respaldos/antes-de-E156-leyendas-tablero-numeracion-DU/. Sin commit.

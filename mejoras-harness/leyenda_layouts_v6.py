@@ -1,4 +1,4 @@
-"""E-153: referencias y notas de las láminas A0 de XREF_Master.dxf, con los datos vigentes (E-144/E-147/E-152).
+"""E-156: referencias y notas de las láminas A0 de XREF_Master.dxf, con los datos vigentes (E-144/E-147/E-155).
 
 La leyenda vieja (capa X-LAYOUT-TEXTO) decía "Bandeja portacables perforada 150x50 mm (NPT +2,95)", caño a unidad exterior
 "en revisión", recorridos de terraza provisorios, etc. Se borra todo lo de esa capa en cada lámina y se redibuja: símbolos con
