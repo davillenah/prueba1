@@ -4,8 +4,7 @@ Parte de 02_planos/XREF_Master.dxf (láminas A0-01-PLANTA y A0-02-TERRAZA) y lo 
   - las 9 XREF (bases de arquitectura y capas eléctricas) se insertan como bloques normales, igual que "Unir/Bind" de CAD:
     capas renombradas <XREF>$0$<capa>; el estado de cada capa en el maestro (encendida, inutilizada, bloqueada, color) se pasa
     a la capa nueva y se borran las capas dependientes "XREF|capa";
-  - los 11 unifilares (dibujados en mm) entran como bloques a escala 0,001 en el espacio modelo (en m), en una fila debajo
-    de la planta, y sus 14 láminas A3 se copian con las ventanas corregidas (centro y altura de vista).
+  - E-152: sin unifilares (se entregan aparte, un DWG por documento); el rótulo A0 lleva el número E-PL-001.
 Al final no queda ninguna definición de XREF. Los archivos de 02_planos no se modifican.
 Uso: python unificar_planos.py <carpeta del proyecto> <salida.dxf>
 """
@@ -15,7 +14,7 @@ from ezdxf import xref
 
 PR, OUT = sys.argv[1], sys.argv[2]
 D = PR + "/02_planos/"
-U_X0, U_Y0, U_DX, MM = 0.0, -300.0, 1.2, 0.001   # unifilares: fila en y = -300 m, 1,2 m entre tableros, mm -> m
+PLAN_NO = "107-XXXX-SOXXXXXX-E-PL-001-HVAC_Instalacion_Electrica"   # código del árbol 4.1 del pliego (a confirmar)
 
 doc = ezdxf.readfile(D + "XREF_Master.dxf")
 to_dxf = lambda p: ezdxf.readfile(os.path.join(D, os.path.splitext(os.path.basename(p))[0] + ".dxf"))
@@ -41,27 +40,11 @@ for lay in list(doc.layers):
 for nm in removed:
     doc.layers.remove(nm)
 
-# ---- 2. unifilares: bloque a escala 0,001 + sus láminas A3
-for k in range(1, 12):
-    tag = f"UNIFILAR-TS-CDM-{k:02d}"
-    x0 = U_X0 + (k - 1) * U_DX
-    xref.attach(doc, block_name=tag, filename=D + tag + ".dwg", insert=(x0, U_Y0), scale=MM)
-    xref.embed(doc.blocks.get(tag), load_fn=to_dxf, conflict_policy=xref.ConflictPolicy.KEEP)
-    src = ezdxf.readfile(D + tag + ".dxf")
-    for lay in [l for l in src.layouts if l.name != "Model"]:
-        new_name = f"{tag}-{lay.name}"
-        src.layouts.rename(lay.name, new_name)
-        before = set(doc.layouts.names())
-        xref.load_paperspace(src.layouts.get(new_name), doc, conflict_policy=xref.ConflictPolicy.KEEP)
-        added = [n for n in doc.layouts.names() if n not in before]
-        assert len(added) == 1, added
-        tl = doc.layouts.get(added[0])
-        if tl.name != new_name: doc.layouts.rename(tl.name, new_name)
-        for vp in tl.query("VIEWPORT"):
-            if vp.dxf.id == 1: continue
-            c = vp.dxf.view_center_point
-            vp.dxf.view_center_point = (x0 + c[0] * MM, U_Y0 + c[1] * MM)
-            vp.dxf.view_height = vp.dxf.view_height * MM
+# ---- 2. E-152: los unifilares NO van en este archivo (pedido del usuario: un DWG por documento, ver generar_entregables.sh).
+#      Número de plano del rótulo de las láminas A0: el maestro trae el de ejemplo; en el entregable va el del documento.
+for lay in [l for l in doc.layouts if l.name != "Model"]:
+    for t in lay.query("TEXT"):
+        if "SOXXXXXX-E-DU-001" in t.dxf.text: t.dxf.text = PLAN_NO
 
 # ---- 3. sin XREF: borrar definiciones de XREF que hayan quedado (anidadas sin insertar)
 left = [b.name for b in doc.blocks if b.block and b.block.is_xref]

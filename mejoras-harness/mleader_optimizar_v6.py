@@ -116,36 +116,46 @@ REG = [min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25]
 # ---------------- obstacles
 texts, soft, elec, base = Grid(), Grid(), Grid(), Grid()
 mine = {id(l["e"]) for l in labels}
-def add_file(doc, dx, dy, is_base):
+# layers not shown in the XREF master (off or frozen there, or in their own file) are no obstacle
+XR = {"BASE-PLANTA": "XR_PLANTA", "BASE-TECHO": "XR_TECHO", "PTA-TABLEROS": "XR_TABLEROS", "PTA-BLINDOBARRA": "XR_BLINDOBARRA",
+      "PTA-BANDEJAS": "XR_BANDEJAS", "PTA-CANALIZACIONES": "XR_CANALIZACIONES", "PTA-TERRAZA": "XR_TERRAZA",
+      "PTA-SISTEMAS-TM": "XR_SISTEMAS_TM", "PTA-SISTEMAS-TM-TERRAZA": "XR_SISTEMAS_TM_TERRAZA"}
+_m = ezdxf.readfile(f"{P}/XREF_Master.dxf")
+HIDDEN = collections.defaultdict(set)
+for lay in _m.layers:
+    n = lay.dxf.name
+    if "|" in n and (lay.dxf.color < 0 or lay.dxf.flags & 1): HIDDEN[n.split("|")[0]].add(n.split("|", 1)[1].upper())
+def add_file(doc, dx, dy, is_base, name=""):
+    hidden = HIDDEN[XR.get(name, "")] | {l.dxf.name.upper() for l in doc.layers if l.dxf.color < 0 or l.dxf.flags & 1}
     for e in doc.modelspace():
         t = e.dxftype()
-        if id(e) in mine: continue
+        if id(e) in mine or e.dxf.layer.upper() in hidden: continue
         if t in ("TEXT", "MTEXT", "MULTILEADER"):
             b = ebox(e, dx, dy)
-            if b and hit(b, REG): texts.add(b, b)
+            if b and hit(b, REG, 0.01): texts.add(b, b)
         elif t in ("HATCH", "CIRCLE", "ARC") or (t == "INSERT" and not is_base):
             b = ebox(e, dx, dy)
-            if not b or not hit(b, REG): continue
+            if not b or not hit(b, REG, 0.01): continue
             if t == "HATCH" and is_base: continue
             if t == "INSERT" and math.hypot(b[2] - b[0], b[3] - b[1]) > 6.0:   # tray pieces and big blocks: their lines
                 for v in explode(e):
                     for s in segs_of(v, dx, dy):
-                        if hit(sbox(s), REG): elec.add(s, sbox(s))
+                        if hit(sbox(s), REG, 0.01): elec.add(s, sbox(s))
             else:
                 soft.add(b, b)
         elif t == "INSERT":   # base blocks
             b = ebox(e, dx, dy)
-            if not b or not hit(b, REG): continue
+            if not b or not hit(b, REG, 0.01): continue
             if math.hypot(b[2] - b[0], b[3] - b[1]) < 6.0: soft.add(b, b)
             else:
                 for v in explode(e):
                     for s in segs_of(v, dx, dy):
-                        if hit(sbox(s), REG): base.add(s, sbox(s))
+                        if hit(sbox(s), REG, 0.01): base.add(s, sbox(s))
         else:
             for s in segs_of(e, dx, dy):
-                if hit(sbox(s), REG): (base if is_base else elec).add(s, sbox(s))
-for name, dx, dy in OBS: add_file(ezdxf.readfile(f"{P}/{name}.dxf"), dx, dy, name.startswith("BASE-"))
-for d in docs.values(): add_file(d, 0, 0, False)
+                if hit(sbox(s), REG, 0.01): (base if is_base else elec).add(s, sbox(s))
+for name, dx, dy in OBS: add_file(ezdxf.readfile(f"{P}/{name}.dxf"), dx, dy, name.startswith("BASE-"), name)
+for f, d in docs.items(): add_file(d, 0, 0, False, f)
 print(FRAME, "rótulos", len(labels))
 
 
@@ -156,7 +166,7 @@ def geom(l, a, r):
     return L, s, box, [(tuple(T), tuple(L)), (tuple(L), (L.x + s * DOGLEG, L.y))]
 
 
-def count_lines(grid, b, pad=0.04):
+def count_lines(grid, b, pad=0.15):   # 0.15: the system outlines are drawn 0.15 wide
     bb = [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad]
     return sum(1 for p, q in grid.near(bb) if seg_box(p, q, bb))
 

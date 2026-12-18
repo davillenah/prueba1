@@ -1757,3 +1757,59 @@ Para mejorar el harness:
   Pendientes para el usuario: 4.6.1 dice RXYQ24TY1 y el proyecto RXYQ24THY1 (texto HVAC, no se tocó); el árbol 4.1 trae
   E-PL-001-HVAC_Instalacion_Electrica y el entregable se llama E-PL-001_HVAC_CDM_Planos_Electricos (no se tocó); la leyenda del
   A0-01 sigue con "perforada 150x50 NPT +2,95" (E-147); 03_Pliego no se tocó.
+
+[2026-12-18] E-151 | Planilla de cotización: sección 6 original eliminada, numeración correlativa, tableros como listado (pedido del usuario)
+  Cierra el pendiente (1) de E-145: la sección 6 original (bandeja perforada, cables Cu subterráneos LS0H, RS19, Cu desnudo de
+  otra obra; filas 78-99) se borró con Excel. Secciones renumeradas: CDM-01..CDM-11 -> 6..16 (título "SISTEMA CDM-xx" sin cambio);
+  GENERALES 7 -> 17, ITEM OMISOS 8 -> 18, ITEM SIN SUMAR 9 -> 19. Fórmula de ítem vuelve a la original =$D$h&"."&$C (sin RIGHT de
+  E-148) y formato de la columna D copiado de D15/D16 (sin "reducir hasta ajustar").
+  Ítem tablero de cada sistema: la lista de componentes pasa a un renglón por componente dentro de la misma celda ("- MCCB ...");
+  corregido el plural "2 diferencial" -> "2 diferenciales". Alto de fila ajustado.
+  Control: comparación celda a celda con el respaldo (desplazamiento de 22 filas): solo cambian columna D (310 celdas: números
+  de sección y fórmulas de ítem) y las 11 descripciones de tablero; 0 errores de fórmula; totales U419/U420 = SUM(Q16:Q409) y
+  SUM(S16:S409) (siguen sin sumar la sección "ITEM SIN SUMAR"); área de impresión A1:Z426. Vista revisada en imagen.
+  Script: 07_memorias/_fuentes/renumerar_cotizacion.ps1. Respaldo: 99_archivo/respaldos/antes-de-E151-cotizacion-renumerada/.
+  Nota: agregar_segmentos.ps1 (E-145/E-148) espera la sección 6 original; para regenerar, partir del respaldo y correr después
+  renumerar_cotizacion.ps1. Sin commit.
+
+[2026-12-18] E-152 | Planilla de cotización: sin cantidades salvo las que dependen de las unidades HVAC (pedido del usuario)
+  Usuario: "no pongas cantidades en lo que sea, bandejas, ni cables, solo deja las cantidades que dependen de las unidades hvac,
+  por ejemplo, los LBS". En las secciones 6-16 (SISTEMA CDM-01..11) queda la cantidad solo en los 22 ítems de seccionadores LBS a
+  pie de máquina (115 un = 69 módulos exteriores + 46 unidades interiores). Borradas 274 cantidades: plug-in, tablero, cables,
+  PE, terminales, piezas de bandeja y tapas, montantes, subidas, Cu desnudo, soportes, caño RS32, relevamiento, selectividad y
+  ensayos. 175 observaciones con metros o cómputo ("Largo calculado...", "m netos", "bajadas", "Cómputo de los planos de bandejas")
+  -> "Cómputo a cargo del oferente según planos" (se conserva "; incluye tramo compartido con TS-CDM-xx").
+  Control: contra el respaldo solo cambian columnas O (274) y U (175), filas 79-394; secciones 1-5 y 17-19 intactas.
+  Script: 07_memorias/_fuentes/quitar_cantidades_cotizacion.ps1. Respaldo: 99_archivo/respaldos/antes-de-E152-sin-cantidades/.
+  Nota: el pliego (08_pliego) no lleva cantidades de bandejas ni cables; remite al listado de cables y a la planilla. Sin commit.
+
+[2026-12-18] E-152 | MULTILEADER sin la regla de 30° y entregables: 1 DWG de planos + 1 DWG por unifilar (pedido del usuario)
+  Pedido: "ignora la regla de los 30 grados en los Mleader, optimízalos que se vean bien" y "saca los unifilares del documento
+  entregable; los unifilares se deben entregar como un (1) .dwg por cada documento, y nosotros debemos trabajar en .dxf en entorno
+  editable". (Número E-152: E-150 y E-151 los usó otra sesión en paralelo, pliego 08_pliego y cotización.)
+  1) Rótulos: nuevo mejoras-harness/mleader_optimizar_v6.py <planos> planta|terraza (paso final de la cadena, después de
+     multileader_v6; deja sin efecto la columna a 30° de declutter_xref E-136/E-144). Trabaja sobre los MULTILEADER existentes:
+     para cada uno prueba 16 direcciones (sin horizontal ni vertical) y distancias de 0,8 a 12 m, texto del lado contrario al punto.
+     Prohibido: texto sobre otro texto, línea de referencia a través de un texto. Penalidad: texto sobre líneas eléctricas o
+     recuadros de sistema (60 por línea), sobre unidades/rellenos/piezas (40), sobre líneas de la base (15), cruce de líneas de
+     referencia (60); más el largo y el apartamiento de 45°. Primero las zonas más cargadas y dos pasadas de mejora.
+     Obstáculos: los archivos del mismo marco del maestro; las capas apagadas o inutilizadas en XREF_Master no cuentan.
+     Errores propios corregidos en el camino (antes de aplicar): el tamaño del MTEXT que da ezdxf parte las líneas (0,6 m en vez de
+     ~2,5 m): se mide con el texto (0,113 m por carácter, 0,25 m entre líneas, calibrado en el plano); y las líneas horizontales y
+     verticales se descartaban como obstáculo (caja de ancho 0 en el filtro de región).
+     Resultado: planta 131 rótulos: 127 libres, 2 con algún choque, 2 sin lugar libre; terraza 56 libres. Línea de referencia media
+     1,8 m (planta) y 1,3 m (terraza); antes hasta 20-30 m en columnas. Revisado en imagen (planta: TS-CDM-01/04/06/08; terraza).
+     Archivos: PTA-TABLEROS, PTA-BANDEJAS, PTA-CANALIZACIONES, PTA-SISTEMAS-TM, PTA-TERRAZA, PTA-SISTEMAS-TM-TERRAZA (.dxf y .dwg).
+  2) Entregables (02_planos/entregable, generados con mejoras-harness/generar_entregables.sh desde los DXF):
+     - 107-XXXX-SOXXXXXX-E-PL-001-HVAC_Instalacion_Electrica.dwg: planta y terraza (A0), XREF unidas, SIN unifilares; nombre y
+       número de plano del árbol 4.1 del pliego (el rótulo del maestro traía el de ejemplo E-DU-001; se cambia solo en el entregable).
+       Reemplaza a 107-...-E-PL-001_HVAC_CDM_Planos_Electricos.dwg (E-149), borrado (respaldado).
+     - 11 DWG de unifilares: 107-XXXX-SOXXXXXX-E-DU-002-TS-CDM-01_Diagrama_Unifilar.dwg .. E-DU-012-TS-CDM-11 (E-DU-001 queda para
+       el plano del sistema HVAC). unifilar_compacto_v6.py pone ese número en el rótulo de cada unifilar (antes todos decían
+       XXXX-107-SOXXXXXX-E-DU-001-HVAC_Sistema_A7_C9). Unifilares regenerados: solo cambia ese texto; 0 textos encimados.
+     Verificado (DWG -> DXF): 0 XREF en los 12 archivos, láminas y número de plano correctos.
+     Se trabaja en los DXF de 02_planos (editables); los DWG de entregable se regeneran con generar_entregables.sh.
+  PENDIENTE para el usuario / la otra sesión: el árbol 4.1 de 08_pliego lista los unifilares como un solo documento
+  "E-DU-002-TS-CDM-01_a_TS-CDM-11"; con un DWG por documento debería listar E-DU-002 a E-DU-012 (08_pliego no se tocó).
+  Leyenda del A0-01 sigue con "perforada 150x50 NPT +2,95" (E-147). Códigos a confirmar.
+  Respaldo: 99_archivo/respaldos/antes-de-E152-mleaders-y-entregables/. Sin commit.

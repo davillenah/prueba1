@@ -113,6 +113,11 @@ def build(bid):
     imp.import_block(FORD_BLOCK)
     imp.import_tables("*")
     imp.finalize()
+    # E-152: each single-line diagram is a document of its own (one DWG each): E-DU-002 (TS-CDM-01) .. E-DU-012 (TS-CDM-11);
+    # E-DU-001 is the HVAC system drawing. The client title block brings the fixed sample number: replaced in this file's copy.
+    for e in d.blocks.get(FORD_BLOCK).query("TEXT"):
+        if "SOXXXXXX-E-DU-" in e.dxf.text:
+            e.dxf.text = f"107-XXXX-SOXXXXXX-E-DU-{int(bid[-2:]) + 1:03d}-{bid}"
     for st in d.styles:
         if st.dxf.name.upper() == "STANDARD":
             st.dxf.font = "arial.ttf"
