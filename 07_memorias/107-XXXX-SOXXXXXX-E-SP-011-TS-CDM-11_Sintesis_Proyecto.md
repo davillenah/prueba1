@@ -53,7 +53,7 @@ La siguiente tabla resume las características eléctricas y constructivas princ
 | Longitud de acometida | 37,8 m |
 | Método de instalación de acometida | Método E: bandeja escalera, un solo circuito en su carril (sin agrupamiento), temperatura ambiente 40 °C |
 | Corriente máxima de cortocircuito en barras | 6 kA (adoptado, sin dato del suministro; a confirmar) |
-| Corriente mínima de cortocircuito en barras | 1,37 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
+| Corriente mínima de cortocircuito en barras | 1,46 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
 | Caída de tensión acumulada en barras | 0,74 % (desde el plug-in de la blindobarra) |
 | Sistema de barras | Barras de potencia (BdP) In 63 A, 3F+N+PE, IEC 61439-2; Icw a declarar por el fabricante (≥ cortocircuito en barras) |
 | Cantidad de circuitos salientes | 5 |
@@ -66,11 +66,11 @@ La caída de tensión indicada corresponde al valor acumulado desde el origen de
 
 | **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Datos Eléctricos** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| 11-W01 | UE-23a – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID01 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 21,5 m | **1,10** |
-| 11-W02 | UE-23b – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID02 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 20,1 m | **1,08** |
-| 11-W03 | UE-23c – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID03 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 18,8 m | **1,06** |
-| 11-W04 | UI-45 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con 11-W05) | 220 V; monofásico F+N (fase R); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 8,8 m | **1,00** |
-| 11-W05 | UI-46 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con 11-W04) | 220 V; monofásico F+N (fase S); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 6,7 m | **0,94** |
+| C01 | UE-23a – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID01 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 21,5 m | **1,10** |
+| C02 | UE-23b – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID02 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 20,1 m | **1,08** |
+| C03 | UE-23c – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID03 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 18,8 m | **1,06** |
+| C04 | UI-45 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con C05) | 220 V; monofásico F+N (fase R); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 8,8 m | **1,00** |
+| C05 | UI-46 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con C04) | 220 V; monofásico F+N (fase S); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 6,7 m | **0,94** |
 
 # Observaciones Técnicas
 
@@ -79,19 +79,10 @@ La caída de tensión indicada corresponde al valor acumulado desde el origen de
 - Protección de circuitos: calibre siguiente a 1,25 × MCA, curva C, 6 kA. Cada unidad tiene un seccionador bajo carga (LBS) a pie de máquina con In LBS ≥ In del interruptor.
 - Protección diferencial: tipo B 300 mA, uno por módulo exterior (fugas de alta frecuencia de los compresores inverter); tipo A 30 mA, uno cada dos unidades interiores. Total: 4 diferenciales (3 tipo B y 1 tipo A).
 - Balance de fases (Ib): R 54,2 A, S 54,2 A, T 48,3 A; desbalance 11,3 %.
-- Caída de tensión: 0,74 % en la acometida W0 y 1,10 % máxima acumulada (circuito 11-W01), por debajo del límite de 3 % del circuito terminal. No incluye la caída en la blindobarra existente ni aguas arriba.
+- Caída de tensión: 0,74 % en la acometida W0 y 1,10 % máxima acumulada (circuito C01), por debajo del límite de 3 % del circuito terminal. No incluye la caída en la blindobarra existente ni aguas arriba.
 - Cortocircuito: no se dispone del nivel de cortocircuito del suministro ni en la blindobarra. Se adoptó 6 kA en barras, igual al poder de corte de los interruptores de circuito; la protección general se especifica con Icu 36 kA. La Contratista debe obtener o medir el valor real antes de la provisión; si supera 6 kA en barras, se requiere filiación certificada por el fabricante o interruptores de mayor poder de corte.
 - La blindobarra L1 A C8 400 E/J14 tiene otras cargas del cliente que no se conocen. Antes de conectar debe relevarse su carga existente y confirmar que admite los 294,6 A de HVAC asignados.
-- Protección del cable W0: el plug-in lleva fusibles NH00 gG 63 A (cortocircuito desde el origen del cable) y el MCCB 63 A del tablero, en el extremo del cable y sin derivaciones intermedias, lo protege contra sobrecarga (Ib 52,2 A ≤ In 63 A ≤ Iz 133 A). Cortocircuito mínimo fase-neutro al final del W0: 1,37 kA = 21,8 × In del fusible; el cable lo soporta 11,7 s (k = 94) y el fusible gG funde en menos de 5 s.
+- Protección del cable W0: el plug-in lleva fusibles NH00 gG 63 A (cortocircuito desde el origen del cable) y el MCCB 63 A del tablero, en el extremo del cable y sin derivaciones intermedias, lo protege contra sobrecarga (Ib 52,2 A ≤ In 63 A ≤ Iz 133 A). Cortocircuito mínimo fase-neutro al final del W0: 1,46 kA = 23,2 × In del fusible; el cable lo soporta 10,3 s (k = 94) y el fusible gG funde en menos de 5 s.
 - Los circuitos trifásicos llevan neutro: los equipos Daikin con sufijo Y1 se alimentan en 3N~ 380-415 V. Cuando el neutro es igual a la fase el cable es tetrapolar (4xS); cuando es reducido, 3xS/N.
 - Las dos unidades interiores monofásicas FXMQ250PVM están conectadas en fases distintas (R y S); la corriente de proyecto de la acometida es el promedio trifásico y la fase más cargada se indica entre paréntesis.
 - La selectividad entre la protección general, los circuitos y la blindobarra no está demostrada: queda pendiente hasta conocer el cortocircuito y el fabricante de la aparamenta.
-
-# Referencias de Ingeniería
-
-| **Documento** | **Referencia** |
-| :--- | :--- |
-| Memoria de Cálculo Eléctrico del Tablero | 107-XXXX-SOXXXXXX-E-MC-011-TS-CDM-11_Memoria_Calculo |
-| Diagrama Unifilar | 107-XXXX-SOXXXXXX-E-DU-002-TS-CDM-01_a_TS-CDM-11 (archivo 02_planos/UNIFILAR-TS-CDM-11.dwg) |
-| Documentación de Protecciones | Pendiente: estudio de cortocircuito, selectividad y regulación de protecciones (requiere dato del suministro y fabricante de la aparamenta) |
-| Documentación Técnica Complementaria | 107-XXXX-SOXXXXXX-E-LC-001-HVAC_Listado_de_Cables; 107-XXXX-SOXXXXXX-PET-001_HVAC_CDM |

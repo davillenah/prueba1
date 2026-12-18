@@ -893,7 +893,7 @@ Los cálculos individuales, las hipótesis adoptadas y la documentación técnic
 | Factor de potencia equivalente | 1,00 (adoptado; equipos inverter Daikin VRV) |
 | Corriente de proyecto de acometida | 52,2 A (fase más cargada 54,2 A; desbalance 11,3 %) |
 | Cortocircuito máximo en barras | 6 kA (adoptado, sin dato del suministro; a confirmar) |
-| Cortocircuito mínimo en barras | 1,37 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
+| Cortocircuito mínimo en barras | 1,46 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
 | Caída de tensión acumulada en barras | 0,74 % (desde el plug-in de la blindobarra) |
 | Protección general | Interruptor automático en caja moldeada (MCCB) 4P, In 63 A, Icu 36 kA (protección contra sobrecarga del W0 y del tablero); aguas arriba LBS-F 4P con fusibles NH00 gG 63 A en el plug-in (protección contra cortocircuito del W0) |
 | Conductor de acometida | W0: `3×50+N25 + PE(1×25)` – Al XLPE 0,6/1,1 kV (tetrapolar), PE Cu |
@@ -907,13 +907,15 @@ La siguiente tabla presenta los resultados del dimensionamiento eléctrico de lo
 
 La caída de tensión indicada corresponde al valor acumulado desde el origen de la instalación hasta el punto de alimentación de cada carga.
 
-| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Datos Eléctricos** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| 11-W01 | UE-23a – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID01 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 21,5 m | **1,10** |
-| 11-W02 | UE-23b – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID02 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 20,1 m | **1,08** |
-| 11-W03 | UE-23c – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | Interruptor termomagnético 4P; In 25 A; curva C; 6 kA; diferencial 11-ID03 tipo B, 4P 25 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 16,1 A; FP 1,00 | `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 18,8 m | **1,06** |
-| 11-W04 | UI-45 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con 11-W05) | 220 V; monofásico F+N (fase R); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 8,8 m | **1,00** |
-| 11-W05 | UI-46 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | Interruptor termomagnético 2P; In 10 A; curva C; 6 kA; diferencial 11-ID04 tipo A, 4P 25 A, 30 mA (compartido con 11-W04) | 220 V; monofásico F+N (fase S); Ib 5,9 A; FP 1,00 | `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 6,7 m | **0,94** |
+| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
+| :---: | :--- | :---: | :--- | :--- | :---: | :---: |
+| C01 | UE-23a – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | MCB 4P C 25A 6kA; RCCB 4P 25A 300mA tipo B | W01: `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 21,5m | **1,10** |
+| C02 | UE-23b – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | MCB 4P C 25A 6kA; RCCB 4P 25A 300mA tipo B | W02: `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 20,1m | **1,08** |
+| C03 | UE-23c – módulo exterior RXYQ8TY1 del sistema RXYQ24THY1, plataforma J/12 (cortina); LBS a pie de máquina 25 A 4P | 10,60 | MCB 4P C 25A 6kA; RCCB 4P 25A 300mA tipo B | W03: `4×16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 18,8m | **1,06** |
+| C04 | UI-45 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | MCB 2P C 10A 6kA; RCCB 4P 25A 30mA tipo A (común con C05) | W04: `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | B2: 8,8m | **1,00** |
+| C05 | UI-46 – unidad interior FXMQ250PVM, plataforma J/12 (cortina); LBS a pie de máquina 25 A 2P | 1,30 | MCB 2P C 10A 6kA; RCCB 4P 25A 30mA tipo A (común con C04) | W05: `2×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | B2: 6,7m | **0,94** |
+
+Abreviaturas de la tabla: Cnn circuito y Wnn cable que lo alimenta, como en el diagrama unifilar; MCB interruptor termomagnético modular (IEC 60898-1) y MCCB en caja moldeada (IEC 60947-2), con polos, curva, corriente nominal y poder de corte; RCCB interruptor diferencial (IEC 61008-1 / IEC 62423) con polos, corriente nominal, sensibilidad y tipo; en Instalación, método de instalación según IEC 60364-5-52 (E bandeja escalera, B2 caño a la vista) y longitud del circuito.
 
 ### Nomenclatura de Conductores
 

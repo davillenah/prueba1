@@ -79,8 +79,8 @@ def cables_por_circuito(tag):
             if e.dxftype() != "TEXT":
                 continue
             t = e.dxf.text.strip()
-            if re.fullmatch(r"\d\d-W\d\d", t):
-                ids.append((e.dxf.insert.x, t))
+            if re.fullmatch(r"C\d\d", t):   # E-158: the table gives the circuit Cnn; its cable is NN-Wnn in the data
+                ids.append((e.dxf.insert.x, f"{tag[-2:]}-W{t[1:]}"))
             elif re.fullmatch(r"\dx\d+(?:/\d+)? \+ PE \d+", t):
                 specs.append((e.dxf.insert.x, t))
         ids.sort(); specs.sort()
@@ -125,8 +125,9 @@ def board_data(tag):
         s_tot += s
         dif = c["diferencial"]
         comp = [x for x in dif["circuitos"] if x != c["circuito"]]
+        comp_c = ["C" + x[-2:] for x in comp]
         dtxt = (f"diferencial {dif['id']} tipo {dif['tipo']}, {dif['polos']}P {dif['in_a']} A, "
-                f"{dif['sensibilidad_ma']} mA" + (f" (compartido con {', '.join(comp)})" if comp else " (individual)"))
+                f"{dif['sensibilidad_ma']} mA" + (f" (compartido con {', '.join(comp_c)})" if comp else " (individual)"))
         desc = c["descripcion"]
         m = re.match(r"(\S+) (?:UI_\d+ |Ind \d+ )?(\S+) \((.*)\)$", desc)
         if c["tipo"] == "exterior":
@@ -148,8 +149,16 @@ def board_data(tag):
         if next(x for x in res["inputs"] if x["circuit"] == c["circuito"]).get("sun_exposed"):
             meth += ", expuesto al sol en cubierta"
         acum = pct_w0 + d["drop_pct"]
+        cable_id = "W" + c["circuito"][-2:]   # Wnn: the cable, as at the arrow of the unifilar
+        circ_id = "C" + c["circuito"][-2:]    # Cnn: the circuit, as in the DESIGNACIÓN row of the unifilar
+        kind_dev = "MCB" if c["in_a"] <= 63 else "MCCB"
+        dif_short = (f"RCCB {dif['polos']}P {dif['in_a']}A {dif['sensibilidad_ma']}mA tipo {dif['tipo']}"
+                     + (f" (común con {', '.join('C' + x[-2:] for x in comp)})" if comp else ""))
         rows.append({
-            "CIRCUIT_ID": c["circuito"],
+            "CIRCUIT_ID": circ_id,
+            "CIRCUIT_CABLE_ID": cable_id,
+            "CIRCUIT_PROTECTION_SHORT": f"{kind_dev} {pol} C {c['in_a']}A 6kA; {dif_short}",
+            "CIRCUIT_INSTALLATION_SHORT": f"{f['method']}: {nf(c['largo_m'])}m",
             "CIRCUIT_LOAD_DESC": ldesc,
             "CIRCUIT_APPARENT_POWER_KVA": nf(s, 2),
             "CIRCUIT_PROTECTION_DEVICE": f"Interruptor termomagnético {pol}",
@@ -271,9 +280,33 @@ def header(kind, tag, n):
             f"documento: \"{PROY}-E-{kind}-0{n}-{tag}\"\nrevision: \"A – para revisión\"\n"
             f"fecha: \"2026-12-18\"\n---\n\n")
 
+# E-158 (user request): compact results table in the MC. The template file is not changed; its header and row
+# line are swapped here. Circuit = Cnn, cable = Wnn (as in the unifilar); protection as MCB/MCCB/RCCB; no electrical-data column;
+# installation as "method: length".
+MC_HEAD = "| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |"
+MC_ALIGN = "| :---: | :--- | :---: | :--- | :--- | :---: | :---: |"
+MC_ROW = ("| @@CIRCUIT_ROW_LOOP_START@@ @@CIRCUIT_ID@@ | @@CIRCUIT_LOAD_DESC@@ | @@CIRCUIT_APPARENT_POWER_KVA@@ | "
+          "@@CIRCUIT_PROTECTION_SHORT@@ | @@CIRCUIT_CABLE_ID@@: @@CIRCUIT_SECTION_AND_PE@@; @@CIRCUIT_CONDUCTOR_MATERIAL@@; "
+          "@@CIRCUIT_INSULATION_TYPE@@; @@CIRCUIT_CABLE_RATED_VOLTAGE@@ | @@CIRCUIT_INSTALLATION_SHORT@@ | "
+          "**@@CIRCUIT_ACCUMULATED_VD_PERCENT@@** @@CIRCUIT_ROW_LOOP_END@@ |")
+MC_LEGEND = ("Abreviaturas de la tabla: Cnn circuito y Wnn cable que lo alimenta, como en el diagrama unifilar; "
+             "MCB interruptor termomagnético modular (IEC 60898-1) y MCCB en caja moldeada (IEC 60947-2), con polos, "
+             "curva, corriente nominal y poder de corte; RCCB interruptor diferencial (IEC 61008-1 / IEC 62423) con polos, "
+             "corriente nominal, sensibilidad y tipo; en Instalación, método de instalación según IEC 60364-5-52 "
+             "(E bandeja escalera, B2 caño a la vista) y longitud del circuito.")
+
+def compact_mc_table(tpl):
+    lines = tpl.split("\n")
+    i = next(k for k, ln in enumerate(lines) if "@@CIRCUIT_ROW_LOOP_START@@" in ln)
+    assert lines[i - 2].startswith("| **Circuito**"), "MC template: results table not found"
+    lines[i - 2:i + 1] = [MC_HEAD, MC_ALIGN, MC_ROW, "", MC_LEGEND]
+    return "\n".join(lines)
+
 def main():
-    tpl_mc = (ROOT / "00_plantillas/e_mc_8.md").read_text(encoding="utf8")
+    tpl_mc = compact_mc_table((ROOT / "00_plantillas/e_mc_8.md").read_text(encoding="utf8"))
     tpl_sp = (ROOT / "00_plantillas/e_sp_2.md").read_text(encoding="utf8")
+    # E-158 (user request): the summary carries no "Referencias de Ingeniería" section (last one of the template)
+    tpl_sp = tpl_sp[:tpl_sp.index("# Referencias de Ingeniería")].rstrip() + "\n"
     OUT.mkdir(exist_ok=True)
     resumen = []
     for k in range(1, 12):

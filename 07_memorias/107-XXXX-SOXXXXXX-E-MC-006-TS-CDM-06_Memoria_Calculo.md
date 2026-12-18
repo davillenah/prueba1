@@ -893,7 +893,7 @@ Los cálculos individuales, las hipótesis adoptadas y la documentación técnic
 | Factor de potencia equivalente | 1,00 (adoptado; equipos inverter Daikin VRV) |
 | Corriente de proyecto de acometida | 120,2 A |
 | Cortocircuito máximo en barras | 6 kA (adoptado, sin dato del suministro; a confirmar) |
-| Cortocircuito mínimo en barras | 2,46 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
+| Cortocircuito mínimo en barras | 2,25 kA (fase-neutro, calculado con 6 kA adoptados en el plug-in; a confirmar) |
 | Caída de tensión acumulada en barras | 0,84 % (desde el plug-in de la blindobarra) |
 | Protección general | Interruptor automático en caja moldeada (MCCB) 4P, In 125 A, Icu 36 kA (protección contra sobrecarga del W0 y del tablero); aguas arriba LBS-F 4P con fusibles NH00 gG 125 A en el plug-in (protección contra cortocircuito del W0) |
 | Conductor de acometida | W0: `3×95+N50 + PE(1×50)` – Al XLPE 0,6/1,1 kV (tetrapolar), PE Cu |
@@ -907,13 +907,15 @@ La siguiente tabla presenta los resultados del dimensionamiento eléctrico de lo
 
 La caída de tensión indicada corresponde al valor acumulado desde el origen de la instalación hasta el punto de alimentación de cada carga.
 
-| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Datos Eléctricos** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| 06-W01 | UE-12a – módulo exterior RXYQ16TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | Interruptor termomagnético 4P; In 40 A; curva C; 6 kA; diferencial 06-ID01 tipo B, 4P 40 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 31,0 A; FP 1,00 | `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 21,6 m | **1,28** |
-| 06-W02 | UE-12b – módulo exterior RXYQ16TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | Interruptor termomagnético 4P; In 40 A; curva C; 6 kA; diferencial 06-ID02 tipo B, 4P 40 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 31,0 A; FP 1,00 | `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 22,9 m | **1,31** |
-| 06-W03 | UE-12c – módulo exterior RXYQ18TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | Interruptor termomagnético 4P; In 40 A; curva C; 6 kA; diferencial 06-ID03 tipo B, 4P 40 A, 300 mA (individual) | 380 V; trifásico 3F+N; Ib 31,0 A; FP 1,00 | `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | Método E: bandeja escalera, expuesto al sol en cubierta; 24,2 m | **1,34** |
-| 06-W04 | UI-23 – unidad interior FXVQ500NY16, plataforma A/12,4; LBS a pie de máquina 25 A 4P | 8,95 | Interruptor termomagnético 4P; In 20 A; curva C; 6 kA; diferencial 06-ID04 tipo A, 4P 40 A, 30 mA (compartido con 06-W05) | 380 V; trifásico 3F+N; Ib 13,6 A; FP 1,00 | `4×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 12,4 m | **1,27** |
-| 06-W05 | UI-24 – unidad interior FXVQ500NY16, plataforma A/12,4; LBS a pie de máquina 25 A 4P | 8,95 | Interruptor termomagnético 4P; In 20 A; curva C; 6 kA; diferencial 06-ID04 tipo A, 4P 40 A, 30 mA (compartido con 06-W04) | 380 V; trifásico 3F+N; Ib 13,6 A; FP 1,00 | `4×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | Método B2: bandeja escalera y caño a la vista en la bajada; 7,5 m | **1,10** |
+| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
+| :---: | :--- | :---: | :--- | :--- | :---: | :---: |
+| C01 | UE-12a – módulo exterior RXYQ16TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | MCB 4P C 40A 6kA; RCCB 4P 40A 300mA tipo B | W01: `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 21,6m | **1,28** |
+| C02 | UE-12b – módulo exterior RXYQ16TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | MCB 4P C 40A 6kA; RCCB 4P 40A 300mA tipo B | W02: `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 22,9m | **1,31** |
+| C03 | UE-12c – módulo exterior RXYQ18TY1 del sistema RXYQ50THY1, plataforma A/12,4; LBS a pie de máquina 40 A 4P | 20,40 | MCB 4P C 40A 6kA; RCCB 4P 40A 300mA tipo B | W03: `3×25+N16 + PE(1×16)`; Al (PE Cu); aislación PVC; 0,6/1,1 kV | E: 24,2m | **1,34** |
+| C04 | UI-23 – unidad interior FXVQ500NY16, plataforma A/12,4; LBS a pie de máquina 25 A 4P | 8,95 | MCB 4P C 20A 6kA; RCCB 4P 40A 30mA tipo A (común con C05) | W04: `4×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | B2: 12,4m | **1,27** |
+| C05 | UI-24 – unidad interior FXVQ500NY16, plataforma A/12,4; LBS a pie de máquina 25 A 4P | 8,95 | MCB 4P C 20A 6kA; RCCB 4P 40A 30mA tipo A (común con C04) | W05: `4×4 + PE(1×4)`; Cu (PE Cu); aislación PVC; 0,6/1,1 kV | B2: 7,5m | **1,10** |
+
+Abreviaturas de la tabla: Cnn circuito y Wnn cable que lo alimenta, como en el diagrama unifilar; MCB interruptor termomagnético modular (IEC 60898-1) y MCCB en caja moldeada (IEC 60947-2), con polos, curva, corriente nominal y poder de corte; RCCB interruptor diferencial (IEC 61008-1 / IEC 62423) con polos, corriente nominal, sensibilidad y tipo; en Instalación, método de instalación según IEC 60364-5-52 (E bandeja escalera, B2 caño a la vista) y longitud del circuito.
 
 ### Nomenclatura de Conductores
 

@@ -252,11 +252,12 @@ def build(bid):
             L([(x, y), (x, 118.5)])   # E-140 (user): the conductor stops at the top port of the LBS ...
             if r["fases"] == 3:
                 sym("lv_three_phase_marker", x, 133.5, {})
-            ys = sym("lv_switch_disconnector", x, 118.5, {"rated_current": f"{r['lbs_a']} A {r['lbs_polos']}P"})   # LBS at every unit (E-105)
+            nn = r["circuito"][-2:]   # E-158 (user): circuit Cnn, cable Wnn, load-break switch LBS-nn
+            ys = sym("lv_switch_disconnector", x, 118.5, {"tag": f"LBS-{nn}", "rated_current": f"{r['lbs_a']} A {r['lbs_polos']}P"})   # LBS at every unit (E-105)
             L([(x, ys), (x, 100)])   # ... and starts again at its bottom port: no white line inside the symbol
-            box(x - 15, 102, x + 3.5, 119.5)
-            sym("lv_cable_arrow_out", x, 100, {})   # E-122: designation only in the table
-        rowsT = [("DESIGNACIÓN", lambda r, f, v: r["circuito"], 4),
+            box(x - 18, 102, x + 3.5, 119.5)   # E-158: room for the LBS-nn tag
+            sym("lv_cable_arrow_out", x, 100, {"tag": f"W{nn}"})   # E-158: the cable number at the arrow
+        rowsT = [("DESIGNACIÓN", lambda r, f, v: "C" + r["circuito"][-2:], 4),   # E-158: the circuit is Cnn (Wnn is its cable)
                  ("DESTINO / EQUIPO", None, 7),
                  ("CABLE (mm²)", cable_txt, 7),
                  ("FASE", lambda r, f, v: "RST" if r["fases"] == 3 else r["fase"], 4)]   # Ib, In and drop: calculation memo

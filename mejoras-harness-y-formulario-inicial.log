@@ -1,0 +1,404 @@
+mejoras-harness-y-formulario-inicial.log
+Proyecto: es-ford-cdm-logistica-hvac
+Fecha: 2026-12-18
+Fuente del análisis: errores-encontrados.log (E-001 a E-158), hallazgo.log (H-001 a H-028), estado-del-proyecto.md,
+  mejoras-harness/*.py, 04_calculo-bt*/inputs, 05_dibujo/inputs, 291-lv-module/docs/questionnaire.md.
+Regla: este archivo solo propone. No se modificó ningún harness ni ningún documento del proyecto.
+
+Índice
+  0. Diagnóstico: de dónde salió el ida y vuelta
+  1. FORMULARIO DE INICIO DE PROYECTO ELÉCTRICO (para completar una sola vez, al empezar)
+  2. Lo que el formulario NO pregunta (lo resuelve el harness)
+  3. Cómo debería funcionar el formulario dentro del harness
+  4. Mejoras del harness de baja tensión (291-lv-module)
+  5. Mejoras del harness de dibujo (291-dwg-module)
+  6. Mejoras de lectura de entradas (paso nuevo de identificación)
+  7. Optimizaciones del flujo de trabajo
+  8. Orden sugerido de implementación
+
+
+==================================================================================================================
+0. DIAGNÓSTICO: DE DÓNDE SALIÓ EL IDA Y VUELTA
+==================================================================================================================
+De las 158 entradas del log, unas 60 son correcciones o cambios de criterio que se podrían haber evitado con un dato
+pedido al principio. Se agrupan en 6 causas:
+
+  C1. Datos del sitio que llegaron tarde (deberían estar en el formulario)
+      - Alturas reales (plataforma +4,50, bandeja +4,20, equipos +4,65, blindobarra +9,00) llegaron en E-147. Hasta ahí
+        todo el proyecto usó NPT +2,95 / +2,60 de una foto de ejemplo (E-006, E-048). Hubo que recalcular W0, regenerar
+        11 unifilares, 22 memorias, el listado, la cotización y corregir rótulos y leyendas (E-147, E-149, E-156).
+      - Circulación de autoelevadores bajo plataformas y regla de 4 m (E-064, E-065).
+      - Plataformas aéreas sin columnas (E-043); ubicación de tableros fija (E-044).
+      - Nivel de cortocircuito: nunca llegó; se adoptó 6 kA (E-074, E-144).
+      - Carga existente en las blindobarras: sigue sin dato (E-129, E-131).
+
+  C2. Fuente de verdad sin definir
+      - Primero "manda TM" (E-099), después "manda el plano" (E-110). Versiones v4, v5, v5c, v5d y v6 de tableros,
+        canalizaciones y cálculo. Es la causa individual de más trabajo rehecho.
+      - Planos equivocados al inicio (detalles y copias dentro del DWG, 84 interiores en vez de 43; E-034, H-018).
+      - Archivos TM inconsistentes entre formatos (xml duplicado por md5, prefijo "x", extensión falsa; E-101, E-103).
+
+  C3. Criterios del cliente o del proyectista que cambiaron a mitad de camino
+      - Criterio de tableros: 5 -> 9 -> 11 -> 8 -> 7 -> 11 tableros (E-095 a E-110): tope por tablero, "no bajar y volver
+        a subir" (E-097), cortina sin tablero propio (E-105), plataforma compartida sin tablero (E-106), uno por plataforma.
+      - LBS a pie de máquina: solo UE (E-085) -> UE y UI (E-105).
+      - Material: Al PVC para todo -> acometidas Al XLPE (E-114) -> interiores Cu PVC (E-125); mínimo 4 mm² (E-126).
+      - Canalización: caños en terraza -> bandeja escalera (E-117); mínimo 300 mm (E-119); tapa en terraza (E-127).
+      - Plug-in: solo LBS (modelo del cliente) -> LBS con fusibles (E-144).
+      - Un fabricante no puede nombrarse en planos (E-120, E-137).
+      - Blindobarras: no pasar 400 A cada una (E-129).
+
+  C4. Estilo y formato de entrega definidos después de dibujar
+      - Rótulos: texto suelto -> línea guía -> MULTILEADER del ejemplo (E-130) -> 45° en filas (E-136) -> 30° en columnas
+        (E-144) -> sin ángulo fijo (E-155). Cinco versiones del colocador de rótulos.
+      - Unifilar: A1 -> A3 -> compacto como el modelo del cliente (E-077, E-085); tabla reducida (E-086); separación única
+        (E-089); designaciones Cnn/Wnn/LBS-nn (E-158).
+      - Rótulo del cliente en 00_plantillas (E-083), en lugar del rótulo del harness (E-080).
+      - Entregable: un DWG unificado (E-149) -> un DWG por documento sin XREF, trabajo en DXF (E-155); numeración E-DU
+        desde 002 y luego desde 001 (E-155, E-156).
+      - Cotización: con cantidades (E-145) -> por sistema (E-148) -> sin sección 6 (E-151) -> sin cantidades salvo LBS (E-152).
+      - Pliego: sin resaltados y sin ":" sueltos (E-154).
+
+  C5. Limitaciones del harness resueltas con scripts del proyecto (37 scripts en mejoras-harness/)
+      Material único por proyecto, sin bandeja escalera en el cálculo, sin trazador de bandejas, sin modo compacto de
+      unifilar, sin validador de textos, sin rótulo del cliente, etc. (detalle en las secciones 4 a 6).
+
+  C6. Fricción operativa
+      - Cadena de ~17 scripts corrida a mano cada vez que cambia algo (E-093, E-104, E-136).
+      - Archivos abiertos en Excel, Word o CAD que bloquearon la regeneración (E-124, E-125, E-127, E-139, E-144).
+      - Dos sesiones en paralelo con choques de numeración del log (E-152/E-153 -> E-155/E-156).
+      - Dato y plano desincronizados (E-099, E-104); constantes repetidas en varios scripts (NPT en bt_inputs y
+        canalizaciones, E-147).
+
+
+==================================================================================================================
+1. FORMULARIO DE INICIO DE PROYECTO ELÉCTRICO
+==================================================================================================================
+Principio: se pregunta lo que solo sabe el usuario o el cliente (datos del sitio, de las cargas, de las fuentes, de los
+estándares del cliente y del entregable). Nunca se pregunta lo que el harness calcula con la norma.
+Ejemplo de la regla: no se pregunta la sección del cable; se pregunta la carga (corriente, fases, tensión) y dónde está.
+
+Convenciones:
+  [O] obligatorio     [R] recomendado (si se deja vacío, el harness adopta un supuesto y lo lista al final)
+  [P] preferencia     (si se deja vacío, el harness usa su valor por defecto y lo informa)
+  "Evita" = entradas del log que este dato habría evitado.
+Entre paréntesis: el valor de este proyecto, como ejemplo de respuesta.
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE A. IDENTIFICACIÓN Y CODIFICACIÓN
+------------------------------------------------------------------------------------------------------------------
+A1 [O] Cliente / obra / sitio / localidad                     (Ford Argentina / HVAC CDM Logística / Planta Pacheco)
+A2 [O] Disciplina y alcance en una línea                       (alimentación eléctrica de equipos HVAC VRV)
+A3 [R] Formato de código de documento del cliente              (107-XXXX-SOXXXXXX-E-<TIPO>-<NNN>-<descripción>)
+       Valores conocidos de XXXX / SOXXXXXX / REQ, o "pendiente"                   Evita: E-001, E-009
+A4 [O] Documentos a entregar, con su tipo y numeración. Marcar:
+       [ ] Planos de planta (E-PL)  [ ] Unifilares (E-DU)  [ ] Memorias de cálculo (E-MC)  [ ] Síntesis (E-SP)
+       [ ] Listado de cables (E-LC) [ ] Planilla de cotización (PC)  [ ] Pliego (PET)  [ ] Otro: ____
+       ¿Cada tipo numera desde 001 por su cuenta? (sí)   ¿Un archivo por documento? (sí)   Evita: E-155, E-156
+A5 [O] Plantillas del cliente (rutas): rótulos A0/A1/A3, plantilla Word, plantillas de MC/SP, planilla de cotización
+       base, pliego base                         (00_plantillas/*.dwg, 07_memorias/plantilla.docx, e_mc_8.md, e_sp_2.md)
+                                                                                    Evita: E-080, E-083, E-157
+A6 [R] Revisión inicial, estado y fecha de emisión               (Rev 00 – EpL – 18/12/2026)
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE B. ARCHIVOS DE ENTRADA Y FUENTE DE VERDAD
+------------------------------------------------------------------------------------------------------------------
+B1 [O] Lista de archivos con su rol (una fila por archivo):
+       rol = base planta | base techo/terraza | plano de otra disciplina | eléctrico existente | doc. del fabricante |
+             unifilar modelo del cliente | librería CAD | imagen guía | NO USAR
+       (planta.dwg = base planta; techo.dwg = base terraza; M-PL-001 = TM; Planta Electrica.dwg = eléctrico existente
+        con blindobarras; TM/*.xml/*.dxf = fabricante; XXXX-111-...E-DU-001 = unifilar modelo; Libreria CAD 2021 = piezas)
+                                                                       Evita: E-034, E-101, E-103, E-137 (librería no revisada)
+B2 [O] ¿Qué manda si el plano y la documentación del fabricante no coinciden?
+       ( ) el plano (cantidad de unidades)   ( ) la documentación del fabricante   ( ) preguntar caso por caso
+                                                                       Evita: E-099 -> E-110 (cinco versiones)
+B3 [R] Unidades del dibujo (m / mm) y punto común de referencia entre archivos (círculo "centro" en Defpoints, o
+       desplazamiento conocido: techo = planta + 500 m en X)                  Evita: E-033, E-035, E-072, H-013
+B4 [R] Si se sabe, en qué capa o bloque está cada cosa (si no, el harness propone con imagen y se confirma):
+       blindobarra ______ (PDF_Geometry)        equipos ______        montantes de otra disciplina ______ (Montante_Perforada_300)
+       bandejas existentes ______ (ES-E-LV-CMS-W-AE-1PH)   plataformas ______ (PLATAFORMA PROPUESTA / EXISTENTES)
+       escaleras de acceso ______ (cat ladder pl)   muros / obstáculos ______
+                                                                       Evita: E-011 a E-025, E-134, E-140, E-142
+B5 [R] Punto de conexión de cada modelo de equipo (imagen marcada o bloque)   Evita: E-046, E-047, E-107, E-110
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE C. FUENTES DE ALIMENTACIÓN
+------------------------------------------------------------------------------------------------------------------
+C1 [O] Tipo de fuente: ( ) blindobarra  ( ) tablero existente  ( ) transformador  ( ) otro   (blindobarra)
+C2 [O] Tensión y sistema: tensión de línea / fase, frecuencia, esquema de neutro            (3x380/220 V, 50 Hz, TN-S)
+                                                                                         Evita: E-014
+C3 [O] Por cada fuente: código del cliente, corriente nominal, ubicación (plano o eje), altura
+       (L1 A C3 400 A/E5-6, 400 A, eje A/E 5-6, +9,00)                         Evita: E-120, E-129, E-147
+C4 [R] Carga ya conectada en cada fuente (A) o "desconocida"                   Evita: E-129, E-131 (sigue abierto)
+C5 [R] Nivel de cortocircuito en el punto de conexión (kA) o "desconocido"      Evita: E-074, E-144 (sigue abierto)
+C6 [R] Fuentes que NO se pueden usar (reservadas, lejanas, de otro sector)   (las 630 A del sur)
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE D. CARGAS  (la parte central: la carga, nunca la sección)
+------------------------------------------------------------------------------------------------------------------
+D1 [O] Tabla de equipos (planilla adjunta o la documentación del fabricante, si el bloque B la marca como válida):
+       etiqueta en plano | modelo | cantidad | sistema al que pertenece (exterior + sus interiores) |
+       corriente nominal o MCA (A) o potencia (kW) y cos φ | fases (1F / 3F / 3N) | tensión |
+       ubicación (plataforma, eje o zona) | nivel (planta / plataforma / terraza) | fuente del dato (placa, TM, catálogo)
+       (RXYQ50THY1 = 3 módulos 31+31+31 A 3N; FXVQ500NY16 13,6 A 3N; FXMQ250PVM 5,9 A 1F)
+                                                                       Evita: E-018, E-023, E-024, E-074, E-091
+D2 [O] Totales de control por tipo (el harness cuenta y compara)       (23 sistemas = 69 módulos; 44 FXVQ + 2 FXMQ)
+                                                                       Evita: E-092, E-093 (faltaban 3 UI y 2 módulos)
+D3 [R] Simultaneidad dada por el cliente, o "sin dato" (el harness usa 1,0 y lo dice)          Evita: E-094
+D4 [R] Reserva o cargas futuras pedidas por el cliente (A o % por tablero), o "ninguna"
+D5 [R] Cargas fuera del alcance que sí comparten fuente o bandeja (otras disciplinas), o "ninguna"
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE E. SITIO, ALTURAS Y RESTRICCIONES DE OBRA
+------------------------------------------------------------------------------------------------------------------
+E1 [O] Alturas (NPT): piso ____ / plataforma ____ / bajo plataforma disponible ____ / equipos ____ / terraza ____ /
+       fuente ____                              (±0,00 / +4,50 / bandeja +4,20 / +4,65 / +7,06 / blindobarra +9,00)
+                                                                       Evita: E-147 (todo el proyecto con +2,95)
+E2 [O] ¿Circulan vehículos bajo los recorridos? ¿Aplica la altura mínima de la norma?   (sí; no afecta)  Evita: E-064, E-065
+E3 [R] Estructura: plataformas aéreas / con columnas; dónde se puede colgar o apoyar   (aéreas, sin columnas) Evita: E-043
+E4 [O] Accesibilidad: ¿un tablero puede alimentar equipos de otra plataforma o nivel?   (no: "bajar para subir")
+                                                                       Evita: E-097
+E5 [O] Ubicación de tableros: ( ) la dibuja el usuario en PTA-TABLEROS  ( ) la propone el harness y se confirma
+                                                                       Evita: E-036, E-044, E-111
+E6 [R] Zonas prohibidas para tableros o recorridos (ductos, escaleras, pasos, muros cortafuego) y requisitos de paso
+                                                                       Evita: E-017, E-140, E-142
+E7 [R] Exposición: tramos a la intemperie o al sol (terraza)            (terraza al sol)  Evita: E-116
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE F. ESTÁNDARES DEL CLIENTE Y PREFERENCIAS DEL PROYECTISTA  [P]
+  Son decisiones de proyecto, no cálculos. Si se dejan vacías, el harness usa su criterio por defecto, lo escribe en
+  la lista de supuestos y no vuelve a preguntar.
+------------------------------------------------------------------------------------------------------------------
+F1 [P] Agrupamiento de cargas en tableros:
+       ( ) uno por plataforma  ( ) uno por sistema  ( ) uno por montante  ( ) tope de ____ A por tablero
+       Cargas chicas (cortina): ( ) tablero propio  ( ) al tablero más cercano
+       Plataforma compartida entre sistemas: ( ) tablero propio  ( ) cada equipo con el tablero de su sistema
+       (uno por plataforma; cortina al más cercano; compartida sin tablero)         Evita: E-095 a E-110
+F2 [P] Tope de carga por fuente: ( ) nominal  ( ) ____ % de la nominal            (400 A cada blindobarra) Evita: E-129
+F3 [P] Material y aislación por grupo de circuitos:
+       acometidas ______ (Al XLPE)   circuitos exteriores ______ (Al PVC)   circuitos interiores ______ (Cu PVC)
+       Ternas en paralelo: máximo ____ y siempre en pares ( )                (4, en pares)  Evita: E-114, E-125
+F4 [P] Sección mínima de proyecto para todo circuito ____ mm²                 (4 mm²)  Evita: E-126
+F5 [P] Canalización: tipo de bandeja ( ) escalera ( ) perforada; ancho mínimo ____ mm (300); tapa en exterior ( ) sí;
+       en terraza ( ) bandeja ( ) caño; bajadas a equipos ( ) caño ( ) otro      Evita: E-114, E-117, E-119, E-127
+F6 [P] Seccionador a pie de máquina en: ( ) exteriores ( ) interiores ( ) ambas ( ) ninguna   (ambas) Evita: E-085, E-105
+F7 [P] Conexión a la fuente (plug-in): ( ) solo seccionador ( ) seccionador con fusibles ( ) interruptor   (con fusibles)
+                                                                                    Evita: E-144
+F8 [P] Unifilar modelo del cliente a imitar (ruta) y columnas de la tabla de circuitos
+       (XXXX-111-...E-DU-001; DESIGNACIÓN, DESTINO/EQUIPO, SECCIÓN, FASE)        Evita: E-077, E-085, E-086, E-089
+F9 [P] Designaciones: circuito ____ (Cnn), cable ____ (Wnn), seccionador ____ (LBS-nn), únicas por ( ) tablero ( ) proyecto
+                                                                                    Evita: E-158
+F10[P] ¿Se puede nombrar al fabricante en planos y documentos? ( ) sí ( ) no         (no)  Evita: E-120, E-137
+F11[P] Estilo de rótulos de planta: archivo y capa del ejemplo (MULTILEADER), ángulo fijo ( ) sí ____° ( ) no
+       (Planta Electrica.dwg, capa Multileader_ejemplo; sin ángulo fijo)      Evita: E-130, E-136, E-144, E-155
+F12[P] Colores: base en gris ( ) sí; colores propios por elemento (bandejas azul, blindobarra naranja, ...)
+                                                                                    Evita: E-062, E-069, E-080, E-112
+F13[P] Criterio de recorrido: ( ) menor cantidad de piezas ( ) menor largo; nunca sobre canalizaciones existentes ( ) sí
+                                                                                    Evita: E-066, E-139, E-140
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE G. ENTREGABLES
+------------------------------------------------------------------------------------------------------------------
+G1 [O] Formato al cliente: ( ) DWG sin XREF  ( ) DWG con XREF  ( ) PDF  ( ) ambos;  formato de trabajo ( ) DXF
+       Versión de DWG ____                                                    (DWG sin XREF + PDF; trabajo en DXF)
+                                                                              Evita: E-149, E-155
+G2 [O] Láminas: formato y escala de cada tipo                (planta A0 1:200; unifilar A3 S/E)  Evita: E-077, E-081
+G3 [R] Memorias y síntesis: ( ) .md ( ) .docx con plantilla ( ) .pdf          (.docx + .pdf)  Evita: E-157, E-158
+G4 [R] Planilla de cotización: ( ) con cantidades ( ) sin cantidades salvo ____ ; agrupada ( ) global ( ) por sistema;
+       ¿se puede borrar o modificar lo existente? ( ) sí ( ) no, solo agregar
+       (sin cantidades salvo LBS; por sistema; la sección 6 original se borra)  Evita: E-145, E-148, E-151, E-152
+G5 [R] Pliego: archivo base, secciones a completar, reglas de redacción (resaltados, puntuación, idioma)
+       (01_entrada/...PET-001; 2.1 y punto 4 eléctrico; sin resaltados ni ":" sueltos)   Evita: E-150, E-154
+
+------------------------------------------------------------------------------------------------------------------
+BLOQUE H. CIERRE
+------------------------------------------------------------------------------------------------------------------
+H1 [R] Dudas o datos que el usuario sabe que faltan y cuándo llegan (por ejemplo: códigos XXXX, cortocircuito)
+H2 [R] ¿Hay otra sesión o persona trabajando en el proyecto o en el harness al mismo tiempo?   Evita: E-104, E-155
+
+
+==================================================================================================================
+2. LO QUE EL FORMULARIO NO PREGUNTA (lo resuelve el harness con su normativa)
+==================================================================================================================
+  - Sección de fase, neutro y PE; cable comercial de catálogo; diámetros.
+  - Corriente nominal, curva y poder de corte de los interruptores; calibre de fusibles y seccionadores (LBS >= MCB).
+  - Tipo y sensibilidad de los diferenciales por clase de carga (inverter -> tipo B 300 mA, etc.) y su agrupamiento.
+  - Caída de tensión admisible, temperatura ambiente, resistividad del suelo, factores de agrupamiento, de temperatura y
+    de sol, método de instalación (H-012: "normativa, temperatura y factores no se le preguntan al usuario").
+  - Ancho y ala de bandeja, ocupación, separación entre carriles, piezas (curvas, T, reducciones), tramos de 3 m.
+  - Recorridos, largos, balance de fases, asignación de módulos a fases, reparto de tableros a fuentes (con F1/F2).
+  - Verificaciones: Ib <= In <= Iz, I2t, Ik1 mínimo, protección del alimentador en el origen, selectividad.
+  - Numeración interna, ubicación de rótulos, cantidades y cómputo.
+  Si el harness no puede resolver algo por falta de un dato del sitio, adopta un supuesto del lado seguro, lo marca y lo
+  pone en la lista única de supuestos (sección 3, punto 5). No interrumpe el trabajo para preguntarlo.
+
+
+==================================================================================================================
+3. CÓMO DEBERÍA FUNCIONAR EL FORMULARIO DENTRO DEL HARNESS
+==================================================================================================================
+  1. Reusar el cuestionario que ya existe (291-lv-module y 291-dwg-module: "harness.py questionnaire <proyecto> add/build/
+     apply"). Hoy solo lo usa el consejo cuando le falta un dato a mitad de camino. Agregar un modo de inicio:
+     "harness.py intake <proyecto> build" arma cuestionario-inicio.html con los bloques A a H, que funciona sin conexión
+     y descarga answers.json, como el actual.
+  2. "intake apply" valida las respuestas y escribe UN archivo de proyecto, project-brief.json, que es la única fuente de
+     los datos de proyecto. De ahí salen el design-basis de cada harness (lv: supply, criterios por grupo; dwg: hoja,
+     rótulo, estilos) y la configuración de los scripts (alturas, materiales, reglas de tableros). Hoy los mismos datos
+     están repetidos en 04_calculo-bt, -acometidas, -interiores, 05_dibujo y en constantes de los scripts (E-147).
+  3. Cada pregunta lleva "path" al campo que alimenta, "why" con la entrada del log que motivó la pregunta y "proposed"
+     con el valor por defecto del harness, para que el usuario pueda aceptar con un clic.
+  4. Las tablas grandes (D1 equipos, B1 archivos, C3 fuentes) se aceptan también como .xlsx o .csv adjunto, o se marcan
+     "leer de la documentación del fabricante"; en ese caso el harness arma la tabla y la devuelve para confirmar
+     una sola vez (con imagen: H-004).
+  5. Después del formulario, el harness solo vuelve al usuario por tres motivos:
+       a) confirmación visual de lo que identificó (capas, equipos, plataformas), en UNA tanda con imágenes;
+       b) contradicción entre fuentes que el bloque B2 no resuelve;
+       c) entrega para revisión.
+     Todo lo demás va a "supuestos-abiertos.md", una lista única que se regenera y se muestra al entregar.
+  6. Un cambio posterior de un criterio (por ejemplo F3) se hace editando project-brief.json y corriendo la cadena (sección
+     7, punto 1); no se reescriben scripts.
+
+
+==================================================================================================================
+4. MEJORAS DEL HARNESS DE BAJA TENSIÓN (291-lv-module)
+==================================================================================================================
+Prioridad: A alta (cambió resultados o generó scripts propios), M media, B baja.
+
+LV-01 [A] Material y aislación por circuito o por grupo (acometidas, finales, por clase de carga), no uno por proyecto.
+          Hoy hay 3 proyectos de cálculo paralelos para lograrlo (04_calculo-bt, -acometidas, -interiores). E-114, E-125
+LV-02 [A] Tipo de tramo "tray_ladder" (fila 5 de la tabla 771.16.IV). Hoy se calcula como perforada. E-118, E-118b
+LV-03 [A] Reparto de cargas en tableros: agrupar por sistema, tope de corriente por tablero y por fuente, distancia por
+          recorrido real con cambios de nivel, restricción dura "un tablero no alimenta otra plataforma", cargas chicas
+          al más cercano, plataforma compartida sin tablero propio. E-094 a E-097, E-105, E-106, H-015
+LV-04 [A] Asignación de tableros a fuentes (blindobarras) con capacidad y carga existente, y verificación de carga por
+          fuente (Ib y suma de In) como prueba de entrega. Hoy: asignacion_blindobarras_v6.py. E-120, E-129, E-131
+LV-05 [A] Verificar la protección contra cortocircuito del alimentador en su origen (plug-in sin protección,
+          Ik1 mínimo al final del cable). E-144
+LV-06 [A] Paso "sección de cálculo -> cable comercial" con catálogo (neutro reducido que existe de verdad) y diámetros
+          exteriores en el catálogo. E-113, E-114
+LV-07 [A] Avisos visibles en la corrida: el cambio silencioso de aluminio a cobre (changed_from) solo aparecía en
+          results.json. E-113, E-114
+LV-08 [M] Bandeja con carriles separados (campo spacing_diameters, nota de la 771.16.IV) y más de 9 circuitos con aviso
+          de dividir. E-056, E-113
+LV-09 [M] Sección mínima de proyecto para todo tipo de circuito (hoy solo iluminación y tomas). E-126
+LV-10 [M] Diferenciales por clase de carga (tipo A/F/B y sensibilidad), diferencial que alimenta varios MCB, y balance de
+          fases que publique R/S/T y desbalance. Hoy: rcd_assign.py. E-088
+LV-11 [M] Designación de cable desde una sola función: 4xS cuando el neutro es igual a la fase, PE unipolar aparte.
+          E-116, E-144
+LV-12 [M] cable-list con acometidas, PE unipolar aparte, recorrido y origen (fuente). Hoy: listado_cables_v6.py. E-121
+LV-13 [M] Entradas: separar datos de origen y ajustes manuales (bt_inputs sobrescribía los ajustes). E-093
+LV-14 [M] design-basis acepta nivel de cortocircuito "desconocido" con supuesto marcado. E-074
+LV-15 [M] Regla marcable como "no aplica por decisión del proyectista" con justificación (4 m con autoelevadores). E-065
+LV-16 [M] Tapa de bandeja como dato del tramo (código de tapa y factor solar). E-127
+LV-17 [B] Esquema de entrada al día: avisos falsos de sun_exposed, rho_kmw, soil_c, spacing, d2_column; phase vacío en
+          trifásicos contado como pendiente. E-056, E-059, E-074, E-108
+LV-18 [B] raceway_fill acepta incomers; cable-list no exige protection.devices; board-incomers informa drop_pct.
+          E-074, E-113
+LV-19 [B] council sin "simulate" previo en proyectos reales; memoria de expertos vacía; cargar lo aprendido (montante como
+          indicador de sistema, "no bajar y volver a subir"). E-063, E-095, E-097
+LV-20 [B] Contradicción de mínimos de aluminio (771-13 16 mm² contra Tabla 52.24 10 mm²); reglas AEA en "pending review";
+          README desactualizado. E-020, E-064
+
+
+==================================================================================================================
+5. MEJORAS DEL HARNESS DE DIBUJO (291-dwg-module)
+==================================================================================================================
+DWG-01 [A] Trazador de bandejas: generar la red desde cargas, tableros, fuentes y obstáculos y entregarla a
+           cable-routing. Reglas aprendidas en este proyecto:
+           - una sola red (UI, UE y alimentación) desde el inicio; nunca dos bandejas paralelas si una lleva todo;
+           - fundir líneas de grilla cercanas, sin fundir las de las fuentes;
+           - largo real de cada pieza como separación mínima entre nodos; minimizar piezas antes que largo;
+           - una recta por fila de unidades; tronco paralelo a la plataforma, bajadas perpendiculares;
+           - canalizaciones existentes de otras disciplinas y escaleras de acceso como obstáculo (cruce en escuadra a
+             otro nivel sí, apoyada encima nunca), caja completa de curvas y T;
+           - sin tramos de ida y vuelta en un recorrido.
+           Hoy: canalizaciones_v6.py (83 KB, el script más grande). E-050, E-066, H-028, E-115, E-137 a E-143, E-146
+DWG-02 [A] Unifilar: modo compacto (separación, circuitos por hoja, cabecera y circuitos en la misma hoja), entrada y
+           cabecera (blindobarra, plug-in, W0, NH, SPD, fusible de pilotos, medidor), LBS a pie de máquina, diferencial
+           que alimenta varios MCB, tabla con columnas configurables, y dibujar con los bloques maestros DXF (hoy usa el
+           conversor SVG). Hoy: unifilar_compacto_v6.py. E-075, E-079, E-085, E-086, E-088, E-089
+DWG-03 [A] Validador de textos en mm de papel: cajas con la fuente real, líneas de referencia sobre textos, entre todos
+           los xref del maestro. Que falle como "symbols sync --check". Hoy: overlaps*.py, declutter_xref.py,
+           mleader_optimizar_v6.py. E-082, E-084, E-107, E-108
+DWG-04 [A] Rótulos como MULTILEADER con estilo de proyecto (archivo de ejemplo, fuente, altura, flecha, descanso,
+           enganche, ángulo opcional) y colocador que trabaje sobre MULTILEADER. E-130, E-136, E-144, E-155
+DWG-05 [A] Rótulo del cliente como plantilla (titleblock_template con mapeo de campos y ATTDEF sueltos) y módulo de
+           lámina de plano (página 1:1, ventana a escala según las unidades del modelo). E-080, E-081, E-083
+DWG-06 [A] Entregable: unir XREF, un DWG por documento, PDF vectorial (Open CAD Studio no exporta PDF).
+           Hoy: unificar_planos.py, generar_entregables.sh, unifilares_pdf.py. E-149, E-155, E-158
+DWG-07 [M] Biblioteca de símbolos: normalizar a la grilla (NH00, SPD, PE) y control de tamaño; "\U+0394" en lv_rccb;
+           texto fijo de tipo repetido junto al TAG; slot de tipo A/F/B; variante compacta de RCCB; conductor cortado
+           entre bornes. E-087, E-088, E-089, E-122, E-123, E-140
+DWG-08 [M] Bandejas: publicar las bocas (ports) de cada pieza; BOM desde el dibujo; reducción lateral; T con brazos de
+           distinto ancho; pasar lo de legacy-reference a la biblioteca. E-114b, E-115, E-135, E-141
+DWG-09 [M] Símbolos de planta: tablero (rectángulo con diagonal), equipos HVAC, montantes, plug-in; capa de blindobarra.
+           E-080, E-156
+DWG-10 [M] Comando "refrescar base": separar planta y techo, base en gris, quitar true color, VISRETAIN=0, capa 0 de xref,
+           textos de base ocultos. Hoy: refresh_bases.py. E-062, E-069, E-070, E-100
+DWG-11 [M] Tipos de línea métricos y LTSCALE/PSLTSCALE según unidad y escala; control de tipos no definidos. E-090
+DWG-12 [B] Render de control con textos, color 7 visible y vista con fondo oscuro. H-011, E-107, E-108, E-112
+DWG-13 [B] "new --from" no vacía valores; room-plan y su manifiesto; imagen de cable-routing legible con muchos nodos;
+           límites de relleno de la norma, no de un ejemplo. E-052, E-056
+DWG-14 [B] Zonas sin rellenos (hatch blanco tapa todo en CAD con fondo oscuro). E-112
+
+
+==================================================================================================================
+6. MEJORAS DE LECTURA DE ENTRADAS (paso nuevo "identificación", previo al cálculo)
+==================================================================================================================
+IN-01 [A] Importación DWG -> DXF con la herramienta instalada, registrada en el proyecto. H-001, E-004
+IN-02 [A] Identificación de equipos: contar por geometría y por rótulo y comparar; separar planta de cortes, detalles y
+          copias; leer el texto del sistema y derivar módulos (no tomar un módulo suelto como sistema); comparar contra
+          los totales D2 del formulario. E-034, E-092, H-018, H-022
+IN-03 [A] Consistencia de la documentación del fabricante: tabla por archivo con nombre, nombre interno, fecha, formato
+          real (firma, no extensión), duplicados por md5; aplicar la regla B2. Hoy: tm_sys.py, tm_dxf.py. E-101, E-103
+IN-04 [M] Texto como geometría de PDF importado (OCR) o pedido del plano con texto. E-120, E-129
+IN-05 [M] Leer multidirectrices y bloques de otras disciplinas (montantes, bandejas existentes, escaleras) por capa y
+          bloque, con su capacidad (n caños). Hoy: montantes_tm_v6.py. E-110, E-134
+IN-06 [M] Punto de conexión por modelo de equipo, con giro, y control "dentro del contorno de su equipo". E-046, E-047,
+          E-107, E-110
+IN-07 [M] Cambios manuales del usuario: comparar el DXF editado con la copia guardada y pasar lo cambiado a datos del
+          proyecto (posiciones, trazados). Hoy: tableros_v6.py y trazado-usuario.json. E-111, E-143
+IN-08 [B] Geometría suelta en el maestro: ofrecer moverla al xref que corresponde. H-020, E-040
+IN-09 [B] Marca de archivos ya asignados (tabla, no renombrado). E-103
+
+
+==================================================================================================================
+7. OPTIMIZACIONES DEL FLUJO DE TRABAJO
+==================================================================================================================
+OP-01 [A] Un solo comando para la cadena completa, con dependencias y regeneración solo de lo que cambió (por hash de
+          entradas). Hoy son ~17 pasos a mano, en un orden que está escrito en el log (resumen E-115..E-128 y E-136).
+OP-02 [A] Control previo de archivos bloqueados (Excel, Word, CAD, ~$*, .dwl, .ocs.lock) antes de empezar, con la lista
+          de lo que hay que cerrar. Evita cortar la cadena a mitad. E-124, E-125, E-127, E-139, E-144
+OP-03 [A] Datos del proyecto en un solo archivo (project-brief.json, sección 3) leído por todos los scripts y harness.
+          Hoy las alturas, materiales y reglas están como constantes en varios scripts (E-147).
+OP-04 [A] Verificación de entrega en un comando: textos encimados, piezas superpuestas o sobre existentes, líneas en
+          símbolos, verificación independiente de cálculos, carga por fuente, DWG ida y vuelta, ausencia del nombre del
+          fabricante, XREF = 0 en entregables. Hoy son 8 scripts separados.
+OP-05 [M] Separar el log en tres: decisiones del usuario (criterios vigentes, que se leen al empezar), errores y dudas, y
+          mejoras del harness. errores-encontrados.log pesa 230 KB y mezcla las tres cosas; las decisiones vigentes
+          cuestan encontrarlas (por ejemplo, qué regla de rótulos rige hoy).
+OP-06 [M] Numeración del log a prueba de sesiones paralelas: prefijo por sesión o fecha-hora (E-20261218-1530), o un
+          contador en archivo con bloqueo. E-152/E-153 -> E-155/E-156
+OP-07 [M] Respaldos de scripts con git (el proyecto ya tiene repositorio) en vez de copias *.antes-E1xx.py; carpetas
+          de respaldo solo para documentos.
+OP-08 [M] estado-del-proyecto.md generado automáticamente desde los datos y la lista de supuestos; hoy dice
+          "actualizado 2026-12-15" y quedó atrás de E-143 a E-158.
+OP-09 [M] Antes de afirmar que el harness no tiene algo: actualizar los repos y revisar si otra sesión lo está cambiando.
+          E-049, E-104, E-139 ("el harness ya sabe dibujar bandejas")
+OP-10 [M] Revisar primero lo que el usuario dejó en la carpeta (librerías CAD, ejemplos, imágenes guía) antes de
+          dibujar. E-137
+OP-11 [B] Limpiar nombres de scripts por versión (v5/v6) y archivos sueltos ("UNIFILAR-TS-CDM-01 - copia.dxf",
+          __pycache__) cuando la versión se cierre.
+OP-12 [B] Al terminar cada tanda de cambios, una sola lista de "pendientes para el usuario" (hoy están repartidas en
+          E-143 a E-158).
+
+
+==================================================================================================================
+8. ORDEN SUGERIDO DE IMPLEMENTACIÓN
+==================================================================================================================
+  1. Formulario de inicio + project-brief.json (secciones 1 a 3) y OP-03: es lo que más ida y vuelta evita (C1 a C4).
+  2. OP-01, OP-02 y OP-04: cadena en un comando, control de bloqueos y verificación de entrega.
+  3. LV-01, LV-02, LV-03, LV-04, LV-05: cambian resultados o reemplazan scripts propios.
+  4. DWG-01 (trazador de bandejas) y DWG-02 (unifilar compacto): los dos scripts más grandes del proyecto.
+  5. DWG-03 a DWG-06 e IN-01 a IN-03.
+  6. El resto, por prioridad.
+  Cada mejora tiene su script de referencia en mejoras-harness/ y su motivo en la entrada E-xxx citada.

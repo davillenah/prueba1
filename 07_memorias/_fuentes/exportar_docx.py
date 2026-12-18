@@ -4,7 +4,7 @@ Uses 07_memorias/plantilla.docx (never modified) as pandoc reference document an
 fills, per document, the cover (first-page footer) and the running header with the
 document type, board, project and code. Output: 07_memorias/<same name>.docx.
 
-Run: py 07_memorias/_fuentes/exportar_docx.py [--pdf]
+Run: py 07_memorias/_fuentes/exportar_docx.py [--no-pdf]   (PDF through Word)
 """
 import io
 import re
@@ -149,7 +149,11 @@ def patch(docx_bytes, kind, board, code, date):
                 data = xml.encode("utf8")
             elif item.filename == "word/document.xml":
                 # page 1 is the cover (first-page footer): the body starts on page 2
-                xml = doc.replace("<w:body>", '<w:body><w:p><w:r><w:br w:type="page"/></w:r></w:p>', 1)
+                brk = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+                xml = doc.replace("<w:body>", "<w:body>" + brk, 1)
+                # the index stands alone on page 2: the content starts on a new page
+                assert "</w:sdt>" in xml, "table of contents not found"
+                xml = xml.replace("</w:sdt>", "</w:sdt>" + brk, 1)
                 data = format_tables(xml).encode("utf8")
             elif item.filename == "word/styles.xml":
                 data = add_compact_style(data.decode("utf8")).encode("utf8")
@@ -181,8 +185,38 @@ def export(md):
     return target
 
 
+PDF_PS = r"""
+param([string]$list)
+$w = New-Object -ComObject Word.Application
+$w.Visible = $false; $w.DisplayAlerts = 0
+try {
+  foreach ($f in Get-Content -LiteralPath $list -Encoding utf8) {
+    $d = $w.Documents.Open($f, $false, $false)
+    $d.Fields.Update() | Out-Null
+    foreach ($t in $d.TablesOfContents) { $t.Update() }
+    $d.Save()                                   # keep the updated index and page numbers in the .docx
+    $d.ExportAsFixedFormat([IO.Path]::ChangeExtension($f, '.pdf'), 17)
+    $d.Close($false)
+  }
+} finally { $w.Quit() }
+"""
+
+
+def to_pdf(docs):
+    """Update fields and index with Word, save, and export each document to PDF beside it."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ps, lst = Path(tmp) / "pdf.ps1", Path(tmp) / "list.txt"
+        ps.write_text(PDF_PS, encoding="utf-8-sig")
+        lst.write_text("\n".join(str(d) for d in docs), encoding="utf8")
+        subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps), str(lst)],
+                       check=True)
+
+
 if __name__ == "__main__":
     mds = sorted(MEMOS.glob("107-*-E-[MS][CP]-*.md"))
-    for md in mds:
-        print(export(md).name)
-    print(len(mds), "documents")
+    docs = [export(md) for md in mds]
+    for d in docs:
+        print(d.name)
+    if "--no-pdf" not in sys.argv:
+        to_pdf(docs)
+        print(len(docs), "documents, .docx and .pdf")

@@ -1786,7 +1786,7 @@ Para mejorar el harness:
 [2026-12-18] E-155 | MULTILEADER sin la regla de 30° y entregables: 1 DWG de planos + 1 DWG por unifilar (pedido del usuario)
   Pedido: "ignora la regla de los 30 grados en los Mleader, optimízalos que se vean bien" y "saca los unifilares del documento
   entregable; los unifilares se deben entregar como un (1) .dwg por cada documento, y nosotros debemos trabajar en .dxf en entorno
-  editable". (Número E-155: E-150 y E-151 los usó otra sesión en paralelo, pliego 08_pliego y cotización.)
+  editable". (Escrita primero como E-152; renumerada a E-155 porque otra sesión en paralelo usó E-150, E-151, E-152 y E-154.)
   1) Rótulos: nuevo mejoras-harness/mleader_optimizar_v6.py <planos> planta|terraza (paso final de la cadena, después de
      multileader_v6; deja sin efecto la columna a 30° de declutter_xref E-136/E-144). Trabaja sobre los MULTILEADER existentes:
      para cada uno prueba 16 direcciones (sin horizontal ni vertical) y distancias de 0,8 a 12 m, texto del lado contrario al punto.
@@ -1812,7 +1812,8 @@ Para mejorar el harness:
   PENDIENTE para el usuario / la otra sesión: el árbol 4.1 de 08_pliego lista los unifilares como un solo documento
   "E-DU-002-TS-CDM-01_a_TS-CDM-11"; con un DWG por documento debería listar E-DU-002 a E-DU-012 (08_pliego no se tocó).
   Leyenda del A0-01 sigue con "perforada 150x50 NPT +2,95" (E-147). Códigos a confirmar.
-  Respaldo: 99_archivo/respaldos/antes-de-E152-mleaders-y-entregables/. Sin commit.
+  -> Resuelto en E-156: E-DU-001..011 (no 002..012), leyenda actualizada; el pliego ya los lista así (E-154).
+  Respaldo: 99_archivo/respaldos/antes-de-E155-mleaders-y-entregables/ (renombrada desde antes-de-E152-...). Sin commit.
 
 [2026-12-18] E-154 | Pliego 08_pliego: sin fondos de color, redacción sin ":" ni ";" sueltos, listado de planos actualizado (pedido del usuario)
   (Nota: hay dos entradas E-152, la de la planilla sin cantidades y la de MULTILEADER/entregables de la otra sesión; E-153 queda libre.)
@@ -1853,6 +1854,11 @@ Para mejorar el harness:
   referencias y tablero revisados en imagen. DWG exportados: PTA-TABLEROS, XREF_Master, UNIFILAR-TS-CDM-01..11.
   08_pliego: la otra sesión (E-154) ya lista E-DU-001..011, uno por tablero; coincide.
   Respaldo: 99_archivo/respaldos/antes-de-E156-leyendas-tablero-numeracion-DU/. Sin commit.
+  Numeración del log: esta entrada se escribió como E-153 y la de MULTILEADER/entregables como E-152; las dos chocaban con la otra
+  sesión (E-152 planilla sin cantidades, E-154 pliego), así que pasaron a E-155 y E-156. Se renombraron también sus carpetas de
+  respaldo y las referencias en los comentarios de unifilar_compacto_v6.py, unificar_planos.py, mleader_optimizar_v6.py,
+  generar_entregables.sh, leyenda_layouts_v6.py y tableros_v6.py (solo comentarios; no cambia ningún resultado).
+  La nota de E-154 ("hay dos entradas E-152 ... E-153 queda libre") quedó desactualizada por esto; no se editó por ser de la otra sesión.
 
 [2026-12-18] E-157 | Memorias E-MC y síntesis E-SP exportadas a .docx con la plantilla del usuario (pedido del usuario)
   Plantilla: 07_memorias/plantilla.docx (no se modifica). Script: 07_memorias/_fuentes/exportar_docx.py (pandoc con la plantilla
@@ -1867,3 +1873,34 @@ Para mejorar el harness:
     columna según contenido.
   Verificado: los 22 archivos con código, tablero y fecha correctos; MC-001 (23 pág.) y SP-002 (7 pág.) revisados en imagen
   (PDF por Word). Para regenerar tras cambiar los .md: py 07_memorias/_fuentes/exportar_docx.py. Sin commit.
+
+[2026-12-18] E-158 | Tabla de resultados de las MC compacta, síntesis sin referencias, unifilares C/W/LBS, PDF de MC/SP y unifilares (pedido del usuario)
+  1) MC, tabla "Resultados de los Circuitos Salientes" (generar_mc_sp.py; la plantilla 00_plantillas/e_mc_8.md NO se toca, la
+     fila y el encabezado se reemplazan en memoria): Circuito = Cnn (antes NN-Wnn, que es el cable); Protección abreviada
+     "MCB 4P C 40A 6kA; RCCB 4P 40A 300mA tipo B (común con Cnn)" (MCB hasta 63 A, MCCB arriba); sin columna Datos
+     Eléctricos; Conductores empieza con el cable "Wnn: ..."; Instalación "E: 27,3m" (método: largo). Párrafo de
+     abreviaturas debajo de la tabla (MCB, MCCB, RCCB, métodos E/B2, Cnn/Wnn).
+  2) SP: sin la sección "Referencias de Ingeniería" (cortada en memoria de e_sp_2.md); en su tabla el circuito también es Cnn.
+  3) exportar_docx.py: el índice queda solo en la página 2 (salto de página después del índice); además exporta .pdf con
+     Word (actualiza índice y campos, guarda el .docx y exporta). Opción --no-pdf.
+  4) Unifilares (unifilar_compacto_v6.py): fila DESIGNACIÓN = C01..; flecha de salida (cable_arrow_out) con TAG W01..;
+     cada seccionador a pie de máquina (switch_disconnector) con TAG LBS-01..; recuadro del LBS 3 mm más ancho para el tag.
+     generar_mc_sp.py lee ahora "Cnn" del unifilar para tomar la designación del cable.
+     Verificado: 0 líneas dentro de símbolos (verificar_unifilar_simbolos_v6.py), 0 textos encimados (overlaps_sld.py, 01-05),
+     E-DU-001 y E-DU-002 revisados en imagen. DWG regenerados: 02_planos/UNIFILAR-TS-CDM-NN.dwg y entregable E-DU-001..011.
+  5) PDF de unifilares: mejoras-harness/unifilares_pdf.py (ezdxf, vectorial, A3 1:1, una página por lámina, grises) ->
+     02_planos/entregable/107-...-E-DU-0NN-TS-CDM-NN_Diagrama_Unifilar.pdf. OCS --export no escribe PDF.
+  Pendiente / a revisar: el listado de cables, el pliego y los rótulos de planta siguen con la designación de proyecto
+  NN-Wnn (única entre tableros); en unifilar y MC el cable es Wnn dentro de su tablero.
+  Respaldo: 99_archivo/respaldos/antes-de-E158-tabla-mc-compacta/. Sin commit.
+
+[2026-12-18] E-159 | Análisis del proyecto: mejoras del harness y formulario de inicio (pedido del usuario)
+  Pedido: analizar todo el proyecto y crear un .log de mejoras del harness, optimizaciones y, sobre todo, un formulario para
+  completar al comenzar un proyecto eléctrico, con solo datos del proyecto (la carga, no la sección del cable).
+  Archivo nuevo: mejoras-harness-y-formulario-inicial.log (raíz del proyecto). Fuentes: E-001 a E-158, H-001 a H-028, scripts de
+  mejoras-harness, inputs de 04_calculo-bt* y 05_dibujo, cuestionario existente de 291-lv-module y 291-dwg-module.
+  Contenido: diagnóstico del ida y vuelta (6 causas); formulario de inicio en 8 bloques (A identificación, B archivos y fuente de
+  verdad, C fuentes, D cargas, E sitio y alturas, F estándares y preferencias, G entregables, H cierre), cada campo con el ejemplo
+  de este proyecto y las entradas del log que evita; lista de lo que NO se pregunta; propuesta "harness.py intake" sobre el
+  cuestionario existente con un project-brief.json único; 20 mejoras LV, 14 DWG, 9 de lectura de entradas, 12 de flujo.
+  No se modificó ningún harness, plano, dato ni documento. Sin commit.
