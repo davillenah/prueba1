@@ -1904,3 +1904,15 @@ Para mejorar el harness:
   de este proyecto y las entradas del log que evita; lista de lo que NO se pregunta; propuesta "harness.py intake" sobre el
   cuestionario existente con un project-brief.json único; 20 mejoras LV, 14 DWG, 9 de lectura de entradas, 12 de flujo.
   No se modificó ningún harness, plano, dato ni documento. Sin commit.
+
+[2026-12-18] E-160 | Formulario de inicio como HTML sin conexión (pedido del usuario, sigue a E-159)
+  Carpeta nueva: 00_plantillas/formulario-inicio/ (preguntas-inicio.json, plantilla-formulario.html, construir_formulario.py,
+  cuestionario-inicio.html, aplicar_formulario.py, README.md). 84 preguntas en los bloques A a H de E-159, con nivel O/R/P y el
+  motivo (E-xxx) de cada una. Mismo esquema y funcionamiento que el cuestionario del harness (291-lv-module core/questionnaire.py:
+  avance en el navegador, descarga answers.json), más casillas múltiples, tablas con pegado desde Excel, "Pendiente" en O/R,
+  "Usar el criterio del harness" en P, nota por pregunta, revisión de faltantes e impresión.
+  aplicar_formulario.py valida todo (tipo, rango, opción, columnas) y solo entonces escribe project-brief.json y
+  supuestos-abiertos.md; con un error o una obligatoria vacía no escribe nada.
+  Probado: página abierta con Edge sin ventana (84 tarjetas, 6 tablas, sin errores), carga simulada de texto, opción,
+  casillas, filas pegadas (coma decimal) y pendiente; aplicar con respuestas válidas, con errores (exit 2) y con una
+  obligatoria vacía (exit 1). El harness no se tocó. Falta (mejora OP-03): conversor project-brief.json -> design-basis.

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulario de inicio de proyecto eléctrico</title>
+<style>
+:root{--ink:#1b1f23;--muted:#5b6570;--line:#d5d9de;--bg:#f6f7f9;--accent:#1f5fbf;--warn:#b35c00;--bad:#c0392b;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:0 1rem 4rem;color:var(--ink);background:var(--bg)}
+h1{font-size:1.35rem;margin:1rem 0 .2rem}h2{font-size:1.1rem;margin:1.6rem 0 .4rem;padding-bottom:.2rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1rem;margin:0}.intro{color:#3b4a5a;margin:.3rem 0 .8rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0}
+.card.done{border-left:4px solid var(--ok)}.card.pend{border-left:4px solid var(--warn)}body.revisado .card.missing{border-left:4px solid var(--bad)}
+.head{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between}
+.badge{font-size:.72rem;padding:.05rem .45rem;border-radius:10px;white-space:nowrap;border:1px solid}
+.b-O{color:var(--bad);border-color:var(--bad)}.b-R{color:var(--warn);border-color:var(--warn)}.b-P{color:var(--muted);border-color:var(--muted)}
+.meta{color:var(--muted);font-size:.82rem;margin:.15rem 0}.why{color:#3b4a5a;font-size:.85rem;margin:.15rem 0}
+.row{display:flex;gap:.5rem;align-items:center;margin-top:.4rem}
+input[type=text],input[type=number],textarea,select{flex:1;width:100%;padding:.4rem;border:1px solid #9aa4af;border-radius:5px;font:inherit;background:#fff}
+.wrong{border-color:var(--bad)!important;background:#fdecea}
+.opts{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:.4rem}.opts label{display:flex;gap:.3rem;align-items:center;cursor:pointer}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.45rem;font-size:.85rem}
+.tools label{display:flex;gap:.25rem;align-items:center;cursor:pointer;color:var(--muted)}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;font-size:.85rem}
+button.main{padding:.45rem .9rem;border:0;border-radius:6px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+button.sec{padding:.45rem .9rem;border:1px solid var(--accent);border-radius:6px;background:#fff;color:var(--accent);font:inherit;cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:.55rem 0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bar .grow{flex:1}.prog{font-size:.88rem}
+table{border-collapse:collapse;width:100%;margin-top:.4rem;font-size:.85rem}
+th,td{border:1px solid var(--line);padding:2px}th{background:#eef1f4;font-weight:600;text-align:left;padding:3px 5px}
+td input,td select{border:0;padding:.25rem;border-radius:0}
+.tablewrap{overflow-x:auto}
+.paste{display:none;margin-top:.4rem}.paste.open{display:block}
+.note{display:none;margin-top:.4rem}.note.open{display:block}
+#review{display:none;background:#fff;border:1px solid var(--bad);border-radius:8px;padding:.6rem 1rem;margin:.6rem 0}
+#review.open{display:block}#review li{cursor:pointer;color:var(--accent)}
+.disabled{opacity:.45;pointer-events:none}
+@media print{.bar,.tools,.paste,button,.link{display:none!important}body{background:#fff;max-width:none}.card{break-inside:avoid}}
+</style></head><body>
+<h1 id="title"></h1>
+<p class="meta" id="version"></p>
+<p class="intro" id="intro"></p>
+<div class="bar">
+  <span class="prog" id="progress"></span><span class="grow"></span>
+  <button class="sec" id="btnReview">Revisar faltantes</button>
+  <button class="main" id="btnSave">Guardar answers.json</button>
+  <button class="sec" id="btnPrint">Imprimir / PDF</button>
+  <label class="link">Cargar answers.json <input id="load" type="file" accept=".json" hidden></label>
+</div>
+<div id="review"><b>Obligatorias sin responder ni marcar pendiente:</b><ul id="reviewList"></ul></div>
+<div id="form"></div>
+<script id="data" type="application/json">{"titulo": "Formulario de inicio de proyecto eléctrico", "version": "1.0 (2026-12-18)", "intro": "Complete solo datos del proyecto. No se piden secciones de cable, protecciones, factores ni anchos de bandeja: eso lo calcula el harness. Si un dato no se conoce, marque «Pendiente»: el harness adopta un supuesto del lado seguro y lo lista al final. En las preferencias (bloque F) puede elegir «Usar el criterio del harness».", "niveles": {"O": "Obligatorio", "R": "Recomendado: si falta, el harness adopta un supuesto y lo informa", "P": "Preferencia: si falta, el harness usa su criterio por defecto"}, "bloques": [{"id": "A", "titulo": "A. Identificación y codificación"}, {"id": "B", "titulo": "B. Archivos de entrada y fuente de verdad"}, {"id": "C", "titulo": "C. Fuentes de alimentación"}, {"id": "D", "titulo": "D. Cargas (la carga, nunca la sección)"}, {"id": "E", "titulo": "E. Sitio, alturas y restricciones de obra"}, {"id": "F", "titulo": "F. Estándares del cliente y preferencias del proyectista"}, {"id": "G", "titulo": "G. Entregables"}, {"id": "H", "titulo": "H. Cierre"}], "preguntas": [{"id": "A1", "bloque": "A", "nivel": "O", "type": "text", "path": "identificacion.cliente", "label": "Cliente", "placeholder": "Nombre del cliente"}, {"id": "A1b", "bloque": "A", "nivel": "O", "type": "text", "path": "identificacion.obra", "label": "Obra / proyecto"}, {"id": "A1c", "bloque": "A", "nivel": "O", "type": "text", "path": "identificacion.sitio", "label": "Sitio y localidad", "placeholder": "Planta, ciudad, provincia"}, {"id": "A1d", "bloque": "A", "nivel": "O", "type": "choice", "path": "identificacion.pais", "label": "País (define la norma que aplica el harness)", "options": [{"value": "AR", "label": "Argentina (AEA 90364)"}, {"value": "CL", "label": "Chile"}, {"value": "UY", "label": "Uruguay"}, {"value": "ES", "label": "España"}, {"value": "otro", "label": "Otro (indicar en notas)"}]}, {"id": "A2", "bloque": "A", "nivel": "O", "type": "note", "path": "identificacion.alcance", "label": "Alcance en una o dos líneas", "placeholder": "Ej.: alimentación eléctrica de equipos HVAC VRV desde blindobarras existentes"}, {"id": "A3", "bloque": "A", "nivel": "R", "type": "text", "path": "codificacion.formato", "label": "Formato de código de documento del cliente", "placeholder": "Ej.: 107-XXXX-SOXXXXXX-E-<TIPO>-<NNN>-<descripción>", "why": "E-001, E-009: códigos sin definir durante todo el proyecto"}, {"id": "A3b", "bloque": "A", "nivel": "R", "type": "note", "path": "codificacion.valores", "label": "Valores ya conocidos de los campos del código (XXXX, SO, REQ...)", "placeholder": "Ej.: XXXX = pendiente; SO = pendiente"}, {"id": "A4", "bloque": "A", "nivel": "O", "type": "multi", "path": "entregables.documentos", "label": "Documentos a entregar", "options": [{"value": "PL", "label": "Planos de planta (E-PL)"}, {"value": "DU", "label": "Diagramas unifilares (E-DU)"}, {"value": "MC", "label": "Memorias de cálculo (E-MC)"}, {"value": "SP", "label": "Síntesis de proyecto (E-SP)"}, {"value": "LC", "label": "Listado de cables (E-LC)"}, {"value": "PC", "label": "Planilla de cotización (PC)"}, {"value": "PET", "label": "Pliego de especificaciones (PET)"}, {"value": "otro", "label": "Otro (indicar en notas)"}]}, {"id": "A4b", "bloque": "A", "nivel": "O", "type": "choice", "path": "codificacion.numeracion", "label": "Numeración de documentos", "options": [{"value": "por_tipo", "label": "Cada tipo numera desde 001 por su cuenta"}, {"value": "global", "label": "Correlativa para todo el proyecto"}], "why": "E-155, E-156: unifilares renumerados dos veces"}, {"id": "A4c", "bloque": "A", "nivel": "O", "type": "choice", "path": "entregables.un_archivo_por_documento", "label": "¿Un archivo por documento? (por ejemplo, un DWG por unifilar)", "options": [{"value": "si", "label": "Sí"}, {"value": "no", "label": "No, se pueden agrupar"}], "why": "E-149 -> E-155"}, {"id": "A5", "bloque": "A", "nivel": "R", "type": "table", "path": "plantillas", "label": "Plantillas del cliente", "help": "Una fila por plantilla. Puede pegar desde Excel (tipo y ruta en dos columnas).", "why": "E-080, E-083, E-157: el rótulo del harness se reemplazó después por el del cliente", "columns": [{"key": "tipo", "label": "Tipo", "type": "choice", "options": ["Rótulo A0", "Rótulo A1", "Rótulo A3", "Plantilla Word", "Plantilla MC", "Plantilla SP", "Planilla de cotización", "Pliego base", "Otro"]}, {"key": "ruta", "label": "Ruta del archivo", "type": "text"}]}, {"id": "A6", "bloque": "A", "nivel": "R", "type": "text", "path": "identificacion.revision", "label": "Revisión inicial, estado y fecha de emisión", "placeholder": "Ej.: Rev 00 – Emitido para licitación – dd/mm/aaaa"}, {"id": "B1", "bloque": "B", "nivel": "O", "type": "table", "path": "archivos", "label": "Archivos de entrada y su rol", "help": "Una fila por archivo o carpeta. Marque «No usar» lo que esté descartado (no se deduce del nombre).", "why": "E-034 (plano equivocado), E-101/E-103 (archivos inconsistentes), E-137 (librería CAD no revisada)", "columns": [{"key": "ruta", "label": "Ruta", "type": "text"}, {"key": "rol", "label": "Rol", "type": "choice", "options": ["Base planta", "Base techo / terraza", "Plano de otra disciplina", "Eléctrico existente", "Documentación del fabricante", "Unifilar modelo del cliente", "Librería CAD", "Imagen guía", "Pliego / especificación", "No usar"]}, {"key": "notas", "label": "Notas", "type": "text"}]}, {"id": "B2", "bloque": "B", "nivel": "O", "type": "choice", "path": "fuente_de_verdad", "label": "Si el plano y la documentación del fabricante no coinciden, ¿qué manda?", "options": [{"value": "plano", "label": "El plano (cantidad y ubicación de unidades)"}, {"value": "fabricante", "label": "La documentación del fabricante"}, {"value": "preguntar", "label": "Preguntar caso por caso (con imagen)"}], "why": "E-099 -> E-110: cinco versiones de tableros y cálculo por cambiar esta regla"}, {"id": "B3", "bloque": "B", "nivel": "R", "type": "choice", "path": "dibujo.unidades", "label": "Unidades de los planos base", "options": [{"value": "m", "label": "Metros"}, {"value": "mm", "label": "Milímetros"}, {"value": "mixto", "label": "Distintas según archivo (indicar en notas)"}]}, {"id": "B3b", "bloque": "B", "nivel": "R", "type": "note", "path": "dibujo.referencia_comun", "label": "Punto común entre archivos y desplazamientos conocidos", "placeholder": "Ej.: círculo «centro» en Defpoints; techo = planta + 500 m en X", "why": "E-033, E-035, E-072, H-013"}, {"id": "B4", "bloque": "B", "nivel": "R", "type": "table", "path": "dibujo.capas", "label": "Dónde está cada elemento (si se sabe)", "help": "Si no se sabe, déjelo vacío: el harness propone con imagen y se confirma una sola vez.", "why": "E-011 a E-025, E-134, E-140, E-142", "columns": [{"key": "elemento", "label": "Elemento", "type": "choice", "options": ["Fuente / blindobarra", "Equipos a alimentar", "Montantes de otra disciplina", "Bandejas existentes", "Plataformas", "Escaleras de acceso", "Muros / obstáculos", "Ejes / grilla", "Otro"]}, {"key": "capa", "label": "Capa o bloque", "type": "text"}, {"key": "archivo", "label": "Archivo", "type": "text"}]}, {"id": "B5", "bloque": "B", "nivel": "R", "type": "note", "path": "cargas.punto_conexion", "label": "Punto de conexión eléctrica de cada modelo de equipo", "placeholder": "Imagen marcada (ruta) o bloque/elemento del plano que lo indica", "why": "E-046, E-047, E-107, E-110: puntos fuera del equipo"}, {"id": "C1", "bloque": "C", "nivel": "O", "type": "choice", "path": "suministro.tipo_fuente", "label": "Tipo de fuente", "options": [{"value": "blindobarra", "label": "Blindobarra"}, {"value": "tablero", "label": "Tablero existente"}, {"value": "transformador", "label": "Transformador"}, {"value": "otro", "label": "Otro (indicar en notas)"}]}, {"id": "C2", "bloque": "C", "nivel": "O", "type": "number", "path": "suministro.tension_linea_v", "label": "Tensión de línea", "unit": "V", "min": 100, "max": 1000, "why": "E-014"}, {"id": "C2b", "bloque": "C", "nivel": "O", "type": "number", "path": "suministro.tension_fase_v", "label": "Tensión de fase", "unit": "V", "min": 50, "max": 600}, {"id": "C2c", "bloque": "C", "nivel": "O", "type": "choice", "path": "suministro.frecuencia_hz", "label": "Frecuencia", "options": [{"value": "50", "label": "50 Hz"}, {"value": "60", "label": "60 Hz"}]}, {"id": "C2d", "bloque": "C", "nivel": "O", "type": "choice", "path": "suministro.esquema", "label": "Esquema de conexión a tierra", "options": [{"value": "TN-S", "label": "TN-S"}, {"value": "TN-C-S", "label": "TN-C-S"}, {"value": "TT", "label": "TT"}, {"value": "IT", "label": "IT"}]}, {"id": "C3", "bloque": "C", "nivel": "O", "type": "table", "path": "suministro.fuentes", "label": "Fuentes disponibles", "help": "Una fila por blindobarra o tablero. Carga existente vacía = desconocida.", "why": "E-120, E-129, E-131 (carga existente sin dato), E-147 (altura de la blindobarra)", "columns": [{"key": "codigo", "label": "Código del cliente", "type": "text"}, {"key": "nominal_a", "label": "Nominal (A)", "type": "number"}, {"key": "ubicacion", "label": "Ubicación / eje", "type": "text"}, {"key": "npt_m", "label": "Altura NPT (m)", "type": "number"}, {"key": "carga_existente_a", "label": "Carga existente (A)", "type": "number"}, {"key": "usable", "label": "¿Se puede usar?", "type": "choice", "options": ["Sí", "No"]}]}, {"id": "C5", "bloque": "C", "nivel": "R", "type": "number", "path": "suministro.icc_ka", "label": "Nivel de cortocircuito en el punto de conexión", "unit": "kA", "min": 0.1, "max": 200, "why": "E-074, E-144: sin dato en todo el proyecto (se adoptó 6 kA)"}, {"id": "C6", "bloque": "C", "nivel": "R", "type": "note", "path": "suministro.no_usar", "label": "Fuentes reservadas o que no se deben usar, y por qué"}, {"id": "D1", "bloque": "D", "nivel": "O", "type": "table", "path": "cargas.equipos", "label": "Equipos a alimentar", "help": "Una fila por modelo y ubicación. Basta corriente nominal (o MCA) o potencia con cos φ. Puede pegar desde Excel en este orden de columnas. Si la tabla sale de la documentación del fabricante, marque la opción de abajo y el harness la arma para confirmar.", "why": "E-018, E-023, E-074, E-091: corrientes y modelos deducidos a mano", "alt": "Leer de la documentación del fabricante (bloque B) y devolverla para confirmar", "columns": [{"key": "etiqueta", "label": "Etiqueta en plano", "type": "text"}, {"key": "modelo", "label": "Modelo", "type": "text"}, {"key": "cantidad", "label": "Cant.", "type": "number"}, {"key": "sistema", "label": "Sistema / grupo", "type": "text"}, {"key": "corriente_a", "label": "Corriente (A)", "type": "number"}, {"key": "potencia_kw", "label": "Potencia (kW)", "type": "number"}, {"key": "cos_phi", "label": "cos φ", "type": "number"}, {"key": "fases", "label": "Fases", "type": "choice", "options": ["1F", "2F", "3F", "3N"]}, {"key": "tension_v", "label": "Tensión (V)", "type": "number"}, {"key": "ubicacion", "label": "Ubicación / plataforma", "type": "text"}, {"key": "nivel", "label": "Nivel", "type": "choice", "options": ["Planta", "Plataforma", "Terraza", "Otro"]}, {"key": "fuente_dato", "label": "Fuente del dato", "type": "choice", "options": ["Placa", "Fabricante", "Catálogo", "Estimado"]}]}, {"id": "D2", "bloque": "D", "nivel": "O", "type": "note", "path": "cargas.totales_control", "label": "Totales de control por tipo de equipo", "placeholder": "Ej.: 23 sistemas exteriores = 69 módulos; 44 interiores tipo A + 2 tipo B", "why": "E-092, E-093: faltaban 3 interiores y 2 módulos y nadie lo detectó hasta contar"}, {"id": "D3", "bloque": "D", "nivel": "R", "type": "number", "path": "cargas.simultaneidad", "label": "Simultaneidad dada por el cliente", "unit": "0 a 1", "min": 0.1, "max": 1, "help": "Si no hay dato, marque Pendiente: se usa 1,0 y se informa.", "why": "E-094"}, {"id": "D4", "bloque": "D", "nivel": "R", "type": "text", "path": "cargas.reserva", "label": "Reserva o cargas futuras pedidas por el cliente", "placeholder": "Ej.: 20 % por tablero; ninguna"}, {"id": "D5", "bloque": "D", "nivel": "R", "type": "note", "path": "cargas.otras_disciplinas", "label": "Cargas fuera del alcance que comparten fuente o canalización"}, {"id": "E1a", "bloque": "E", "nivel": "O", "type": "number", "path": "alturas.npt_piso_m", "label": "NPT de piso", "unit": "m", "why": "E-147: las alturas reales llegaron al final y obligaron a regenerar todo"}, {"id": "E1b", "bloque": "E", "nivel": "R", "type": "number", "path": "alturas.npt_plataforma_m", "label": "NPT de plataformas / entrepisos", "unit": "m"}, {"id": "E1c", "bloque": "E", "nivel": "R", "type": "number", "path": "alturas.npt_canalizacion_m", "label": "Altura disponible para canalizaciones (bajo plataforma o cielorraso)", "unit": "m"}, {"id": "E1d", "bloque": "E", "nivel": "O", "type": "number", "path": "alturas.npt_equipos_m", "label": "NPT de los equipos a alimentar", "unit": "m"}, {"id": "E1e", "bloque": "E", "nivel": "R", "type": "number", "path": "alturas.npt_terraza_m", "label": "NPT de terraza / cubierta", "unit": "m"}, {"id": "E1f", "bloque": "E", "nivel": "R", "type": "note", "path": "alturas.otras", "label": "Otras alturas (si difieren por zona)"}, {"id": "E2", "bloque": "E", "nivel": "O", "type": "choice", "path": "sitio.vehiculos", "label": "¿Circulan vehículos bajo los recorridos?", "options": [{"value": "no", "label": "No"}, {"value": "si_aplica", "label": "Sí: aplicar la altura mínima de la norma"}, {"value": "si_no_afecta", "label": "Sí, pero no afecta (justificar en notas)"}], "why": "E-064, E-065"}, {"id": "E3", "bloque": "E", "nivel": "R", "type": "note", "path": "sitio.estructura", "label": "Estructura: dónde se puede colgar o apoyar", "placeholder": "Ej.: plataformas aéreas sin columnas, se cuelga de la losa", "why": "E-043"}, {"id": "E4", "bloque": "E", "nivel": "O", "type": "choice", "path": "sitio.accesibilidad", "label": "¿Un tablero puede alimentar equipos de otra plataforma o nivel?", "options": [{"value": "no", "label": "No (no se baja para volver a subir)"}, {"value": "si", "label": "Sí"}, {"value": "segun_caso", "label": "Según el caso (explicar en notas)"}], "why": "E-097"}, {"id": "E5", "bloque": "E", "nivel": "O", "type": "choice", "path": "sitio.ubicacion_tableros", "label": "Ubicación de tableros", "options": [{"value": "usuario", "label": "La dibujo yo en el plano de tableros"}, {"value": "harness", "label": "La propone el harness y la confirmo"}], "why": "E-036, E-044, E-111"}, {"id": "E6", "bloque": "E", "nivel": "R", "type": "note", "path": "sitio.zonas_prohibidas", "label": "Zonas prohibidas para tableros o recorridos y pasos especiales", "placeholder": "Ductos, escaleras, muros cortafuego, zonas de mantenimiento...", "why": "E-140, E-142"}, {"id": "E7", "bloque": "E", "nivel": "R", "type": "note", "path": "sitio.exposicion", "label": "Tramos a la intemperie o al sol", "why": "E-116"}, {"id": "F1", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.agrupamiento_tableros", "label": "Agrupamiento de cargas en tableros", "options": [{"value": "plataforma", "label": "Uno por plataforma"}, {"value": "sistema", "label": "Uno por sistema"}, {"value": "montante", "label": "Uno por montante"}, {"value": "tope", "label": "Por tope de corriente (indicar abajo)"}], "why": "E-095 a E-110: 5 -> 9 -> 11 -> 8 -> 7 -> 11 tableros"}, {"id": "F1b", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.tope_tablero_a", "label": "Tope de corriente por tablero", "unit": "A", "min": 1}, {"id": "F1c", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.cargas_chicas", "label": "Cargas chicas aisladas", "options": [{"value": "propio", "label": "Tablero propio"}, {"value": "cercano", "label": "Al tablero más cercano"}], "why": "E-105"}, {"id": "F1d", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.zona_compartida", "label": "Plataforma o zona que comparte sistemas", "options": [{"value": "propio", "label": "Tablero propio"}, {"value": "sistema", "label": "Cada equipo con el tablero de su sistema"}], "why": "E-106"}, {"id": "F2", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.tope_fuente_pct", "label": "Carga máxima por fuente", "unit": "% de la nominal", "min": 10, "max": 100, "why": "E-129"}, {"id": "F3a", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.material.acometidas", "label": "Material y aislación de acometidas a tableros", "options": [{"value": "Al_XLPE", "label": "Aluminio XLPE"}, {"value": "Al_PVC", "label": "Aluminio PVC"}, {"value": "Cu_XLPE", "label": "Cobre XLPE"}, {"value": "Cu_PVC", "label": "Cobre PVC"}], "why": "E-114"}, {"id": "F3b", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.material.circuitos_grandes", "label": "Material de circuitos a equipos grandes / exteriores", "options": [{"value": "Al_XLPE", "label": "Aluminio XLPE"}, {"value": "Al_PVC", "label": "Aluminio PVC"}, {"value": "Cu_XLPE", "label": "Cobre XLPE"}, {"value": "Cu_PVC", "label": "Cobre PVC"}]}, {"id": "F3c", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.material.circuitos_chicos", "label": "Material de circuitos a equipos chicos / interiores", "options": [{"value": "Al_XLPE", "label": "Aluminio XLPE"}, {"value": "Al_PVC", "label": "Aluminio PVC"}, {"value": "Cu_XLPE", "label": "Cobre XLPE"}, {"value": "Cu_PVC", "label": "Cobre PVC"}], "why": "E-125"}, {"id": "F3d", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.ternas_max", "label": "Máximo de ternas en paralelo (siempre en pares si es más de una)", "unit": "ternas", "min": 1, "max": 8, "why": "E-114"}, {"id": "F4", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.seccion_minima_mm2", "label": "Sección mínima de proyecto para todo circuito", "unit": "mm²", "min": 1, "max": 50, "why": "E-126"}, {"id": "F5a", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.canalizacion.bandeja", "label": "Tipo de bandeja", "options": [{"value": "escalera", "label": "Escalera"}, {"value": "perforada", "label": "Perforada"}, {"value": "lisa", "label": "Lisa / ciega"}], "why": "E-114, E-118"}, {"id": "F5b", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.canalizacion.ancho_min_mm", "label": "Ancho mínimo de bandeja", "unit": "mm", "min": 50, "max": 900, "why": "E-119"}, {"id": "F5c", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.canalizacion.tapa_exterior", "label": "Tapa en bandejas a la intemperie", "options": [{"value": "si", "label": "Sí"}, {"value": "no", "label": "No"}], "why": "E-127"}, {"id": "F5d", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.canalizacion.exterior", "label": "Canalización en terraza / exterior", "options": [{"value": "bandeja", "label": "Bandeja"}, {"value": "cano", "label": "Caño"}], "why": "E-117"}, {"id": "F5e", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.canalizacion.bajadas", "label": "Bajadas desde la bandeja a cada equipo", "options": [{"value": "cano", "label": "Caño"}, {"value": "flexible", "label": "Caño flexible"}, {"value": "bandeja", "label": "Bandeja"}]}, {"id": "F6", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.seccionador_pie_maquina", "label": "Seccionador a pie de máquina", "options": [{"value": "todos", "label": "En todos los equipos"}, {"value": "grandes", "label": "Solo equipos grandes / exteriores"}, {"value": "ninguno", "label": "Ninguno"}], "why": "E-085 -> E-105"}, {"id": "F7", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.conexion_fuente", "label": "Conexión a la fuente (plug-in o salida)", "options": [{"value": "lbs", "label": "Solo seccionador"}, {"value": "lbs_fusible", "label": "Seccionador con fusibles"}, {"value": "interruptor", "label": "Interruptor"}], "why": "E-144"}, {"id": "F8", "bloque": "F", "nivel": "P", "type": "text", "path": "criterios.unifilar.modelo", "label": "Unifilar modelo del cliente a imitar (ruta)", "why": "E-077, E-085: el unifilar se rehízo para parecerse al modelo"}, {"id": "F8b", "bloque": "F", "nivel": "P", "type": "multi", "path": "criterios.unifilar.columnas_tabla", "label": "Columnas de la tabla de circuitos del unifilar", "options": [{"value": "designacion", "label": "Designación"}, {"value": "destino", "label": "Destino / equipo"}, {"value": "seccion", "label": "Sección"}, {"value": "fase", "label": "Fase"}, {"value": "potencia", "label": "Potencia"}, {"value": "ib", "label": "Ib"}, {"value": "largo", "label": "Largo"}, {"value": "caida", "label": "Caída"}], "why": "E-086"}, {"id": "F9", "bloque": "F", "nivel": "P", "type": "text", "path": "criterios.designaciones", "label": "Designación de circuito / cable / seccionador", "placeholder": "Ej.: C01 / W01 / LBS-01, únicas por tablero", "why": "E-158"}, {"id": "F10", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.nombrar_fabricante", "label": "¿Se puede nombrar al fabricante en planos y documentos?", "options": [{"value": "si", "label": "Sí"}, {"value": "no", "label": "No: solo códigos propios"}], "why": "E-120, E-137"}, {"id": "F11", "bloque": "F", "nivel": "P", "type": "text", "path": "criterios.rotulos.ejemplo", "label": "Ejemplo de rótulo de planta (archivo y capa del MULTILEADER)", "why": "E-130, E-136, E-144, E-155: cinco versiones del colocador de rótulos"}, {"id": "F11b", "bloque": "F", "nivel": "P", "type": "number", "path": "criterios.rotulos.angulo", "label": "Ángulo fijo de las líneas de referencia (vacío = libre)", "unit": "°", "min": 0, "max": 90}, {"id": "F12", "bloque": "F", "nivel": "P", "type": "note", "path": "criterios.colores", "label": "Colores: base en gris y color por elemento", "placeholder": "Ej.: base gris; bandejas azul; blindobarra naranja; caños magenta", "why": "E-062, E-069, E-080, E-112"}, {"id": "F13", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.recorrido", "label": "Criterio de recorrido de bandejas", "options": [{"value": "piezas", "label": "Menor cantidad de piezas (rectas por fila)"}, {"value": "largo", "label": "Menor largo"}], "why": "E-066, E-139"}, {"id": "F13b", "bloque": "F", "nivel": "P", "type": "choice", "path": "criterios.sobre_existentes", "label": "Canalizaciones existentes de otras disciplinas", "options": [{"value": "nunca", "label": "Nunca apoyar encima; cruce en escuadra a otro nivel sí"}, {"value": "permitido", "label": "Se puede compartir recorrido"}], "why": "E-140"}, {"id": "F14", "bloque": "F", "nivel": "P", "type": "note", "path": "criterios.otros", "label": "Otros estándares del cliente (especificaciones, marcas aprobadas, reglas internas)"}, {"id": "G1", "bloque": "G", "nivel": "O", "type": "multi", "path": "entregables.formato_cliente", "label": "Formato de entrega al cliente", "options": [{"value": "dwg_sin_xref", "label": "DWG sin XREF"}, {"value": "dwg_xref", "label": "DWG con XREF"}, {"value": "pdf", "label": "PDF"}, {"value": "dxf", "label": "DXF"}], "why": "E-149, E-155"}, {"id": "G1b", "bloque": "G", "nivel": "R", "type": "choice", "path": "entregables.formato_trabajo", "label": "Formato de trabajo del equipo", "options": [{"value": "dxf", "label": "DXF editable"}, {"value": "dwg", "label": "DWG"}]}, {"id": "G1c", "bloque": "G", "nivel": "R", "type": "text", "path": "entregables.version_dwg", "label": "Versión de DWG pedida", "placeholder": "Ej.: 2018"}, {"id": "G2", "bloque": "G", "nivel": "O", "type": "table", "path": "entregables.laminas", "label": "Formato y escala de cada tipo de lámina", "why": "E-077, E-081", "columns": [{"key": "documento", "label": "Documento", "type": "text"}, {"key": "formato", "label": "Formato", "type": "choice", "options": ["A0", "A1", "A2", "A3", "A4"]}, {"key": "escala", "label": "Escala", "type": "text"}]}, {"id": "G3", "bloque": "G", "nivel": "R", "type": "multi", "path": "entregables.memorias", "label": "Formato de memorias y síntesis", "options": [{"value": "md", "label": "Markdown"}, {"value": "docx", "label": "Word con plantilla"}, {"value": "pdf", "label": "PDF"}], "why": "E-157, E-158"}, {"id": "G4", "bloque": "G", "nivel": "R", "type": "choice", "path": "entregables.cotizacion.cantidades", "label": "Planilla de cotización: cantidades", "options": [{"value": "todas", "label": "Con todas las cantidades"}, {"value": "ninguna", "label": "Sin cantidades (cómputo del oferente)"}, {"value": "algunas", "label": "Solo algunas (indicar abajo)"}], "why": "E-145 -> E-152"}, {"id": "G4b", "bloque": "G", "nivel": "R", "type": "text", "path": "entregables.cotizacion.con_cantidad", "label": "Ítems que sí llevan cantidad", "placeholder": "Ej.: solo los que dependen de los equipos (seccionadores)"}, {"id": "G4c", "bloque": "G", "nivel": "R", "type": "choice", "path": "entregables.cotizacion.agrupacion", "label": "Planilla de cotización: agrupación", "options": [{"value": "global", "label": "Global por rubro"}, {"value": "sistema", "label": "Por sistema / tablero"}], "why": "E-148"}, {"id": "G4d", "bloque": "G", "nivel": "R", "type": "choice", "path": "entregables.cotizacion.existente", "label": "Contenido existente de la planilla base", "options": [{"value": "solo_agregar", "label": "No tocar: solo agregar"}, {"value": "reemplazar", "label": "Se puede borrar lo que no aplique"}], "why": "E-145, E-151"}, {"id": "G5", "bloque": "G", "nivel": "R", "type": "text", "path": "entregables.pliego.secciones", "label": "Pliego: secciones a completar", "placeholder": "Ej.: 2.1 y la parte eléctrica del punto 4"}, {"id": "G5b", "bloque": "G", "nivel": "R", "type": "note", "path": "entregables.pliego.redaccion", "label": "Pliego: reglas de redacción y formato", "placeholder": "Ej.: sin resaltados ni fondos; sin «:» ni «;» en medio de la oración", "why": "E-154"}, {"id": "H1", "bloque": "H", "nivel": "R", "type": "note", "path": "cierre.datos_faltantes", "label": "Datos que ya sabe que faltan y cuándo llegan"}, {"id": "H2", "bloque": "H", "nivel": "R", "type": "choice", "path": "cierre.trabajo_paralelo", "label": "¿Otra sesión o persona trabaja a la vez en el proyecto o en el harness?", "options": [{"value": "no", "label": "No"}, {"value": "proyecto", "label": "Sí, en el proyecto"}, {"value": "harness", "label": "Sí, en el harness"}, {"value": "ambos", "label": "Sí, en ambos"}], "why": "E-104, E-155"}, {"id": "H3", "bloque": "H", "nivel": "R", "type": "note", "path": "cierre.notas", "label": "Notas generales"}], "proyecto": "", "answers": {}}</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const PEND = "__pendiente__", HARN = "__harness__";
+const KEY = "formulario-inicio-" + D.version;
+const A = Object.assign({}, D.answers || {}, JSON.parse(localStorage.getItem(KEY) || "{}"));
+A._notas = A._notas || {};
+const cards = {};
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "dataset") Object.assign(e.dataset, v); else e[k] = v; }
+  kids.flat().forEach(k => k != null && e.append(k));
+  return e;
+}
+function persist() { localStorage.setItem(KEY, JSON.stringify(A)); count(); }
+function special(v) { return v === PEND || v === HARN; }
+function answered(q) {
+  const v = A[q.id];
+  if (v === undefined || v === null || v === "") return false;
+  if (Array.isArray(v)) return v.length > 0;
+  if (q.type === "table" && typeof v === "object") return v.alt || (v.filas || []).length > 0;
+  return true;
+}
+function state(q) {
+  const v = A[q.id];
+  if (v === PEND || v === HARN) return "pend";
+  if (answered(q)) return "done";
+  return q.nivel === "O" ? "missing" : "";
+}
+function paint(q) { const c = cards[q.id]; c.classList.remove("done", "pend", "missing"); const s = state(q); if (s) c.classList.add(s); }
+
+function input(q, onSet) {
+  const v = special(A[q.id]) ? undefined : A[q.id];
+  if (q.type === "choice") {
+    const box = el("div", {className: "opts"});
+    q.options.forEach(o => {
+      const r = el("input", {type: "radio", name: "q_" + q.id, value: o.value, checked: v === o.value});
+      r.addEventListener("change", () => onSet(o.value));
+      box.append(el("label", {}, r, o.label));
+    });
+    return box;
+  }
+  if (q.type === "multi") {
+    const box = el("div", {className: "opts"});
+    const cur = new Set(Array.isArray(v) ? v : []);
+    q.options.forEach(o => {
+      const c = el("input", {type: "checkbox", value: o.value, checked: cur.has(o.value)});
+      c.addEventListener("change", () => { c.checked ? cur.add(o.value) : cur.delete(o.value); onSet(cur.size ? [...cur] : null); });
+      box.append(el("label", {}, c, o.label));
+    });
+    return box;
+  }
+  if (q.type === "table") return table(q, onSet);
+  const box = q.type === "note"
+    ? el("textarea", {rows: 3, placeholder: q.placeholder || ""})
+    : el("input", {type: q.type === "number" ? "number" : "text", step: "any", placeholder: q.placeholder || ""});
+  if (q.min !== undefined) box.min = q.min;
+  if (q.max !== undefined) box.max = q.max;
+  if (v !== undefined) box.value = v;
+  box.addEventListener("input", () => {
+    if (box.value.trim() === "") { box.classList.remove("wrong"); return onSet(null); }
+    if (q.type === "number") {
+      const n = Number(box.value.replace(",", "."));
+      const bad = Number.isNaN(n) || (q.min !== undefined && n < q.min) || (q.max !== undefined && n > q.max);
+      box.classList.toggle("wrong", bad);
+      return onSet(bad ? null : n);
+    }
+    onSet(box.value);
+  });
+  const row = el("div", {className: "row"}, box);
+  if (q.unit) row.append(el("span", {className: "meta", textContent: q.unit}));
+  return row;
+}
+
+function table(q, onSet) {
+  const v = (A[q.id] && typeof A[q.id] === "object" && !Array.isArray(A[q.id])) ? A[q.id] : {filas: [], alt: false};
+  const data = {filas: (v.filas || []).map(r => Object.assign({}, r)), alt: !!v.alt};
+  const wrap = el("div");
+  const tw = el("div", {className: "tablewrap"});
+  const save = () => {
+    const filas = data.filas.filter(r => Object.values(r).some(x => x !== "" && x != null));
+    onSet(filas.length || data.alt ? {filas, alt: data.alt} : null);
+  };
+  const draw = () => {
+    tw.innerHTML = "";
+    const t = el("table", {}, el("tr", {}, q.columns.map(c => el("th", {textContent: c.label})), el("th", {textContent: ""})));
+    data.filas.forEach((r, i) => {
+      const tr = el("tr");
+      q.columns.forEach(c => {
+        let f;
+        if (c.type === "choice") {
+          f = el("select", {}, el("option", {value: "", textContent: "—"}), c.options.map(o => el("option", {value: o, textContent: o})));
+          f.value = r[c.key] ?? "";
+          f.addEventListener("change", () => { r[c.key] = f.value; save(); });
+        } else {
+          f = el("input", {type: c.type === "number" ? "number" : "text", step: "any", value: r[c.key] ?? ""});
+          f.addEventListener("input", () => { r[c.key] = c.type === "number" && f.value !== "" ? Number(f.value) : f.value; save(); });
+        }
+        tr.append(el("td", {}, f));
+      });
+      const del = el("button", {className: "link", textContent: "✕", title: "Quitar fila"});
+      del.addEventListener("click", () => { data.filas.splice(i, 1); draw(); save(); });
+      tr.append(el("td", {}, del));
+      t.append(tr);
+    });
+    tw.append(t);
+  };
+  const add = el("button", {className: "link", textContent: "+ Agregar fila"});
+  add.addEventListener("click", () => { data.filas.push({}); draw(); });
+  const pasteBox = el("div", {className: "paste"});
+  const ta = el("textarea", {rows: 5, placeholder: "Pegue aquí filas copiadas de Excel, columnas en este orden: " + q.columns.map(c => c.label).join(" | ")});
+  const ok = el("button", {className: "sec", textContent: "Agregar filas pegadas"});
+  ok.addEventListener("click", () => {
+    ta.value.split(/\r?\n/).filter(l => l.trim()).forEach(line => {
+      const cells = line.split("\t"), r = {};
+      q.columns.forEach((c, i) => {
+        let x = (cells[i] ?? "").trim();
+        if (c.type === "number" && x !== "") { const n = Number(x.replace(",", ".")); x = Number.isNaN(n) ? "" : n; }
+        r[c.key] = x;
+      });
+      data.filas.push(r);
+    });
+    ta.value = ""; pasteBox.classList.remove("open"); draw(); save();
+  });
+  pasteBox.append(ta, el("div", {className: "row"}, ok));
+  const pasteBtn = el("button", {className: "link", textContent: "Pegar desde Excel"});
+  pasteBtn.addEventListener("click", () => pasteBox.classList.toggle("open"));
+  const tools = el("div", {className: "tools"}, add, pasteBtn);
+  if (q.alt) {
+    const c = el("input", {type: "checkbox", checked: data.alt});
+    c.addEventListener("change", () => { data.alt = c.checked; tw.classList.toggle("disabled", c.checked); save(); });
+    tools.append(el("label", {}, c, q.alt));
+    tw.classList.toggle("disabled", data.alt);
+  }
+  if (!data.filas.length) data.filas.push({});
+  draw();
+  wrap.append(tw, tools, pasteBox);
+  return wrap;
+}
+
+function card(q) {
+  const c = el("section", {className: "card", id: "q-" + q.id});
+  cards[q.id] = c;
+  const body = el("div");
+  const setVal = val => { if (val === null) delete A[q.id]; else A[q.id] = val; flags(); paint(q); persist(); };
+  const ctl = input(q, setVal);
+  body.append(ctl);
+  const tools = el("div", {className: "tools"});
+  const flag = q.nivel === "P" ? HARN : PEND;
+  const flagText = q.nivel === "P" ? "Usar el criterio del harness" : "Pendiente / no se sabe";
+  const fc = el("input", {type: "checkbox", checked: A[q.id] === flag});
+  const flags = () => { fc.checked = A[q.id] === flag; ctl.classList.toggle("disabled", fc.checked); };
+  fc.addEventListener("change", () => {
+    if (fc.checked) A[q.id] = flag; else delete A[q.id];
+    if (fc.checked) { /* limpia la vista del valor */ }
+    flags(); paint(q); persist();
+  });
+  tools.append(el("label", {}, fc, flagText));
+  const noteBox = el("textarea", {rows: 2, className: "note", placeholder: "Nota para esta pregunta", value: A._notas[q.id] || ""});
+  if (A._notas[q.id]) noteBox.classList.add("open");
+  noteBox.addEventListener("input", () => { if (noteBox.value.trim()) A._notas[q.id] = noteBox.value; else delete A._notas[q.id]; persist(); });
+  const nb = el("button", {className: "link", textContent: "Agregar nota"});
+  nb.addEventListener("click", () => noteBox.classList.toggle("open"));
+  tools.append(nb);
+  c.append(...[
+    el("div", {className: "head"}, el("h3", {textContent: q.id + " · " + q.label}), el("span", {className: "badge b-" + q.nivel, textContent: D.niveles[q.nivel].split(":")[0]})),
+    q.help ? el("p", {className: "meta", textContent: q.help}) : null,
+    q.why ? el("p", {className: "why", textContent: "Por qué se pregunta: " + q.why}) : null,
+    body, tools, noteBox].filter(Boolean));
+  flags(); paint(q);
+  return c;
+}
+
+function count() {
+  const all = D.preguntas, ob = all.filter(q => q.nivel === "O");
+  const res = q => answered(q);
+  const obOk = ob.filter(q => res(q) && A[q.id] !== PEND).length;
+  const obPend = ob.filter(q => A[q.id] === PEND).length;
+  const tot = all.filter(res).length;
+  document.getElementById("progress").textContent =
+    `Obligatorias: ${obOk}/${ob.length}` + (obPend ? ` (+${obPend} pendientes)` : "") + ` · Total respondidas: ${tot}/${all.length}`;
+}
+function review() {
+  const list = document.getElementById("reviewList"); list.innerHTML = "";
+  const miss = D.preguntas.filter(q => q.nivel === "O" && !answered(q));
+  miss.forEach(q => { const li = el("li", {textContent: q.id + " · " + q.label}); li.addEventListener("click", () => document.getElementById("q-" + q.id).scrollIntoView({behavior: "smooth", block: "center"})); list.append(li); });
+  if (!miss.length) list.append(el("li", {textContent: "Ninguna: el formulario está completo.", style: "color:#2e7d32;cursor:default"}));
+  document.getElementById("review").classList.add("open");
+  document.body.classList.add("revisado");
+}
+function download() {
+  document.body.classList.add("revisado");
+  const out = Object.assign({_formulario: D.version, _fecha: new Date().toISOString().slice(0, 10)}, A);
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = el("a", {href: URL.createObjectURL(blob), download: "answers.json"});
+  document.body.append(a); a.click(); a.remove();
+  alert("Se descargó answers.json. Guárdelo en la carpeta del proyecto y corra aplicar_formulario.py.");
+}
+
+document.getElementById("title").textContent = D.titulo + (D.proyecto ? " · " + D.proyecto : "");
+document.getElementById("version").textContent = "Versión " + D.version;
+document.getElementById("intro").textContent = D.intro;
+const form = document.getElementById("form");
+D.bloques.forEach(b => {
+  form.append(el("h2", {textContent: b.titulo}));
+  D.preguntas.filter(q => q.bloque === b.id).forEach(q => form.append(card(q)));
+});
+document.getElementById("btnSave").addEventListener("click", download);
+document.getElementById("btnReview").addEventListener("click", review);
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
+document.getElementById("load").addEventListener("change", ev => {
+  ev.target.files[0].text().then(t => {
+    const got = JSON.parse(t); delete got._formulario; delete got._fecha;
+    localStorage.setItem(KEY, JSON.stringify(got)); location.reload();
+  });
+});
+count();
+</script></body></html>
