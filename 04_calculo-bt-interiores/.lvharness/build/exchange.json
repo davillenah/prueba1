@@ -10,7 +10,7 @@
     "id": "design-basis",
     "version": "1.0.0"
    },
-   "revision": "45cb3366be99614dbb017b5867b91b0eefaf9ea76656c9d9528577e5810118d4",
+   "revision": "95d5aba89d30cd509c03c8bf8285dd3942689f55a7cd88906b39116c37ee1be1",
    "outputs": [
     {
      "name": "design.conditions",
@@ -35,7 +35,8 @@
       "min_section_sockets_mm2": 2.5,
       "rcd_sensitivity_ma": 30,
       "board_spare_pct": 20,
-      "raceway_fill_max_pct": 40
+      "raceway_fill_max_pct": 40,
+      "rcd_by_kind": {}
      },
      "unit": "-",
      "origin": "input",
@@ -79,7 +80,7 @@
     "id": "load-schedule",
     "version": "1.0.0"
    },
-   "revision": "92e2c92dd62a0e4ad51bdf2b4adb38db305ed801ee27da07618b735df55ed436",
+   "revision": "c973743e6b27a6331f00308531934215a199b28a021e32995a3cbd91c89af08d",
    "outputs": [
     {
      "name": "loads.boards",
@@ -323,7 +324,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-01",
@@ -336,7 +338,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-01",
@@ -349,7 +352,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-01",
@@ -362,7 +366,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -375,7 +380,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -388,7 +394,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -401,7 +408,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -414,7 +422,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -427,7 +436,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-02",
@@ -440,7 +450,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-03",
@@ -453,7 +464,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-03",
@@ -466,7 +478,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-03",
@@ -479,7 +492,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-03",
@@ -492,7 +506,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-04",
@@ -505,7 +520,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-04",
@@ -518,7 +534,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-04",
@@ -531,7 +548,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-04",
@@ -544,7 +562,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-05",
@@ -557,7 +576,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-05",
@@ -570,7 +590,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-05",
@@ -583,7 +604,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-05",
@@ -596,7 +618,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-06",
@@ -609,7 +632,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-06",
@@ -622,7 +646,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-07",
@@ -635,7 +660,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-07",
@@ -648,7 +674,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-07",
@@ -661,7 +688,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-07",
@@ -674,7 +702,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-08",
@@ -687,7 +716,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-08",
@@ -700,7 +730,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-08",
@@ -713,7 +744,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-08",
@@ -726,7 +758,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -739,7 +772,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -752,7 +786,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -765,7 +800,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -778,7 +814,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -791,7 +828,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-09",
@@ -804,7 +842,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -817,7 +856,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -830,7 +870,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -843,7 +884,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -856,7 +898,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -869,7 +912,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-10",
@@ -882,7 +926,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 13.599637525043002,
-       "demand_kva": 8.951
+       "demand_kva": 8.951,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-11",
@@ -895,7 +940,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 5.9,
-       "demand_kva": 1.298
+       "demand_kva": 1.298,
+       "phase_set_by": "project"
       },
       {
        "board": "TS-CDM-11",
@@ -908,7 +954,8 @@
        "power_factor": 1.0,
        "utilization": 1.0,
        "ib_a": 5.9,
-       "demand_kva": 1.298
+       "demand_kva": 1.298,
+       "phase_set_by": "project"
       }
      ],
      "unit": "-",
@@ -940,7 +987,7 @@
     "id": "feeder-sizing",
     "version": "1.0.0"
    },
-   "revision": "122dee67245396d94d61e4d6a721cab7cdddb3f00efa62147de5dd850977f572",
+   "revision": "dd1a598139f92afeb51549f1aa9c316a041f4e724e2fe580d935b81fb3c41306",
    "outputs": [
     {
      "name": "feeders.sections",
@@ -952,7 +999,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.57,
+       "length_m": 6.52,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -973,7 +1020,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.390000000000001,
+       "length_m": 7.34,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -994,7 +1041,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.36,
+       "length_m": 9.31,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1015,7 +1062,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.92,
+       "length_m": 10.87,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1036,7 +1083,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.99,
+       "length_m": 8.84,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1057,7 +1104,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.86,
+       "length_m": 10.71,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1078,7 +1125,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 12.86,
+       "length_m": 13.71,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1099,7 +1146,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 14.83,
+       "length_m": 15.68,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1120,7 +1167,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 14.3,
+       "length_m": 15.15,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1141,7 +1188,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 12.239999999999998,
+       "length_m": 13.190000000000001,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1162,7 +1209,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.02,
+       "length_m": 6.97,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1183,7 +1230,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.59,
+       "length_m": 8.54,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1204,7 +1251,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.57,
+       "length_m": 10.52,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1225,7 +1272,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.13,
+       "length_m": 12.08,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1246,7 +1293,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.26,
+       "length_m": 12.21,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1267,7 +1314,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.690000000000001,
+       "length_m": 10.64,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1288,7 +1335,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.73,
+       "length_m": 8.68,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1309,7 +1356,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.16,
+       "length_m": 7.11,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1330,7 +1377,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.52,
+       "length_m": 12.37,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1351,7 +1398,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.95,
+       "length_m": 10.8,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1372,7 +1419,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.98,
+       "length_m": 8.83,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1393,7 +1440,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.42,
+       "length_m": 7.27,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1414,7 +1461,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.46,
+       "length_m": 12.41,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1435,7 +1482,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.52,
+       "length_m": 7.47,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1456,7 +1503,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.93,
+       "length_m": 6.880000000000001,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1477,7 +1524,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.49,
+       "length_m": 8.440000000000001,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1498,7 +1545,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.96,
+       "length_m": 9.91,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1519,7 +1566,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.42,
+       "length_m": 12.27,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1540,7 +1587,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.640000000000001,
+       "length_m": 6.59,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1561,7 +1608,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.2,
+       "length_m": 8.15,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1582,7 +1629,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.17,
+       "length_m": 10.120000000000001,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1603,7 +1650,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.74,
+       "length_m": 11.69,
        "method": "B2",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1624,7 +1671,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.92,
+       "length_m": 7.77,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1645,7 +1692,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.17,
+       "length_m": 7.02,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1666,7 +1713,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.130000000000001,
+       "length_m": 6.98,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1687,7 +1734,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.3,
+       "length_m": 10.149999999999999,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1708,7 +1755,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.27,
+       "length_m": 10.120000000000001,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1729,7 +1776,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.870000000000001,
+       "length_m": 11.719999999999999,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1750,7 +1797,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.5,
+       "length_m": 7.35,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1771,7 +1818,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.07,
+       "length_m": 8.92,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1792,7 +1839,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.040000000000001,
+       "length_m": 8.89,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1813,7 +1860,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.04,
+       "length_m": 10.89,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1834,7 +1881,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.61,
+       "length_m": 12.459999999999999,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1855,7 +1902,7 @@
        "section_type": "specific_use",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.61,
+       "length_m": 10.46,
        "method": "E",
        "section_mm2": 4.0,
        "pe_mm2": 4.0,
@@ -1876,7 +1923,7 @@
        "section_type": "specific_use",
        "phases": 1,
        "ib_a": 5.9,
-       "length_m": 7.960000000000001,
+       "length_m": 8.809999999999999,
        "method": "B2",
        "section_mm2": 2.5,
        "pe_mm2": 2.5,
@@ -1897,7 +1944,7 @@
        "section_type": "specific_use",
        "phases": 1,
        "ib_a": 5.9,
-       "length_m": 5.82,
+       "length_m": 6.67,
        "method": "B2",
        "section_mm2": 2.5,
        "pe_mm2": 2.5,
@@ -1927,7 +1974,7 @@
     "id": "voltage-drop",
     "version": "1.0.0"
    },
-   "revision": "459e7a0f89c08319d25bf2b3e64d6739fa306675da09ce58062b55a054acd119",
+   "revision": "856050a1d791c9f991337241b6807c94411c74bf7bc28b7b64b3a20d7acabb73",
    "outputs": [
     {
      "name": "voltage_drop.circuits",
@@ -1936,11 +1983,13 @@
        "circuit": "01-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.57,
+       "length_m": 6.52,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.7236970195146054,
-       "drop_pct": 0.1904465840827909,
+       "drop_v": 0.8471282885521053,
+       "drop_pct": 0.22292849698739614,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.22292849698739614,
        "limit_pct": 3,
        "complies": true
       },
@@ -1948,11 +1997,13 @@
        "circuit": "01-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.390000000000001,
+       "length_m": 7.34,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8302376938417106,
-       "drop_pct": 0.21848360364255542,
+       "drop_v": 0.9536689628792105,
+       "drop_pct": 0.25096551654716065,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.25096551654716065,
        "limit_pct": 3,
        "complies": true
       },
@@ -1960,11 +2011,13 @@
        "circuit": "01-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.36,
+       "length_m": 9.31,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.08619516753,
-       "drop_pct": 0.28584083356052625,
+       "drop_v": 1.2096264365675002,
+       "drop_pct": 0.31832274646513165,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.31832274646513165,
        "limit_pct": 3,
        "complies": true
       },
@@ -1972,11 +2025,13 @@
        "circuit": "01-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.92,
+       "length_m": 10.87,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.288882304054737,
-       "drop_pct": 0.339179553698615,
+       "drop_v": 1.412313573092237,
+       "drop_pct": 0.3716614666032202,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3716614666032202,
        "limit_pct": 3,
        "complies": true
       },
@@ -1984,11 +2039,13 @@
        "circuit": "02-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.99,
+       "length_m": 8.84,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.0381219364311844,
-       "drop_pct": 0.27318998327136435,
+       "drop_v": 1.1485604403068421,
+       "drop_pct": 0.30225274744916897,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.30225274744916897,
        "limit_pct": 3,
        "complies": true
       },
@@ -1996,11 +2053,13 @@
        "circuit": "02-W11",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.86,
+       "length_m": 10.71,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2810866449576315,
-       "drop_pct": 0.3371280644625346,
+       "drop_v": 1.3915251488332896,
+       "drop_pct": 0.36619082864033936,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.36619082864033936,
        "limit_pct": 3,
        "complies": true
       },
@@ -2008,11 +2067,13 @@
        "circuit": "02-W12",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 12.86,
+       "length_m": 13.71,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.6708695998128946,
-       "drop_pct": 0.4397025262665512,
+       "drop_v": 1.781308103688553,
+       "drop_pct": 0.46876529044435605,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.46876529044435605,
        "limit_pct": 3,
        "complies": true
       },
@@ -2020,11 +2081,13 @@
        "circuit": "02-W13",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 14.83,
+       "length_m": 15.68,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.9268270735011843,
-       "drop_pct": 0.5070597561845221,
+       "drop_v": 2.0372655773768424,
+       "drop_pct": 0.5361225203623269,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.5361225203623269,
        "limit_pct": 3,
        "complies": true
       },
@@ -2032,11 +2095,13 @@
        "circuit": "02-W14",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 14.3,
+       "length_m": 15.15,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.8579654181434215,
-       "drop_pct": 0.48893826793247935,
+       "drop_v": 1.968403922019079,
+       "drop_pct": 0.5180010321102839,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.5180010321102839,
        "limit_pct": 3,
        "complies": true
       },
@@ -2044,11 +2109,13 @@
        "circuit": "02-W15",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 12.239999999999998,
+       "length_m": 13.190000000000001,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.5903144558094737,
-       "drop_pct": 0.41850380416038785,
+       "drop_v": 1.713745724846974,
+       "drop_pct": 0.4509857170649932,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4509857170649932,
        "limit_pct": 3,
        "complies": true
       },
@@ -2056,11 +2123,13 @@
        "circuit": "03-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.02,
+       "length_m": 6.97,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.7821644627428946,
-       "drop_pct": 0.20583275335339332,
+       "drop_v": 0.9055957317803948,
+       "drop_pct": 0.2383146662579986,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.2383146662579986,
        "limit_pct": 3,
        "complies": true
       },
@@ -2068,11 +2137,13 @@
        "circuit": "03-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.59,
+       "length_m": 8.54,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.9861508757838158,
-       "drop_pct": 0.25951338836416205,
+       "drop_v": 1.1095821448213157,
+       "drop_pct": 0.29199530126876727,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.29199530126876727,
        "limit_pct": 3,
        "complies": true
       },
@@ -2080,11 +2151,13 @@
        "circuit": "03-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.57,
+       "length_m": 10.52,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2434076259882896,
-       "drop_pct": 0.3272125331548131,
+       "drop_v": 1.3668388950257895,
+       "drop_pct": 0.3596944460594183,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3596944460594183,
        "limit_pct": 3,
        "complies": true
       },
@@ -2092,11 +2165,13 @@
        "circuit": "03-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.13,
+       "length_m": 12.08,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.4460947625130263,
-       "drop_pct": 0.3805512532929016,
+       "drop_v": 1.5695260315505264,
+       "drop_pct": 0.4130331661975069,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4130331661975069,
        "limit_pct": 3,
        "complies": true
       },
@@ -2104,11 +2179,13 @@
        "circuit": "04-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.26,
+       "length_m": 12.21,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.4629853572234213,
-       "drop_pct": 0.38499614663774245,
+       "drop_v": 1.5864166262609214,
+       "drop_pct": 0.41747805954234773,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.41747805954234773,
        "limit_pct": 3,
        "complies": true
       },
@@ -2116,11 +2193,13 @@
        "circuit": "04-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.690000000000001,
+       "length_m": 10.64,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2589989441825002,
-       "drop_pct": 0.33131551162697376,
+       "drop_v": 1.3824302132200001,
+       "drop_pct": 0.363797424531579,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.363797424531579,
        "limit_pct": 3,
        "complies": true
       },
@@ -2128,11 +2207,13 @@
        "circuit": "04-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.73,
+       "length_m": 8.68,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.0043407470103949,
-       "drop_pct": 0.26430019658168286,
+       "drop_v": 1.1277720160478948,
+       "drop_pct": 0.29678210948628814,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.29678210948628814,
        "limit_pct": 3,
        "complies": true
       },
@@ -2140,11 +2221,13 @@
        "circuit": "04-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.16,
+       "length_m": 7.11,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8003543339694738,
-       "drop_pct": 0.21061956157091413,
+       "drop_v": 0.9237856030069739,
+       "drop_pct": 0.24310147447551944,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.24310147447551944,
        "limit_pct": 3,
        "complies": true
       },
@@ -2152,11 +2235,13 @@
        "circuit": "05-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.52,
+       "length_m": 12.37,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.4967665466442104,
-       "drop_pct": 0.39388593332742383,
+       "drop_v": 1.6072050505198683,
+       "drop_pct": 0.4229486975052285,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4229486975052285,
        "limit_pct": 3,
        "complies": true
       },
@@ -2164,11 +2249,13 @@
        "circuit": "05-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.95,
+       "length_m": 10.8,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2927801336032896,
-       "drop_pct": 0.3402052983166552,
+       "drop_v": 1.4032186374789475,
+       "drop_pct": 0.36926806249445987,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.36926806249445987,
        "limit_pct": 3,
        "complies": true
       },
@@ -2176,11 +2263,13 @@
        "circuit": "05-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.98,
+       "length_m": 8.83,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.0368226599150001,
-       "drop_pct": 0.27284806839868425,
+       "drop_v": 1.147261163790658,
+       "drop_pct": 0.30191083257648893,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.30191083257648893,
        "limit_pct": 3,
        "complies": true
       },
@@ -2188,11 +2277,13 @@
        "circuit": "05-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.42,
+       "length_m": 7.27,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8341355233902631,
-       "drop_pct": 0.21950934826059557,
+       "drop_v": 0.9445740272659211,
+       "drop_pct": 0.24857211243840027,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.24857211243840027,
        "limit_pct": 3,
        "complies": true
       },
@@ -2200,11 +2291,13 @@
        "circuit": "06-W04",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.46,
+       "length_m": 12.41,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.4889708875471055,
-       "drop_pct": 0.39183444409134355,
+       "drop_v": 1.6124021565846054,
+       "drop_pct": 0.4243163569959488,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4243163569959488,
        "limit_pct": 3,
        "complies": true
       },
@@ -2212,11 +2305,13 @@
        "circuit": "06-W05",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.52,
+       "length_m": 7.47,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8471282885521053,
-       "drop_pct": 0.22292849698739614,
+       "drop_v": 0.9705595575896053,
+       "drop_pct": 0.2554104098920014,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.2554104098920014,
        "limit_pct": 3,
        "complies": true
       },
@@ -2224,11 +2319,13 @@
        "circuit": "07-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.93,
+       "length_m": 6.880000000000001,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.7704709740972367,
-       "drop_pct": 0.20275551949927284,
+       "drop_v": 0.8939022431347369,
+       "drop_pct": 0.2352374324038781,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.2352374324038781,
        "limit_pct": 3,
        "complies": true
       },
@@ -2236,11 +2333,13 @@
        "circuit": "07-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.49,
+       "length_m": 8.440000000000001,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.9731581106219738,
-       "drop_pct": 0.25609423963736155,
+       "drop_v": 1.096589379659474,
+       "drop_pct": 0.28857615254196683,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.28857615254196683,
        "limit_pct": 3,
        "complies": true
       },
@@ -2248,11 +2347,13 @@
        "circuit": "07-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.96,
+       "length_m": 9.91,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.1641517585010528,
-       "drop_pct": 0.3063557259213297,
+       "drop_v": 1.287583027538553,
+       "drop_pct": 0.338837638825935,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.338837638825935,
        "limit_pct": 3,
        "complies": true
       },
@@ -2260,11 +2361,13 @@
        "circuit": "07-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.42,
+       "length_m": 12.27,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.4837737814823684,
-       "drop_pct": 0.39046678460062323,
+       "drop_v": 1.5942122853580265,
+       "drop_pct": 0.419529548778428,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.419529548778428,
        "limit_pct": 3,
        "complies": true
       },
@@ -2272,11 +2375,13 @@
        "circuit": "08-W07",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 5.640000000000001,
+       "length_m": 6.59,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.7327919551278949,
-       "drop_pct": 0.19283998819155126,
+       "drop_v": 0.8562232241653949,
+       "drop_pct": 0.22532190109615655,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.22532190109615655,
        "limit_pct": 3,
        "complies": true
       },
@@ -2284,11 +2389,13 @@
        "circuit": "08-W08",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 7.2,
+       "length_m": 8.15,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.9354790916526318,
-       "drop_pct": 0.24617870832963995,
+       "drop_v": 1.0589103606901318,
+       "drop_pct": 0.27866062123424523,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.27866062123424523,
        "limit_pct": 3,
        "complies": true
       },
@@ -2296,11 +2403,13 @@
        "circuit": "08-W09",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.17,
+       "length_m": 10.120000000000001,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.1914365653409211,
-       "drop_pct": 0.31353593824761083,
+       "drop_v": 1.314867834378421,
+       "drop_pct": 0.346017851152216,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.346017851152216,
        "limit_pct": 3,
        "complies": true
       },
@@ -2308,11 +2417,13 @@
        "circuit": "08-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.74,
+       "length_m": 11.69,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.3954229783818424,
-       "drop_pct": 0.36721657325837953,
+       "drop_v": 1.5188542474193423,
+       "drop_pct": 0.3996984861629848,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3996984861629848,
        "limit_pct": 3,
        "complies": true
       },
@@ -2320,11 +2431,13 @@
        "circuit": "09-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.92,
+       "length_m": 7.77,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8990993491994738,
-       "drop_pct": 0.23660509189459836,
+       "drop_v": 1.0095378530751316,
+       "drop_pct": 0.26566785607240306,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.26566785607240306,
        "limit_pct": 3,
        "complies": true
       },
@@ -2332,11 +2445,13 @@
        "circuit": "09-W11",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.17,
+       "length_m": 7.02,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8016536104856579,
-       "drop_pct": 0.21096147644359417,
+       "drop_v": 0.9120921143613159,
+       "drop_pct": 0.2400242406213989,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.2400242406213989,
        "limit_pct": 3,
        "complies": true
       },
@@ -2344,11 +2459,13 @@
        "circuit": "09-W12",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.130000000000001,
+       "length_m": 6.98,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.7964565044209212,
-       "drop_pct": 0.209593816952874,
+       "drop_v": 0.906895008296579,
+       "drop_pct": 0.2386565811306787,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.2386565811306787,
        "limit_pct": 3,
        "complies": true
       },
@@ -2356,11 +2473,13 @@
        "circuit": "09-W13",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.3,
+       "length_m": 10.149999999999999,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.208327160051316,
-       "drop_pct": 0.31798083159245155,
+       "drop_v": 1.3187656639269736,
+       "drop_pct": 0.3470435957702562,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3470435957702562,
        "limit_pct": 3,
        "complies": true
       },
@@ -2368,11 +2487,13 @@
        "circuit": "09-W14",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.27,
+       "length_m": 10.120000000000001,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2044293305027634,
-       "drop_pct": 0.31695508697441144,
+       "drop_v": 1.314867834378421,
+       "drop_pct": 0.346017851152216,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.346017851152216,
        "limit_pct": 3,
        "complies": true
       },
@@ -2380,11 +2501,13 @@
        "circuit": "09-W15",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.870000000000001,
+       "length_m": 11.719999999999999,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.412313573092237,
-       "drop_pct": 0.3716614666032202,
+       "drop_v": 1.5227520769678946,
+       "drop_pct": 0.4007242307810249,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4007242307810249,
        "limit_pct": 3,
        "complies": true
       },
@@ -2392,11 +2515,13 @@
        "circuit": "10-W10",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 6.5,
+       "length_m": 7.35,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 0.8445297355197369,
-       "drop_pct": 0.222244667242036,
+       "drop_v": 0.9549682393953949,
+       "drop_pct": 0.25130743141984074,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.25130743141984074,
        "limit_pct": 3,
        "complies": true
       },
@@ -2404,11 +2529,13 @@
        "circuit": "10-W11",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.07,
+       "length_m": 8.92,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.048516148560658,
-       "drop_pct": 0.2759253022528047,
+       "drop_v": 1.158954652436316,
+       "drop_pct": 0.30498806643060944,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.30498806643060944,
        "limit_pct": 3,
        "complies": true
       },
@@ -2416,11 +2543,13 @@
        "circuit": "10-W12",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 8.040000000000001,
+       "length_m": 8.89,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.0446183190121054,
-       "drop_pct": 0.2748995576347646,
+       "drop_v": 1.1550568228877631,
+       "drop_pct": 0.30396232181256927,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.30396232181256927,
        "limit_pct": 3,
        "complies": true
       },
@@ -2428,11 +2557,13 @@
        "circuit": "10-W13",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 10.04,
+       "length_m": 10.89,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.3044736222489475,
-       "drop_pct": 0.3432825321707757,
+       "drop_v": 1.4149121261246054,
+       "drop_pct": 0.3723452963485804,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3723452963485804,
        "limit_pct": 3,
        "complies": true
       },
@@ -2440,11 +2571,13 @@
        "circuit": "10-W14",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 11.61,
+       "length_m": 12.459999999999999,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.5084600352898685,
-       "drop_pct": 0.39696316718154434,
+       "drop_v": 1.6188985391655262,
+       "drop_pct": 0.426025931359349,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.426025931359349,
        "limit_pct": 3,
        "complies": true
       },
@@ -2452,11 +2585,13 @@
        "circuit": "10-W15",
        "phases": 3,
        "ib_a": 13.599637525043002,
-       "length_m": 9.61,
+       "length_m": 10.46,
        "section_mm2": 4.0,
        "power_factor": 1.0,
-       "drop_v": 1.2486047320530262,
-       "drop_pct": 0.32858019264553323,
+       "drop_v": 1.3590432359286846,
+       "drop_pct": 0.357642956823338,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.357642956823338,
        "limit_pct": 3,
        "complies": true
       },
@@ -2464,11 +2599,13 @@
        "circuit": "11-W04",
        "phases": 1,
        "ib_a": 5.9,
-       "length_m": 7.960000000000001,
+       "length_m": 8.809999999999999,
        "section_mm2": 2.5,
        "power_factor": 1.0,
-       "drop_v": 0.83277175332,
-       "drop_pct": 0.37853261514545455,
+       "drop_v": 0.9216983852699997,
+       "drop_pct": 0.4189538114863635,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.4189538114863635,
        "limit_pct": 3,
        "complies": true
       },
@@ -2476,11 +2613,13 @@
        "circuit": "11-W05",
        "phases": 1,
        "ib_a": 5.9,
-       "length_m": 5.82,
+       "length_m": 6.67,
        "section_mm2": 2.5,
        "power_factor": 1.0,
-       "drop_v": 0.60888587994,
-       "drop_pct": 0.27676630906363636,
+       "drop_v": 0.6978125118899999,
+       "drop_pct": 0.3171875054045454,
+       "upstream_pct": 0.0,
+       "accumulated_pct": 0.3171875054045454,
        "limit_pct": 3,
        "complies": true
       }
@@ -2491,7 +2630,7 @@
     },
     {
      "name": "voltage_drop.worst_pct",
-     "value": 0.5070597561845221,
+     "value": 0.5361225203623269,
      "unit": "%",
      "origin": "calculated",
      "status": "preliminary"

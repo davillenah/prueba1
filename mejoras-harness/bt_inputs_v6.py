@@ -7,11 +7,16 @@ Writes 04_calculo-bt/inputs/{load-schedule,feeder-sizing,board-incomers}.json an
 design-basis, voltage-drop and cable-list inputs are kept as they are.
 usage: bt_inputs_v6.py <project folder>
 """
-import json, math, sys
+import itertools, json, math, sys
 
 PR = sys.argv[1]; D = PR + "/03_datos/"; OUT = PR + "/04_calculo-bt/inputs/"
 U, UF, DX = 380.0, 220.0, 500.0
-RISE = 4.1          # plant tray level to the terrace (NPT +2.95 -> +7.06)
+# E-147 (user data): platform NPT +4.50, ladder tray hung under it at +4.20, boards and indoor units on the platform at +4.65,
+# terrace +7.06 (TM risers), client busway +9.00
+NPT_TRAY, NPT_EQ, NPT_ROOF, NPT_BUS = 4.20, 4.65, 7.06, 9.00
+RISE = round(NPT_ROOF - NPT_TRAY, 2)    # riser from the plant tray to the terrace: 2.86 m
+V_PLAT = round(NPT_EQ - NPT_TRAY, 2)    # from the tray under the platform up to a board or an indoor unit on it: 0.45 m
+V_BUS = round(NPT_BUS - NPT_TRAY, 2)    # from the tray up to the plug-in on the busway: 4.80 m
 SLACK = 2.0         # connection allowance at each end
 MCB = [10, 16, 20, 25, 32, 40, 50, 63]
 LBS = [25, 32, 40, 63]
@@ -21,6 +26,25 @@ lbs = lambda m: next(r for r in LBS if r >= m)
 man = lambda a, b: abs(a[0] - b[0]) + abs(a[1] - b[1])
 CUR = {"RXYQ14TY1": 28, "RXYQ16TY1": 31, "RXYQ18TY1": 31, "RXYQ8TY1": 16.1, "RXYQ10TY1": 22}
 FXVQ, FXMQ = 13.6, 5.9
+
+def no_backtrack(a):
+    """E-146: the shortest path of canalizaciones_v6 can go up a spur and back (A->B->A); the cable does not run that tray twice.
+    Returns the tray pieces of the feeder without those back-and-forth runs."""
+    segs, pcs = a["bandeja"], [p["largo_m"] for p in a["tramos"]]
+    bounds, idx, acc, k = list(itertools.accumulate(pcs)), [], 0.0, 0
+    for p, q in segs:   # piece of every segment, by its position along the route
+        L = math.dist(p, q)
+        while k < len(bounds) - 1 and acc + L / 2 > bounds[k]: k += 1
+        idx.append(k); acc += L
+    cut, stack = [0.0] * len(pcs), [(tuple(segs[0][0]), None)]
+    for (p, q), k in zip(segs, idx):
+        v, L = tuple(q), math.dist(p, q)
+        if len(stack) >= 2 and math.dist(stack[-2][0], v) < 1e-3:
+            kk, LL = stack.pop()[1]; cut[kk] += LL; cut[k] += L
+        else:
+            stack.append((v, (k, L)))
+    return [round(max(0.0, x - c), 2) for x, c in zip(pcs, cut)]
+
 
 def merge_short(pieces, minimum=0.1):
     """Pieces shorter than the harness minimum join the neighbour with more circuits (the worse grouping)."""
@@ -44,20 +68,20 @@ for b in tab["tableros"]:
     bp = (b["x_m"], b["y_m"]); circ = []
     ues = [u for u in can["exteriores"] if u["tablero"] == bid]
     nmod = sum(len(u["modulos"]) for u in ues)
-    s = sub[(bid, b["montante"])]; R = tuple(s["llegada_terraza"]); lt = s["bandeja_planta_m"] + RISE
+    s = sub[(bid, b["montante"])]; R = tuple(s["llegada_terraza"]); lt = V_PLAT + s["bandeja_planta_m"] + RISE
     for u in ues:
         for m in u["modulos"]:
             lr = man(R, m["punto_terraza"]) + SLACK
             circ.append(dict(unidad=m["id"], desc=f"{m['id']} {m['modelo']} ({u['modelo']}, {u['plataforma']})", tipo="exterior", phases=3, ib=CUR[m["modelo"]],
                              lt=round(lt, 1), lr=round(lr, 1), ntray=min(nmod, 9), ncond=len(u["modulos"]), nterr=nmod, sun=True,
-                             tray=[(p["largo_m"], nmod) for p in s["tramos"]] + [(RISE, nmod)]))
+                             tray=[(V_PLAT, nmod)] + [(p["largo_m"], nmod) for p in s["tramos"]] + [(RISE, nmod)]))
             # E-113: in a shared tray each route has its own lane, more than two cable diameters from the next one
             # (AEA 771.16.IV note: no reduction factor), so the outdoor circuits are grouped only among themselves
     uis = [u for u in can["interiores"] if u["tablero"] == bid]
     bj = {d["unidad"]: d for d in can["bandejas_y_bajadas_ui"][bid]["bajadas"]}
     for u in uis:
         one = u["modelo"].startswith("FXMQ")
-        d = bj[u["id"]]; lt_i = man(bp, d["desde"]) + SLACK; ld = d["largo_m"] + SLACK
+        d = bj[u["id"]]; lt_i = V_PLAT + man(bp, d["desde"]) + SLACK; ld = d["largo_m"] + V_PLAT + SLACK   # E-147: up through the platform at both ends
         circ.append(dict(unidad=u["id"], desc=f"{u['id']} {u['rotulo_dwg']} {u['modelo']} ({u['plataforma']})", tipo="interior", phases=1 if one else 3, ib=FXMQ if one else FXVQ,
                          lt=round(lt_i, 1), lr=round(ld, 1), ntray=min(len(uis), 9), ncond=1, sun=False, tray=[(lt_i, len(uis))]))
     ph = iter("RST" * 10); bc = []
@@ -76,12 +100,13 @@ for b in tab["tableros"]:
         rows.append({"tablero": bid, "circuito": cid, "unidad": c["unidad"], "descripcion": c["desc"], "tipo": c["tipo"], "fases": p, "fase": phase, "ib_a": c["ib"],
                      "in_a": In, "seccionador": True, "lbs_a": lbs(In), "lbs_polos": 2 if p == 1 else 4, "largo_m": round(c["lt"] + c["lr"], 1)})
     boards.append({"id": bid, "name": f"Tablero seccional HVAC {bid}", "simultaneity": 1.0, "circuits": bc})
-    a = ali[bid]; L = round(a["largo_bandeja_m"] + 4.0, 1)
+    a = ali[bid]; tr = no_backtrack(a)   # E-146
+    L = round(sum(tr) + 4.0 + V_BUS + V_PLAT, 1)   # E-147: 2 m per end + rise to the busway at +9.00 + up to the board on the platform
     incomers.append({"circuit": bid, "section_type": "sectional", "length_m": L, "method": "E", "grouped_circuits": 1, "parallel": 1, "conductor_class": 2,
                      "neutral": True, "spacing": "", "d2_column": "", "third_harmonic_pct": 0,
                      "route": [{"kind": "tray_perforated", "length_m": round(L_, 2), "circuits": min(n_, 9), "ambient_c": 40}
-                               for L_, n_ in merge_short([(p["largo_m"] + (2.0 if i in (0, len(a["tramos"]) - 1) else 0.0) + (2.0 if len(a["tramos"]) == 1 else 0.0),
-                                                           1) for i, p in enumerate(a["tramos"])])], "fed_together": 1,   # own lane (E-113)
+                               for L_, n_ in merge_short([(V_PLAT, 1)] + [(x + (2.0 if i in (0, len(tr) - 1) else 0.0) + (2.0 if len(tr) == 1 else 0.0),
+                                                           1) for i, x in enumerate(tr)] + [(V_BUS, 1)])], "fed_together": 1,   # own lane (E-113)
                      "protection_in_a": next(r for r in MCCB if r >= b["ib_a"]), "protection_type": "mccb"})   # main MCCB of the board, In >= Ib
     print(bid, "circuitos", len(bc), "ext", sum(c["tipo"] == "exterior" for c in circ), "int", sum(c["tipo"] == "interior" for c in circ),
           "alimentador", L, "m")
@@ -89,6 +114,6 @@ W = lambda n, o: json.dump(o, open(OUT + n + ".json", "w", encoding="utf-8"), en
 W("load-schedule", {"main_simultaneity": 1.0, "boards": boards}); W("feeder-sizing", {"feeders": feeders}); W("board-incomers", {"incomers": incomers})
 json.dump({"nota": "Versión 6 (E-110): tableros v6 y canalizaciones v6. Manda el plano: cantidades y modelos del DWG; cada plataforma es un sistema con su tablero. MCA por modelo de los diagramas de cableado Daikin. "
                    "Un circuito por módulo exterior y uno por interior. MCB = calibre siguiente a 1,25 x MCA; LBS a pie de máquina en todas las unidades, In LBS >= In MCB. "
-                   "Largo = bandeja + bajada/montante + caño + 2 m por extremo. Bandejas compartidas (E-113): cada recorrido en su carril, separado más de dos diámetros del vecino (AEA 771.16.IV, sin factor de agrupamiento entre carriles).",
+                   "Largo = bandeja + bajada/montante + caño + 2 m por extremo; alturas (E-147): bandeja NPT +4,20 bajo la plataforma, tableros e interiores sobre ella a +4,65, terraza +7,06, blindobarra +9,00. Bandejas compartidas (E-113): cada recorrido en su carril, separado más de dos diámetros del vecino (AEA 771.16.IV, sin factor de agrupamiento entre carriles).",
            "circuitos": rows}, open(D + "circuitos-tableros.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("total circuitos", len(rows))

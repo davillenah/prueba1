@@ -45,6 +45,7 @@ La presente memoria fija las bases de diseño de la instalación eléctrica de b
 | Sección mínima en iluminación | 1,5 mm² |
 | Sección mínima en tomacorrientes | 2,5 mm² |
 | Sensibilidad del diferencial | 30 mA |
+| Diferencial por clase de carga | sin reglas por clase de carga (no se verifica el tipo de diferencial) |
 | Reserva en tableros | 20 % |
 | Ocupación máxima de canalizaciones | 40 % |
 

@@ -366,7 +366,7 @@ for bid, b in boards.items():
     res[bid] = r
     for u in us:
         p = tuple(u["punto"]); cm.add_circle(p, 0.08, dxfattribs={"layer": L_CABL})
-        label(cm, p[0], p[1], [f"{u['id']} {u['rotulo_dwg']} ({u['plataforma']})", "NPT +2.60"], dx=-1.2, dy=0.9)
+        label(cm, p[0], p[1], [f"{u['id']} {u['rotulo_dwg']} ({u['plataforma']})", "NPT +4.65"], dx=-1.2, dy=0.9)
 
 # ---------- outdoor: systems of each riser (as many as its copper pipes), modules, tray board -> riser, conduits
 tt = ezdxf.readfile(D + "BASE-TECHO.dxf").modelspace()
@@ -615,7 +615,7 @@ for bid, (horiz, a, c, k_, bq, (x0, y0, x1, y1), us) in list(UI_GEO.items()):
     UI_LINES[bid] = [s_ for s_ in ((bq, k_), (k_, a), (k_, c)) if math.dist(*s_) > 1e-3]
     uw = UIW.get(bid, (300, 65)); r = res[bid]
     r["bandejas_ui"].append([list(a), list(c)])
-    label(bm, (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, [f"BE {uw[0]}x{uw[1]} - CIRCUITOS UI {bid}", "NPT +2.95"], dx=2.0, dy=1.2)
+    label(bm, (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, [f"BE {uw[0]}x{uw[1]} - CIRCUITOS UI {bid}", "NPT +4.20"], dx=2.0, dy=1.2)
     for u in us:
         p = tuple(u["punto"])
         s_ = (p[0], a[1] - W / 2 if p[1] < a[1] else a[1] + W / 2) if horiz else (a[0] - W / 2 if p[0] < a[0] else a[0] + W / 2, p[1])
@@ -904,7 +904,7 @@ for s in {frozenset(t["cids"]) for t in net}:
     wtxt = f"BE {t['ancho_mm']}x{t['alto_mm']}"
     if len(s) == 1:
         lines = [f"{wtxt} - ALIMENTACIÓN {al[0]}", f"Desde blindobarra {BBC.get(al[0], '')}"] if al else \
-                [f"{wtxt} - CIRCUITOS UE {uu[0]}"] if uu else [f"{wtxt} - CIRCUITOS UI {ui[0]}", "NPT +2.95"]
+                [f"{wtxt} - CIRCUITOS UE {uu[0]}"] if uu else [f"{wtxt} - CIRCUITOS UI {ui[0]}", "NPT +4.20"]
     else:
         parts = ([f"ALIM. TS-CDM-{'/'.join(short(b) for b in al)}"] if al else []) + ([f"UE TS-CDM-{'/'.join(short(b) for b in uu)}"] if uu else []) + ([f"UI TS-CDM-{'/'.join(short(b) for b in ui)}"] if ui else [])
         lines = [f"{wtxt} COMPARTIDA (un carril c/u)", " + ".join(parts)]

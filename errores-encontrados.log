@@ -1636,3 +1636,105 @@ Para mejorar el harness:
   (2) nivel de cortocircuito real y selectividad; (3) códigos de documento en amarillo del árbol 4.1; (4) RXYQ24TY1 vs RXYQ24THY1 en
   pliego 4.6.1; (5) ensayo de diferenciales y valor de puesta a tierra en pliego 4.7; (6) fuentes .md de 03_Pliego desactualizadas
   respecto del .docx; (7) las MC/SP están en .md, falta definir si se emiten en .docx/.pdf con rótulo Ford. Sin commit.
+
+[2026-12-18] E-146 | Acometida W0 de TS-CDM-01 (26 m) y TS-CDM-11 (41 m) más largas que el recorrido real: tramos de ida y vuelta
+  Pregunta del usuario: por qué la acometida de TS-CDM-01 mide 26 m.
+  Causa: el recorrido por bandeja de 03_datos/canalizaciones-v6.json ("alimentadores") recorre dos veces algunos tramos. En TS-CDM-01 sube
+  desde (6613,184; -1870,92) hasta -1866,12 (punto de la montante/troncal UI) y vuelve: 2 x 4,80 = 9,60 m de más. En TS-CDM-11 hay dos
+  desvíos en punta: 2 x 1,76 m y 2 x 2,03 m = 7,57 m de más. Los otros 9 tableros no tienen tramos repetidos (comprobado).
+  Largo usado = bandeja + 2 m por extremo: TS-CDM-01 21,95 + 4 = 25,96 m (correcto: 12,35 + 4 = 16,35 m; distancia directa 11,56 m);
+  TS-CDM-11 37,07 + 4 = 41,07 m (correcto: 29,50 + 4 = 33,50 m).
+  Consecuencias: caídas de W0 sobrestimadas (lado seguro); en TS-CDM-11 la sección 50 mm² la fijó la caída de tensión: con 33,5 m podría
+  bastar una menor, hay que recalcular. En TS-CDM-01 la sección la fija la corriente (sin cambio). El tramo repetido de TS-CDM-01 se contó
+  como compartido con los circuitos UE (10,45 m "comparte_con UE TS-CDM-01"), que no cambia sus secciones. Cantidades de cable
+  3x185/95, 3x50/25, PE 95 y PE 25 del listado y de la cotización 6B, sobrestimadas.
+  Error del script del proyecto (camino más corto sobre la red de bandejas que pasa por un nodo y vuelve); el harness no interviene.
+  Estado: SIN CORREGIR, informado al usuario; espera su decisión (corregir recorridos y regenerar acometidas, unifilares, listado,
+  MC/SP, pliego y cotización 6B).
+
+[2026-12-18] E-147 | Alturas reales (datos del usuario) y corrección de E-146
+  Datos del usuario: plataforma NPT +4,50; bandeja escalera colgada bajo la plataforma a +4,20; tableros TS-CDM y unidades interiores
+  sobre la plataforma a +4,65; blindobarra a unos +9,00. Terraza sin cambio (+7,06, montantes TM). Pedido: corregir todo junto con E-146.
+  ERROR CORREGIDO (propio, de la cadena del proyecto): el largo de W0 no tenía tramo vertical hasta la blindobarra (solo bandeja en planta
+  + 2 m por extremo). Ahora suma la subida de +4,20 a +9,00 (4,80 m) y el paso por la plataforma hasta el tablero (0,45 m).
+  Cambios en mejoras-harness/bt_inputs_v6.py (harness sin tocar):
+    - NPT_TRAY 4,20 / NPT_EQ 4,65 / NPT_ROOF 7,06 / NPT_BUS 9,00. Subida a terraza RISE 4,10 -> 2,86 m.
+    - +0,45 m en el extremo del tablero de cada circuito y de W0, y en el extremo de cada unidad interior (en el caño).
+    - W0: + 4,80 m de subida a la blindobarra (tramo propio, 1 circuito).
+    - E-146: no_backtrack() quita del recorrido de W0 los tramos de ida y vuelta (A->B->A) antes de calcular el largo. La corrección está
+      en el consumidor (bt_inputs es el único que lee "alimentadores"); canalizaciones-v6.json sigue con el recorrido original y los
+      planos no cambian, porque la bandeja de ese tramo existe igual (la usan los circuitos UE/UI).
+  Largos de W0 (m): 01 26,0->21,6; 02 12,2->17,4; 03 20,3->25,6; 04 18,2->23,5; 05 18,5->23,8; 06 32,2->37,5; 07 5,1->10,3;
+    08 26,4->31,7; 09 6,7->11,9; 10 10,1->15,4; 11 41,1->37,8. Circuitos UE -0,8 m, UI +0,9 m. Total circuitos 2121,2 -> 2108,0 m.
+  Resultado: NINGUNA sección cambia (115 circuitos y 11 W0: secciones, PE e Iz iguales). TS-CDM-11 sigue en 3x50/25 + PE 25 (el harness la fija por caída de tensión
+  también con 37,8 m). Caída máx. de circuito 0,75 %. Verificación independiente: 0 hallazgos;
+  Ik1 mín. al final de W0 >= 11,2 x In del fusible.
+  Antes de calcular se comprobó el harness (291-lv-module, último commit 8cbe421 del 2026-12-18): con las entradas anteriores da los
+  mismos resultados; solo agrega el campo upstream_drop_pct = 0.
+  Regenerado: 04_calculo-bt, -interiores, -acometidas; 03_datos (circuitos-tableros, resultados-circuitos-v6, acometidas-v6);
+  11 unifilares DXF/DWG (0 textos encimados; ida y vuelta DWG igual que antes, solo posición de TEXT alineado); listado de cables;
+  22 memorias MC/SP (solo cambian números); verificacion.json/.txt; cotización 6A-6D rearmada desde el original de E-145
+  (0 celdas originales cambiadas, 64 ítems, totales hasta fila 185).
+  Planos: PTA-BANDEJAS 11 rótulos "NPT +2.95" -> "NPT +4.20"; PTA-CANALIZACIONES 46 rótulos de interiores "NPT +2.60" -> "NPT +4.65"
+  (reemplazo de texto en el DXF, sin regenerar la planta) y DWG exportados; las mismas constantes se corrigieron en canalizaciones_v6.py.
+  Cotización: montante a terraza "NPT +4,20 a +7,06 (2,86 m)"; ítem nuevo 6C "Subida vertical de bandeja para W0, +4,20 a +9,00"
+  (11 un); Cu desnudo 471 m (8 m por tablero); caño RS32 164 m (incluye el paso por la plataforma).
+  Consecuencia favorable: E-064/E-065 (regla 771.12.3.9.3, 4 m donde circulan vehículos) ahora se cumple: bandeja a +4,20.
+  Pliego: no tiene largos ni alturas; las secciones de la tabla 4.6.3 no cambian, así que no se modificó.
+  DUDAS / pendientes:
+    - 02_planos/XREF_Master.dxf tiene una leyenda vieja "Bandeja portacables perforada 150x50 mm (NPT +2,95)" (capa X-LAYOUT-TEXTO).
+      No se tocó: confirmar si se actualiza.
+    - La subida de W0 a la blindobarra no está dibujada en planta (solo el plug-in); altura de +9,00 "aproximada", a verificar in situ.
+    - Se supuso que los bornes del tablero y de la unidad interior quedan dentro de los 2 m de conexión por extremo.
+    - En "UNIFILAR-TS-CDM-01 - copia.dxf" (archivo del usuario) no se tocó nada.
+  Respaldo: 99_archivo/respaldos/antes-de-E147-alturas-y-W0/. Sin commit.
+
+[2026-12-18] E-148 | Cotización reorganizada por sistemas: 11 segmentos CDM-01 a CDM-11 (pedido del usuario)
+  Pedido: "optimiza la planilla de cotización, de preferencia que quede por sistemas (CDM-01) y así... serían 11 segmentos".
+  Reemplaza los segmentos 6A-6D (E-145/E-147). Se rearmó desde el original (respaldo de E-145), entre la sección 6 y la 7:
+  318 filas, 296 ítems. Cada segmento "SISTEMA CDM-xx | Tablero TS-CDM-xx - plataforma - blindobarra" contiene:
+  plug-in LBS-F, tablero, LBS a pie de máquina, cables W0/UE/UI, PE, terminales, piezas de bandeja, montante a terraza, subida a
+  blindobarra, Cu desnudo 16, soportes, caño RS32 (si tiene interiores con bajada), relevamiento de blindobarra, selectividad y ensayos.
+  Ítems numerados "04.13" (=RIGHT($D$hdr,2)&"."&C): "CDM-04.13" no entraba en la columna D.
+  Fuente nueva: 07_memorias/_fuentes/items_cotizacion_sistemas.py -> items_cotizacion_sistemas.json (agregar_segmentos.ps1 con
+  numeración y ajuste de la columna D). items_cotizacion.py (versión global 6A-6D) queda como referencia.
+  Reparto por tablero:
+    - cables y PE: filas del listado de cables por tablero; la suma coincide con la hoja "Cantidades" (control en el script);
+    - bandejas: bloques insertados en PTA-BANDEJAS y PTA-TERRAZA, asignados al recorrido más cercano (planta: red de bandejas,
+      bandejas UI, subidas y alimentadores de cada tablero; terraza: tramo conectado donde llega la montante del tablero).
+      Pieza más lejana a su recorrido: 0,32 m. La suma por código coincide con bandejas-materiales-v6.json (control en el script).
+      Tramos compartidos: TS-CDM-04 con TS-CDM-06 y TS-CDM-07 con TS-CDM-11 (misma blindobarra); la pieza queda en el tablero de
+      número menor y la observación lo dice.
+    - Tramos rectos y tapas: tramos de 3 m redondeados por sistema; por eso el total sube un poco respecto del cómputo global
+      (300x65: 62 -> 67 tramos).
+    - Relevamiento de blindobarra, selectividad, ensayos, terminales y soportes: 1 gl por sistema.
+  Verificado: 0 celdas originales distintas (comparación con desplazamiento de 318 filas), ítems iguales al json, totales
+  U441/U442 = SUM(Q16:Q431)/SUM(S16:S431), sin errores de fórmula, PDF revisado en imagen.
+  DUDA para el usuario: la configuración de impresión existente ("ajustar a 1 página", escala 32 % antes) deja ahora la hoja en
+  escala 10 %, ilegible. No se cambió (pedido: no modificar lo existente). Sugerencia: 1 página de ancho por N de alto.
+  Respaldo: 99_archivo/respaldos/antes-de-E148-cotizacion-por-sistemas/. Sin commit.
+
+[2026-12-18] E-149 | Entregable: planos eléctricos unificados en un solo DWG sin XREF (pedido del usuario)
+  Pedido: "unificar todos los planos eléctricos en uno solo, pero no elimines los de xref... como entregable necesito que el cliente
+  no trabaje con XREF".
+  Archivo nuevo: 02_planos/entregable/107-XXXX-SOXXXXXX-E-PL-001_HVAC_CDM_Planos_Electricos.dwg (11,3 MB). Los archivos de 02_planos
+  (XREF_Master, bases y PTA-*, unifilares) no se modificaron.
+  Script del proyecto: mejoras-harness/unificar_planos.py <proyecto> <salida.dxf>, luego OpenCADStudio --export a DWG.
+    - Parte de XREF_Master.dxf: las 9 XREF (XR_PLANTA, XR_TECHO, XR_TABLEROS, XR_BLINDOBARRA, XR_BANDEJAS, XR_CANALIZACIONES,
+      XR_TERRAZA, XR_SISTEMAS_TM, XR_SISTEMAS_TM_TERRAZA) se insertan como bloques normales, como "Unir" de CAD: capas
+      <XREF>$0$<capa>. El estado de capa del maestro (apagada, inutilizada, bloqueada, color, ploteo) pasa a la capa unida (80 capas);
+      se borran las 232 capas dependientes "XREF|capa" (152 no tienen entidades en el modelo de su archivo y no se traen).
+    - Los 11 unifilares (en mm) entran como bloques a escala 0,001 en el modelo (en m), en fila en y = -300 m, con sus 14 láminas A3
+      (UNIFILAR-TS-CDM-xx-A3-yy) y la ventana corregida (centro y altura x 0,001): se imprimen igual que antes.
+    - Sin definiciones de XREF al final (control en el script). La definición de XREF BASE-PLANTA sin insertar que tenía
+      PTA-BANDEJAS no pasó al archivo.
+  Láminas (16): A0-01-PLANTA, A0-02-TERRAZA y 14 A3 de unifilares.
+  Verificado: entidades por bloque iguales a cada archivo de origen (20 bloques); DWG ida y vuelta: 0 XREF, mismas láminas, capas
+  y entidades; A0-01, A0-02 y UNIFILAR-TS-CDM-02-A3-02 revisadas en imagen (OpenCADStudio).
+  Observaciones:
+    - ezdxf avisó que no copia ACDB_BLOCKREPRESENTATION_DATA de algunos bloques dinámicos de las bases de arquitectura: se ven igual,
+      pero en AutoCAD pueden perder sus parámetros dinámicos. Son bloques de la base del cliente, no eléctricos.
+    - Las bases tienen un objeto OLE incrustado (no es vínculo externo); se conserva.
+    - Código de documento E-PL-001 propuesto: a confirmar, igual que los demás códigos en amarillo del pliego 4.1.
+    - La leyenda de A0-01 (heredada del maestro) sigue diciendo "Bandeja portacables perforada 150x50 mm (NPT +2,95)" (ver E-147).
+  Regenerar cuando cambien los planos: correr unificar_planos.py y exportar a DWG. Sin commit.

@@ -1,0 +1,1232 @@
+{
+ "main_simultaneity": 1.0,
+ "boards": [
+  {
+   "id": "TS-CDM-01",
+   "name": "Tablero seccional HVAC TS-CDM-01",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "01-W01",
+     "description": "UE-01a RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W02",
+     "description": "UE-01b RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W03",
+     "description": "UE-01c RXYQ18TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W04",
+     "description": "UE-02a RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W05",
+     "description": "UE-02b RXYQ16TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W06",
+     "description": "UE-02c RXYQ18TY1 (RXYQ50THY1, A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W07",
+     "description": "UI-01 UI_1 FXVQ500NY16 (A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W08",
+     "description": "UI-02 UI_2 FXVQ500NY16 (A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W09",
+     "description": "UI-03 UI_3 FXVQ500NY16 (A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "01-W10",
+     "description": "UI-04 UI_4 FXVQ500NY16 (A/6,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-02",
+   "name": "Tablero seccional HVAC TS-CDM-02",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "02-W01",
+     "description": "UE-03a RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W02",
+     "description": "UE-03b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W03",
+     "description": "UE-03c RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W04",
+     "description": "UE-04a RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W05",
+     "description": "UE-04b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W06",
+     "description": "UE-04c RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W07",
+     "description": "UE-05a RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W08",
+     "description": "UE-05b RXYQ16TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W09",
+     "description": "UE-05c RXYQ18TY1 (RXYQ50THY1, J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W10",
+     "description": "UI-05 UI_1 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W11",
+     "description": "UI-06 UI_2 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W12",
+     "description": "UI-07 Ind 6 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W13",
+     "description": "UI-08 UI_4 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W14",
+     "description": "UI-09 UI_3 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "02-W15",
+     "description": "UI-10 Ind 5 FXVQ500NY16 (J/8,7)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-03",
+   "name": "Tablero seccional HVAC TS-CDM-03",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "03-W01",
+     "description": "UE-06a RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W02",
+     "description": "UE-06b RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W03",
+     "description": "UE-06c RXYQ18TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W04",
+     "description": "UE-07a RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W05",
+     "description": "UE-07b RXYQ16TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W06",
+     "description": "UE-07c RXYQ18TY1 (RXYQ50THY1, E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W07",
+     "description": "UI-11 UI_1 FXVQ500NY16 (E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W08",
+     "description": "UI-12 UI_2 FXVQ500NY16 (E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W09",
+     "description": "UI-13 UI_3 FXVQ500NY16 (E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "03-W10",
+     "description": "UI-14 UI_4 FXVQ500NY16 (E/14,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-04",
+   "name": "Tablero seccional HVAC TS-CDM-04",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "04-W01",
+     "description": "UE-08a RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W02",
+     "description": "UE-08b RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W03",
+     "description": "UE-08c RXYQ18TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W04",
+     "description": "UE-09a RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W05",
+     "description": "UE-09b RXYQ16TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W06",
+     "description": "UE-09c RXYQ18TY1 (RXYQ50THY1, A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W07",
+     "description": "UI-15 UI_1 FXVQ500NY16 (A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W08",
+     "description": "UI-16 UI_2 FXVQ500NY16 (A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W09",
+     "description": "UI-17 UI_3 FXVQ500NY16 (A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "04-W10",
+     "description": "UI-18 UI_4 FXVQ500NY16 (A/11,6)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-05",
+   "name": "Tablero seccional HVAC TS-CDM-05",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "05-W01",
+     "description": "UE-10a RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W02",
+     "description": "UE-10b RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W03",
+     "description": "UE-10c RXYQ18TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W04",
+     "description": "UE-11a RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W05",
+     "description": "UE-11b RXYQ16TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W06",
+     "description": "UE-11c RXYQ18TY1 (RXYQ50THY1, A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W07",
+     "description": "UI-19 UI_4 FXVQ500NY16 (A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W08",
+     "description": "UI-20 UI_3 FXVQ500NY16 (A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W09",
+     "description": "UI-21 UI_2 FXVQ500NY16 (A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "05-W10",
+     "description": "UI-22 UI_1 FXVQ500NY16 (A/10,0)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-06",
+   "name": "Tablero seccional HVAC TS-CDM-06",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "06-W01",
+     "description": "UE-12a RXYQ16TY1 (RXYQ50THY1, A/12,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "06-W02",
+     "description": "UE-12b RXYQ16TY1 (RXYQ50THY1, A/12,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "06-W03",
+     "description": "UE-12c RXYQ18TY1 (RXYQ50THY1, A/12,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "06-W04",
+     "description": "UI-23 UI_1 FXVQ500NY16 (A/12,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "06-W05",
+     "description": "UI-24 UI_2 FXVQ500NY16 (A/12,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-07",
+   "name": "Tablero seccional HVAC TS-CDM-07",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "07-W01",
+     "description": "UE-13a RXYQ18TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W02",
+     "description": "UE-13b RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W03",
+     "description": "UE-13c RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W04",
+     "description": "UE-14a RXYQ18TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W05",
+     "description": "UE-14b RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W06",
+     "description": "UE-14c RXYQ16TY1 (RXYQ50THY1, J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W07",
+     "description": "UI-25 UI_1 FXVQ500NY16 (J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W08",
+     "description": "UI-26 UI_2 FXVQ500NY16 (J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W09",
+     "description": "UI-27 UI_3 FXVQ500NY16 (J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "07-W10",
+     "description": "UI-28 UI_4 FXVQ500NY16 (J/14,4)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-08",
+   "name": "Tablero seccional HVAC TS-CDM-08",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "08-W01",
+     "description": "UE-15a RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W02",
+     "description": "UE-15b RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W03",
+     "description": "UE-15c RXYQ18TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W04",
+     "description": "UE-16a RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W05",
+     "description": "UE-16b RXYQ16TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W06",
+     "description": "UE-16c RXYQ18TY1 (RXYQ50THY1, A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W07",
+     "description": "UI-29 UI_4 FXVQ500NY16 (A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W08",
+     "description": "UI-30 UI_3 FXVQ500NY16 (A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W09",
+     "description": "UI-31 UI_2 FXVQ500NY16 (A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "08-W10",
+     "description": "UI-32 UI_1 FXVQ500NY16 (A/10,8)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-09",
+   "name": "Tablero seccional HVAC TS-CDM-09",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "09-W01",
+     "description": "UE-17a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W02",
+     "description": "UE-17b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W03",
+     "description": "UE-17c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W04",
+     "description": "UE-18a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W05",
+     "description": "UE-18b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W06",
+     "description": "UE-18c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W07",
+     "description": "UE-19a RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W08",
+     "description": "UE-19b RXYQ16TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W09",
+     "description": "UE-19c RXYQ18TY1 (RXYQ50THY1, F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W10",
+     "description": "UI-33 UI_1 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W11",
+     "description": "UI-34 UI_2 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W12",
+     "description": "UI-35 UI_3 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W13",
+     "description": "UI-36 UI_4 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W14",
+     "description": "UI-37 UI_5 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "09-W15",
+     "description": "UI-38 UI_6 FXVQ500NY16 (F/12,2)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-10",
+   "name": "Tablero seccional HVAC TS-CDM-10",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "10-W01",
+     "description": "UE-20a RXYQ18TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W02",
+     "description": "UE-20b RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W03",
+     "description": "UE-20c RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W04",
+     "description": "UE-21a RXYQ18TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W05",
+     "description": "UE-21b RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W06",
+     "description": "UE-21c RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W07",
+     "description": "UE-22a RXYQ18TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W08",
+     "description": "UE-22b RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W09",
+     "description": "UE-22c RXYQ16TY1 (RXYQ50THY1, H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 20404,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W10",
+     "description": "UI-39 UI_1 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W11",
+     "description": "UI-40 UI_2 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W12",
+     "description": "UI-41 UI_3 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W13",
+     "description": "UI-42 UI_4 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W14",
+     "description": "UI-43 UI_5 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "10-W15",
+     "description": "UI-44 UI_6 FXVQ500NY16 (H/11)",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 8951,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS-CDM-11",
+   "name": "Tablero seccional HVAC TS-CDM-11",
+   "simultaneity": 1.0,
+   "circuits": [
+    {
+     "id": "11-W01",
+     "description": "UE-23a RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 10597,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "11-W02",
+     "description": "UE-23b RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 10597,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "11-W03",
+     "description": "UE-23c RXYQ8TY1 (RXYQ24THY1, J/12 (cortina))",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 10597,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "11-W04",
+     "description": "UI-45 Ind 3 FXMQ250PVM (J/12 (cortina))",
+     "kind": "hvac",
+     "phases": 1,
+     "phase": "R",
+     "power_w": 1298,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    },
+    {
+     "id": "11-W05",
+     "description": "UI-46 Ind 1 FXMQ250PVM (J/12 (cortina))",
+     "kind": "hvac",
+     "phases": 1,
+     "phase": "S",
+     "power_w": 1298,
+     "power_factor": 1.0,
+     "utilization": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@
   "id": "board-incomers",
   "version": "1.0.0"
  },
- "revision": "0b4690d1dd7d798c38de4632933c8d43aea433135e3ad996eba0344caab1cfb9",
+ "revision": "49589dd8752b23675b3034058fba93c687251f41fee69a3c638dc2c554fd9d72",
  "outputs": [
   {
    "name": "incomers.sections",
@@ -14,7 +14,7 @@
     {
      "circuit": "TS-CDM-01",
      "ib_a": 240.40257471930556,
-     "length_m": 25.96,
+     "length_m": 21.61,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -24,12 +24,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-02",
      "ib_a": 360.60386207895834,
-     "length_m": 12.17,
+     "length_m": 17.419999999999998,
      "method": "E",
      "section_mm2": 300.0,
      "pe_mm2": 150.0,
@@ -39,12 +40,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.12821000000000002,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-03",
      "ib_a": 240.40257471930556,
-     "length_m": 20.310000000000002,
+     "length_m": 25.560000000000002,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -54,12 +56,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-04",
      "ib_a": 240.40257471930556,
-     "length_m": 18.25,
+     "length_m": 23.5,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -69,12 +72,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-05",
      "ib_a": 240.40257471930556,
-     "length_m": 18.52,
+     "length_m": 23.77,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -84,12 +88,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-06",
      "ib_a": 120.20128735965278,
-     "length_m": 32.25,
+     "length_m": 37.5,
      "method": "E",
      "section_mm2": 95.0,
      "pe_mm2": 50.0,
@@ -99,12 +104,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.410272,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-07",
      "ib_a": 240.40257471930556,
-     "length_m": 5.09,
+     "length_m": 10.34,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -114,12 +120,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-08",
      "ib_a": 240.40257471930556,
-     "length_m": 26.45,
+     "length_m": 31.7,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -129,12 +136,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.2641126,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-09",
      "ib_a": 360.60386207895834,
-     "length_m": 6.69,
+     "length_m": 11.94,
      "method": "E",
      "section_mm2": 300.0,
      "pe_mm2": 150.0,
@@ -144,12 +152,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.12821000000000002,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-10",
      "ib_a": 360.60386207895834,
-     "length_m": 10.149999999999999,
+     "length_m": 15.399999999999999,
      "method": "E",
      "section_mm2": 300.0,
      "pe_mm2": 150.0,
@@ -159,12 +168,13 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.12821000000000002,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     },
     {
      "circuit": "TS-CDM-11",
      "ib_a": 52.24564133322016,
-     "length_m": 41.07,
+     "length_m": 37.75,
      "method": "E",
      "section_mm2": 50.0,
      "pe_mm2": 25.0,
@@ -174,7 +184,8 @@
      "insulation": "XLPE",
      "parallel": 1,
      "r_ohm_km": 0.8218261,
-     "x_ohm_km": 0.08
+     "x_ohm_km": 0.08,
+     "fed_from": ""
     }
    ],
    "unit": "-",

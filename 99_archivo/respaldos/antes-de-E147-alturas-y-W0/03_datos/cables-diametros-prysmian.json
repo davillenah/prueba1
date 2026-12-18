@@ -1,0 +1,139 @@
+{
+ "nota": "Diámetros exteriores aproximados para dimensionar bandejas (E-113). Leídos de la hoja del fabricante; el catálogo del harness (knowledge/catalogs/manufacturers/prysmian/cables.json) no trae diámetros.",
+ "fuente": {
+  "fabricante": "Prysmian Energía Cables y Sistemas de Argentina",
+  "producto": "Sintenax Valio VV-K / VV-R 0,6/1 kV, aislación y envoltura PVC, IRAM 2178-1",
+  "documento": "https://ar.prysmian.com/sites/ar.prysmian.com/files/media/documents/PRY2026_Sintenax%20Valio_v2.pdf",
+  "edicion": "2026",
+  "paginas": {
+   "cobre_unipolares": 3,
+   "cobre_tripolares_tetrapolares": 4,
+   "aluminio_unipolares": 8,
+   "aluminio_tripolares_tetrapolares": 9
+  },
+  "verificado": "leído por Claude de la hoja descargada el 2026-12-17; no revisado por el usuario"
+ },
+ "aluminio": {
+  "tetrapolar_mm": {
+   "16": 22,
+   "25/16": 25,
+   "35/16": 27,
+   "50/25": 32,
+   "70/35": 31,
+   "95/50": 36,
+   "120/70": 39,
+   "150/70": 43,
+   "185/95": 47,
+   "240/120": 53
+  },
+  "bipolar_mm": {
+   "16": 19,
+   "25": 22,
+   "35": 24
+  },
+  "unipolar_mm": {
+   "35": 12.7,
+   "50": 14.1,
+   "70": 16,
+   "95": 18,
+   "120": 20,
+   "150": 22,
+   "185": 24,
+   "240": 27,
+   "300": 30,
+   "400": 33
+  }
+ },
+ "cobre": {
+  "tetrapolar_mm": {
+   "1.5": 11,
+   "2.5": 12,
+   "4": 15,
+   "6": 16,
+   "10": 18,
+   "16": 22,
+   "25/16": 27,
+   "35/16": 29,
+   "50/25": 31,
+   "70/35": 31,
+   "95/50": 35,
+   "120/70": 39,
+   "150/70": 42,
+   "185/95": 47,
+   "240/120": 53,
+   "300/150": 59
+  },
+  "bipolar_mm": {
+   "1.5": 9.9,
+   "2.5": 10.8,
+   "4": 12.7,
+   "6": 13.7,
+   "10": 15.6,
+   "16": 18.5,
+   "25": 24.0,
+   "35": 26.5
+  },
+  "unipolar_mm": {
+   "1.5": 7.6,
+   "2.5": 7.6,
+   "4": 7.6,
+   "6": 8.1,
+   "10": 9.1,
+   "16": 10.0,
+   "25": 12.7,
+   "35": 13.8,
+   "50": 15.9,
+   "70": 17.6,
+   "95": 20.0,
+   "120": 22.9,
+   "150": 24.0,
+   "185": 27.1,
+   "240": 32.0
+  }
+ },
+ "criterio_pe": "Conductor de protección como cable unipolar de cobre verde-amarillo de la sección que da el cálculo (diámetro de la tabla de cobre unipolar, mayor que el de aluminio: lado seguro para el ancho).",
+ "fuente_xlpe": {
+  "producto": "Retenax Valio RV-K / RV-R 0,6/1 kV, aislación XLPE, envoltura PVC, IRAM 2178-1",
+  "documento": "https://ar.prysmian.com/sites/ar.prysmian.com/files/media/documents/PRY2026_Retenax%20Valio_v2.pdf",
+  "edicion": "2026 V1",
+  "paginas": {
+   "aluminio_unipolares": 8,
+   "aluminio_tetrapolares": 9,
+   "aluminio_intensidad_E": 10,
+   "aluminio_intensidad_F_G": 11
+  },
+  "verificado": "leído por Claude de la hoja descargada el 2026-12-17; no revisado por el usuario"
+ },
+ "aluminio_xlpe": {
+  "tetrapolar_mm": {
+   "16": 22,
+   "25/16": 24,
+   "35/16": 26,
+   "50/25": 30,
+   "70/35": 30,
+   "95/50": 34,
+   "120/70": 37,
+   "150/70": 41,
+   "185/95": 46,
+   "240/120": 51,
+   "300/150": 57
+  },
+  "unipolar_mm": {
+   "16": 9.5,
+   "25": 11,
+   "35": 12,
+   "50": 13.5,
+   "70": 15.5,
+   "95": 18,
+   "120": 19,
+   "150": 21,
+   "185": 23,
+   "240": 26,
+   "300": 29,
+   "400": 32,
+   "500": 36,
+   "630": 41
+  }
+ },
+ "nota_E125": "Cu tetrapolar/bipolar 1,5 a 10 mm² agregados de la misma hoja (pág. 3 y 4, leída 2026-12-17). Unipolar Cu 1,5 y 2,5 no existen en Sintenax Valio (desde 4): se toma el diámetro de 4 (lado seguro)."
+}

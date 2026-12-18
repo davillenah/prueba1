@@ -1,0 +1,404 @@
+[
+ {
+  "num": "6A",
+  "titulo": "TABLEROS TS-CDM Y ALIMENTACIÓN DESDE BLINDOBARRA | Según documentación adjunta",
+  "items": [
+   {
+    "desc": "Plug-in seccionable bajo carga con fusibles para blindobarra existente 400 A: LBS-F 4P 63 A con fusibles NH00 gG 63 A, 380 V, incluye montaje sobre la blindobarra y conexionado (TS-CDM-11)",
+    "un": "un",
+    "cant": 1,
+    "obs": "Blindobarras: ver tabla 4.6.3 del pliego"
+   },
+   {
+    "desc": "Plug-in seccionable bajo carga con fusibles para blindobarra existente 400 A: LBS-F 4P 125 A con fusibles NH00 gG 125 A, 380 V, incluye montaje sobre la blindobarra y conexionado (TS-CDM-06)",
+    "un": "un",
+    "cant": 1,
+    "obs": "Blindobarras: ver tabla 4.6.3 del pliego"
+   },
+   {
+    "desc": "Plug-in seccionable bajo carga con fusibles para blindobarra existente 400 A: LBS-F 4P 250 A con fusibles NH1 gG 250 A, 380 V, incluye montaje sobre la blindobarra y conexionado (TS-CDM-01, TS-CDM-03, TS-CDM-04, TS-CDM-05, TS-CDM-07, TS-CDM-08)",
+    "un": "un",
+    "cant": 6,
+    "obs": "Blindobarras: ver tabla 4.6.3 del pliego"
+   },
+   {
+    "desc": "Plug-in seccionable bajo carga con fusibles para blindobarra existente 400 A: LBS-F 4P 400 A con fusibles NH2 gG 400 A, 380 V, incluye montaje sobre la blindobarra y conexionado (TS-CDM-02, TS-CDM-09, TS-CDM-10)",
+    "un": "un",
+    "cant": 3,
+    "obs": "Blindobarras: ver tabla 4.6.3 del pliego"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-01 (plataforma A/6,6), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-01; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-02 (plataforma J/8,7), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 400 A 36 kA, barras 400 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 3 diferencial tipo A 4P 40 A 30 mA, 9 diferencial tipo B 4P 40 A 300 mA, 6 MCB 4P C20 6 kA, 9 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-02; Ib 360,6 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-03 (plataforma E/14,2), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-03; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-04 (plataforma A/11,6), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-04; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-05 (plataforma A/10,0), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-05; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-06 (plataforma A/12,4), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 125 A 36 kA, barras 125 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 1 diferencial tipo A 4P 40 A 30 mA, 3 diferencial tipo B 4P 40 A 300 mA, 2 MCB 4P C20 6 kA, 3 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-06; Ib 120,2 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-07 (plataforma J/14,4), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-07; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-08 (plataforma A/10,8), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 250 A 36 kA, barras 250 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 2 diferencial tipo A 4P 40 A 30 mA, 6 diferencial tipo B 4P 40 A 300 mA, 4 MCB 4P C20 6 kA, 6 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-08; Ib 240,4 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-09 (plataforma F/12,2), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 400 A 36 kA, barras 400 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 3 diferencial tipo A 4P 40 A 30 mA, 9 diferencial tipo B 4P 40 A 300 mA, 6 MCB 4P C20 6 kA, 9 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-09; Ib 360,6 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-10 (plataforma H/11), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 400 A 36 kA, barras 400 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 3 diferencial tipo A 4P 40 A 30 mA, 9 diferencial tipo B 4P 40 A 300 mA, 6 MCB 4P C20 6 kA, 9 MCB 4P C40 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-10; Ib 360,6 A"
+   },
+   {
+    "desc": "Tablero seccional TS-CDM-11 (plataforma J/12 (cortina)), gabinete metálico IEC 61439-2 según unifilar: MCCB 4P 63 A 36 kA, barras 63 A 3F+N+PE, descargador TSH 20 kA con fusible NH00 63 A, pilotos RST con fusibles 2 A, medidor PM5000 con TI, 1 diferencial tipo A 4P 25 A 30 mA, 3 diferencial tipo B 4P 25 A 300 mA, 2 MCB 2P C10 6 kA, 3 MCB 4P C25 6 kA; reserva 20 %",
+    "un": "un",
+    "cant": 1,
+    "obs": "Unifilar UNIFILAR-TS-CDM-11; Ib 52,2 A"
+   },
+   {
+    "desc": "Seccionador bajo carga a pie de máquina (LBS) 2P 25 A en caja, bloqueable (LOTO), para unidades interiores bajo plataforma",
+    "un": "un",
+    "cant": 2,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   },
+   {
+    "desc": "Seccionador bajo carga a pie de máquina (LBS) 4P 25 A en caja, bloqueable (LOTO), para módulos exteriores en cubierta, IP65",
+    "un": "un",
+    "cant": 3,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   },
+   {
+    "desc": "Seccionador bajo carga a pie de máquina (LBS) 4P 25 A en caja, bloqueable (LOTO), para unidades interiores bajo plataforma",
+    "un": "un",
+    "cant": 44,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   },
+   {
+    "desc": "Seccionador bajo carga a pie de máquina (LBS) 4P 40 A en caja, bloqueable (LOTO), para módulos exteriores en cubierta, IP65",
+    "un": "un",
+    "cant": 66,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   }
+  ]
+ },
+ {
+  "num": "6B",
+  "titulo": "CONDUCTORES ELÉCTRICOS | Según listado de cables 107-XXXX-SOXXXXXX-E-LC-001",
+  "items": [
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación PVC IRAM 2178 (tipo Sintenax Valio) 3x25/16 mm², circuitos de módulos exteriores",
+    "un": "m",
+    "cant": 1815.8,
+    "obs": "Largo calculado 1650,7 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación PVC IRAM 2178 (tipo Sintenax Valio) 4x16 mm², circuitos de módulos exteriores TS-CDM-11",
+    "un": "m",
+    "cant": 69.1,
+    "obs": "Largo calculado 62,8 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación XLPE IRAM 2178 (tipo Retenax Valio) 3x185/95 mm², acometidas W0",
+    "un": "m",
+    "cant": 126,
+    "obs": "Largo calculado 114,5 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación XLPE IRAM 2178 (tipo Retenax Valio) 3x300/150 mm², acometidas W0",
+    "un": "m",
+    "cant": 31.9,
+    "obs": "Largo calculado 29,0 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación XLPE IRAM 2178 (tipo Retenax Valio) 3x50/25 mm², acometida W0 TS-CDM-11",
+    "un": "m",
+    "cant": 45.2,
+    "obs": "Largo calculado 41,1 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de aluminio 0,6/1,1 kV aislación XLPE IRAM 2178 (tipo Retenax Valio) 3x95/50 mm², acometida W0 TS-CDM-06",
+    "un": "m",
+    "cant": 35.4,
+    "obs": "Largo calculado 32,2 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de cobre 0,6/1,1 kV aislación PVC IRAM 2178 (tipo Sintenax Valio) 2x4 mm², circuitos de unidades interiores FXMQ250PVM",
+    "un": "m",
+    "cant": 15.2,
+    "obs": "Largo calculado 13,8 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Cable de cobre 0,6/1,1 kV aislación PVC IRAM 2178 (tipo Sintenax Valio) 4x4 mm², circuitos de unidades interiores FXVQ500NY16",
+    "un": "m",
+    "cant": 433.8,
+    "obs": "Largo calculado 394,4 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x150 mm²",
+    "un": "m",
+    "cant": 31.9,
+    "obs": "Largo calculado 29,0 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x16 mm²",
+    "un": "m",
+    "cant": 1884.8,
+    "obs": "Largo calculado 1713,5 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x25 mm²",
+    "un": "m",
+    "cant": 45.2,
+    "obs": "Largo calculado 41,1 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x4 mm²",
+    "un": "m",
+    "cant": 449,
+    "obs": "Largo calculado 408,2 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x50 mm²",
+    "un": "m",
+    "cant": 35.4,
+    "obs": "Largo calculado 32,2 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Conductor de protección de cobre unipolar verde-amarillo IRAM NM 247-3 1x95 mm²",
+    "un": "m",
+    "cant": 126,
+    "obs": "Largo calculado 114,5 m + 10 % (listado de cables)"
+   },
+   {
+    "desc": "Terminales, manguitos, precintos, identificación de cables en ambos extremos y materiales menores de conexionado",
+    "un": "gl",
+    "cant": 1,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   }
+  ]
+ },
+ {
+  "num": "6C",
+  "titulo": "CANALIZACIONES ELÉCTRICAS | Bandejas escalera según planos PTA-BANDEJAS / PTA-CANALIZACIONES",
+  "items": [
+   {
+    "desc": "Tramo recto bandeja escalera 300x65 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-300x65",
+    "un": "un",
+    "cant": 62,
+    "obs": "185,1 m netos"
+   },
+   {
+    "desc": "Tramo recto bandeja escalera 300x90 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-300x90",
+    "un": "un",
+    "cant": 19,
+    "obs": "54,7 m netos"
+   },
+   {
+    "desc": "Tramo recto bandeja escalera 450x65 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-450x65",
+    "un": "un",
+    "cant": 26,
+    "obs": "75,8 m netos"
+   },
+   {
+    "desc": "Tramo recto bandeja escalera 450x90 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-450x90",
+    "un": "un",
+    "cant": 8,
+    "obs": "21,7 m netos"
+   },
+   {
+    "desc": "Tramo recto bandeja escalera 600x90 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-600x90",
+    "un": "un",
+    "cant": 4,
+    "obs": "11,1 m netos"
+   },
+   {
+    "desc": "Curva plana 90° 300x65 (bandeja escalera galvanizada en caliente) - BN-ESC-C90-300x65",
+    "un": "un",
+    "cant": 17,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Curva plana 90° 300x90 (bandeja escalera galvanizada en caliente) - BN-ESC-C90-300x90",
+    "un": "un",
+    "cant": 2,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Curva plana 90° 450x65 (bandeja escalera galvanizada en caliente) - BN-ESC-C90-450x65",
+    "un": "un",
+    "cant": 11,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Curva plana 90° 450x90 (bandeja escalera galvanizada en caliente) - BN-ESC-C90-450x90",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Curva plana 90° 600x90 (bandeja escalera galvanizada en caliente) - BN-ESC-C90-600x90",
+    "un": "un",
+    "cant": 2,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Reducción central 450x65 a 300 (bandeja escalera galvanizada en caliente) - BN-ESC-RC-450x65-R300",
+    "un": "un",
+    "cant": 2,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Reducción central 450x90 a 300 (bandeja escalera galvanizada en caliente) - BN-ESC-RC-450x90-R300",
+    "un": "un",
+    "cant": 11,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Reducción central 600x90 a 300 (bandeja escalera galvanizada en caliente) - BN-ESC-RC-600x90-R300",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Reducción central 600x90 a 450 (bandeja escalera galvanizada en caliente) - BN-ESC-RC-600x90-R450",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Unión T 300x65 (bandeja escalera galvanizada en caliente) - BN-ESC-T-300x65",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Unión T 450x65 (bandeja escalera galvanizada en caliente) - BN-ESC-T-450x65",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Unión T 450x90 (bandeja escalera galvanizada en caliente) - BN-ESC-T-450x90",
+    "un": "un",
+    "cant": 6,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Tapa de tramo recto 300 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-TP-300",
+    "un": "un",
+    "cant": 28,
+    "obs": "81,2 m netos"
+   },
+   {
+    "desc": "Tapa de tramo recto 450 (bandeja escalera galvanizada en caliente, tramos de 3 m) - BN-ESC-TP-450",
+    "un": "un",
+    "cant": 18,
+    "obs": "51,9 m netos"
+   },
+   {
+    "desc": "Tapa de curva plana 90° 300 (bandeja escalera galvanizada en caliente) - BN-ESC-TP-C90-300",
+    "un": "un",
+    "cant": 13,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Tapa de curva plana 90° 450 (bandeja escalera galvanizada en caliente) - BN-ESC-TP-C90-450",
+    "un": "un",
+    "cant": 9,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Unión cruz 300x65 (bandeja escalera galvanizada en caliente) - BN-ESC-X-300x65",
+    "un": "un",
+    "cant": 1,
+    "obs": "Cómputo de los planos de bandejas"
+   },
+   {
+    "desc": "Montante vertical de bandeja escalera junto a la montante termomecánica, desde la plataforma hasta la cubierta (NPT +2,95 a +7,06), con curvas verticales, soportes y tapa en el tramo exterior; ancho igual al de su bandeja",
+    "un": "un",
+    "cant": 11,
+    "obs": "Una por tablero; longitud a verificar in situ"
+   },
+   {
+    "desc": "Conductor de cobre desnudo 16 mm² para continuidad y puesta a tierra de bandejas, con morsetos de unión",
+    "un": "m",
+    "cant": 438.0,
+    "obs": "Recorrido de bandejas 348,4 m + 10 % + montantes"
+   },
+   {
+    "desc": "Ménsulas, soportes, varillas roscadas, anclajes y bulonería para bandejas escalera (planta, montantes y cubierta)",
+    "un": "gl",
+    "cant": 1,
+    "obs": "Ingeniería E-144 (unifilares UNIFILAR-TS-CDM-01..11)"
+   },
+   {
+    "desc": "Caño metálico semipesado RS32 a la vista, con cajas, curvas, conectores y fijaciones, para bajadas de bandeja a unidades interiores",
+    "un": "m",
+    "cant": 141.0,
+    "obs": "46 bajadas, 128,5 m netos + 10 %; RS32: ocupación 36 % con 4x4 + PE 4"
+   }
+  ]
+ },
+ {
+  "num": "6D",
+  "titulo": "VERIFICACIONES Y ENSAYOS ELÉCTRICOS",
+  "items": [
+   {
+    "desc": "Relevamiento de la carga existente de cada blindobarra y medición u obtención del nivel de cortocircuito en los puntos de conexión (plug-in)",
+    "un": "gl",
+    "cant": 1,
+    "obs": "Pliego 4.6.3; dato requerido antes de la provisión"
+   },
+   {
+    "desc": "Estudio de selectividad y regulación de protecciones con la aparamenta adquirida",
+    "un": "gl",
+    "cant": 1,
+    "obs": "Pendiente en memorias MC/SP"
+   },
+   {
+    "desc": "Ensayos eléctricos: resistencia de aislación, continuidad de PE, disparo de diferenciales, resistencia de puesta a tierra y verificación de secuencia de fases, con protocolos",
+    "un": "gl",
+    "cant": 1,
+    "obs": "AEA 90364-7-771 / pliego 4.7"
+   }
+  ]
+ }
+]

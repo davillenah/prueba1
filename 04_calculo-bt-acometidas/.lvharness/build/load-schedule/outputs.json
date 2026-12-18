@@ -6,7 +6,7 @@
   "id": "load-schedule",
   "version": "1.0.0"
  },
- "revision": "1cfc4ab9485de34972e5b78f861b6c01a7f1cdc47aea5f3b60e8950753393560",
+ "revision": "8b169b4bcccbe70039b69b1052e124e862c238dd6141d8be790b706559d9b909",
  "outputs": [
   {
    "name": "loads.boards",
@@ -250,7 +250,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -263,7 +264,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -276,7 +278,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -289,7 +292,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -302,7 +306,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -315,7 +320,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -328,7 +334,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -341,7 +348,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -354,7 +362,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-01",
@@ -367,7 +376,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -380,7 +390,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -393,7 +404,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -406,7 +418,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -419,7 +432,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -432,7 +446,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -445,7 +460,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -458,7 +474,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -471,7 +488,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -484,7 +502,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -497,7 +516,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -510,7 +530,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -523,7 +544,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -536,7 +558,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -549,7 +572,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-02",
@@ -562,7 +586,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -575,7 +600,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -588,7 +614,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -601,7 +628,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -614,7 +642,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -627,7 +656,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -640,7 +670,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -653,7 +684,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -666,7 +698,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -679,7 +712,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-03",
@@ -692,7 +726,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -705,7 +740,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -718,7 +754,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -731,7 +768,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -744,7 +782,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -757,7 +796,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -770,7 +810,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -783,7 +824,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -796,7 +838,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -809,7 +852,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-04",
@@ -822,7 +866,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -835,7 +880,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -848,7 +894,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -861,7 +908,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -874,7 +922,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -887,7 +936,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -900,7 +950,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -913,7 +964,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -926,7 +978,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -939,7 +992,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-05",
@@ -952,7 +1006,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-06",
@@ -965,7 +1020,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-06",
@@ -978,7 +1034,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-06",
@@ -991,7 +1048,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-06",
@@ -1004,7 +1062,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-06",
@@ -1017,7 +1076,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1030,7 +1090,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1043,7 +1104,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1056,7 +1118,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1069,7 +1132,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1082,7 +1146,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1095,7 +1160,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1108,7 +1174,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1121,7 +1188,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1134,7 +1202,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-07",
@@ -1147,7 +1216,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1160,7 +1230,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1173,7 +1244,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1186,7 +1258,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1199,7 +1272,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1212,7 +1286,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1225,7 +1300,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1238,7 +1314,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1251,7 +1328,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1264,7 +1342,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-08",
@@ -1277,7 +1356,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1290,7 +1370,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1303,7 +1384,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1316,7 +1398,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1329,7 +1412,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1342,7 +1426,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1355,7 +1440,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1368,7 +1454,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1381,7 +1468,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1394,7 +1482,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1407,7 +1496,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1420,7 +1510,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1433,7 +1524,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1446,7 +1538,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1459,7 +1552,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-09",
@@ -1472,7 +1566,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1485,7 +1580,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1498,7 +1594,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1511,7 +1608,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1524,7 +1622,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1537,7 +1636,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1550,7 +1650,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1563,7 +1664,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1576,7 +1678,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1589,7 +1692,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 31.000670769855592,
-     "demand_kva": 20.404
+     "demand_kva": 20.404,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1602,7 +1706,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1615,7 +1720,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1628,7 +1734,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1641,7 +1748,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1654,7 +1762,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-10",
@@ -1667,7 +1776,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 13.599637525043002,
-     "demand_kva": 8.951
+     "demand_kva": 8.951,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-11",
@@ -1680,7 +1790,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 16.100475796322275,
-     "demand_kva": 10.597
+     "demand_kva": 10.597,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-11",
@@ -1693,7 +1804,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 16.100475796322275,
-     "demand_kva": 10.597
+     "demand_kva": 10.597,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-11",
@@ -1706,7 +1818,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 16.100475796322275,
-     "demand_kva": 10.597
+     "demand_kva": 10.597,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-11",
@@ -1719,7 +1832,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 5.9,
-     "demand_kva": 1.298
+     "demand_kva": 1.298,
+     "phase_set_by": "project"
     },
     {
      "board": "TS-CDM-11",
@@ -1732,7 +1846,8 @@
      "power_factor": 1.0,
      "utilization": 1.0,
      "ib_a": 5.9,
-     "demand_kva": 1.298
+     "demand_kva": 1.298,
+     "phase_set_by": "project"
     }
    ],
    "unit": "-",

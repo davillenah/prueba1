@@ -81,11 +81,14 @@ for r in list(lst["Bandejas"].iter_rows(values_only=True))[1:]:
         items.append((f"{pieza} (bandeja escalera galvanizada en caliente, tramos de 3 m) - {cod}", "un", tramos, f"{nf(cant)} m netos"))
     else:
         items.append((f"{pieza} (bandeja escalera galvanizada en caliente) - {cod}", "un", cant, "Cómputo de los planos de bandejas"))
-items.append(("Montante vertical de bandeja escalera junto a la montante termomecánica, desde la plataforma hasta la cubierta (NPT +2,95 a +7,06), con curvas verticales, soportes y tapa en el tramo exterior; ancho igual al de su bandeja",
-              "un", len(tabs), "Una por tablero; longitud a verificar in situ"))
+# E-147 (user data): ladder tray under the platform at NPT +4.20, terrace +7.06, busway +9.00
+items.append(("Montante vertical de bandeja escalera junto a la montante termomecánica, desde la bandeja bajo plataforma hasta la cubierta (NPT +4,20 a +7,06, 2,86 m), con curvas verticales, soportes y tapa en el tramo exterior; ancho igual al de su bandeja",
+              "un", len(tabs), "Una por tablero (circuitos UE); longitud a verificar in situ"))
+items.append(("Subida vertical de bandeja escalera para la acometida W0, desde la bandeja bajo plataforma hasta el plug-in de la blindobarra (NPT +4,20 a +9,00, 4,80 m), con curvas verticales y soportes; ancho igual al de su bandeja de alimentación",
+              "un", len(tabs), "Una por tablero; altura de blindobarra NPT +9,00 informada por el usuario, a verificar in situ"))
 tray_m = sum(r[3] for r in list(lst["Bandejas"].iter_rows(values_only=True))[1:] if r[0] and str(r[0]).startswith("BN-ESC-") and r[2] == "m" and "-TP-" not in r[0])
-items.append(("Conductor de cobre desnudo 16 mm² para continuidad y puesta a tierra de bandejas, con morsetos de unión", "m", round(tray_m * 1.1 + len(tabs) * 5, 0),
-              f"Recorrido de bandejas {nf(tray_m)} m + 10 % + montantes"))
+items.append(("Conductor de cobre desnudo 16 mm² para continuidad y puesta a tierra de bandejas, con morsetos de unión", "m", round(tray_m * 1.1 + len(tabs) * 8, 0),
+              f"Recorrido de bandejas {nf(tray_m)} m + 10 % + 8 m por tablero (montante 2,86 m y subida a blindobarra 4,80 m)"))
 items.append(("Ménsulas, soportes, varillas roscadas, anclajes y bulonería para bandejas escalera (planta, montantes y cubierta)", "gl", 1, OBS))
 cond = sum(s["length_m"] for x in res["inputs"] for s in x["route"] if s["kind"] == "conduit_air")
 ncond = sum(1 for x in res["inputs"] if any(s["kind"] == "conduit_air" for s in x["route"]))

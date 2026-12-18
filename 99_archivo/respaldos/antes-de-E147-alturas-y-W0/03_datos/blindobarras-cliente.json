@@ -1,0 +1,205 @@
+{
+ "nota": "E-129: códigos de las blindobarras leídos de 01_entrada/planos-cliente/Planta Electrica.dwg (texto como geometría PDF, leído en imagen 2026-12-17). Coordenadas del cliente = proyecto + (0.03, 500.05). Asignación de tableros: suma de Ib HVAC por blindobarra <= su corriente nominal, con el menor recorrido total (mejoras-harness/asignacion_blindobarras_v6.py). No incluye otras cargas del cliente sobre las mismas blindobarras.",
+ "blindobarras": [
+  {
+   "codigo": "L1 A C8 400 E/J14",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1753.38,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [
+    "TS-CDM-07",
+    "TS-CDM-11"
+   ],
+   "ib_hvac_a": 294.6
+  },
+  {
+   "codigo": "L1 B C12 400 A/D14",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1753.59,
+   "x_desde_m": 6613.17,
+   "x_hasta_m": 6653.68,
+   "tableros": [
+    "TS-CDM-03"
+   ],
+   "ib_hvac_a": 240.4
+  },
+  {
+   "codigo": "L1 A C6 400 E/J12",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1788.14,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [
+    "TS-CDM-09"
+   ],
+   "ib_hvac_a": 360.6
+  },
+  {
+   "codigo": "L1 A C5 400 A/E11",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1798.8,
+   "x_desde_m": 6613.17,
+   "x_hasta_m": 6669.83,
+   "tableros": [
+    "TS-CDM-04",
+    "TS-CDM-06"
+   ],
+   "ib_hvac_a": 360.6
+  },
+  {
+   "codigo": "L1 A C6 400 E/J11",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1798.8,
+   "x_desde_m": 6670.94,
+   "x_hasta_m": 6722.99,
+   "tableros": [
+    "TS-CDM-10"
+   ],
+   "ib_hvac_a": 360.6
+  },
+  {
+   "codigo": "L1 A C3 400 B/E10",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1818.1,
+   "x_desde_m": 6620.94,
+   "x_hasta_m": 6667.66,
+   "tableros": [
+    "TS-CDM-08"
+   ],
+   "ib_hvac_a": 240.4
+  },
+  {
+   "codigo": "L1 A C7 400 E/J10",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1818.1,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C3 400 B/E9",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1827.35,
+   "x_desde_m": 6620.94,
+   "x_hasta_m": 6667.66,
+   "tableros": [
+    "TS-CDM-05"
+   ],
+   "ib_hvac_a": 240.4
+  },
+  {
+   "codigo": "L1 A C7 400 E/J9",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1827.35,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [
+    "TS-CDM-02"
+   ],
+   "ib_hvac_a": 360.6
+  },
+  {
+   "codigo": "L1 A C3 400 A/E8",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1848.01,
+   "x_desde_m": 6613.17,
+   "x_hasta_m": 6667.66,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C7 400 E/J8",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1848.01,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C3 400 A/E7",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1857.26,
+   "x_desde_m": 6620.94,
+   "x_hasta_m": 6667.66,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C7 400 E/J7",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1857.26,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C7 400 E/J6",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1876.8,
+   "x_desde_m": 6668.4,
+   "x_hasta_m": 6722.99,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 A C3 400 A/E5-6",
+   "nominal_a": 400.0,
+   "y_proyecto_m": -1882.43,
+   "x_desde_m": 6613.17,
+   "x_hasta_m": 6669.83,
+   "tableros": [
+    "TS-CDM-01"
+   ],
+   "ib_hvac_a": 240.4
+  },
+  {
+   "codigo": "L1 B C11 630 A/D4",
+   "nominal_a": 630.0,
+   "y_proyecto_m": -1906.45,
+   "x_desde_m": 6613.17,
+   "x_hasta_m": 6653.68,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 B C16 630 D/G4",
+   "nominal_a": 630.0,
+   "y_proyecto_m": -1906.45,
+   "x_desde_m": 6654.35,
+   "x_hasta_m": 6693.64,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 B C13 630 B/F2",
+   "nominal_a": 630.0,
+   "y_proyecto_m": -1932.51,
+   "x_desde_m": 6629.16,
+   "x_hasta_m": 6684.04,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 B C13 630 A/H2",
+   "nominal_a": 630.0,
+   "y_proyecto_m": -1936.99,
+   "x_desde_m": 6613.62,
+   "x_hasta_m": 6651.43,
+   "tableros": [],
+   "ib_hvac_a": 0
+  },
+  {
+   "codigo": "L1 B C13 630 A/H2",
+   "nominal_a": 630.0,
+   "y_proyecto_m": -1936.99,
+   "x_desde_m": 6652.89,
+   "x_hasta_m": 6706.66,
+   "tableros": [],
+   "ib_hvac_a": 0
+  }
+ ]
+}

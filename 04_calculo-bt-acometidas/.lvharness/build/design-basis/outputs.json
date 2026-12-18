@@ -6,7 +6,7 @@
   "id": "design-basis",
   "version": "1.0.0"
  },
- "revision": "05dea65d4c9e237c966cb6c8686e55ae4d5e0601275793b1c304baaa5e6875c6",
+ "revision": "5e0e5b775fce082e4ac48bba9391ebbafdfec6e20dcce30119dd1834d9cf5a4e",
  "outputs": [
   {
    "name": "design.conditions",
@@ -31,7 +31,8 @@
     "min_section_sockets_mm2": 2.5,
     "rcd_sensitivity_ma": 30,
     "board_spare_pct": 20,
-    "raceway_fill_max_pct": 40
+    "raceway_fill_max_pct": 40,
+    "rcd_by_kind": {}
    },
    "unit": "-",
    "origin": "input",

@@ -7,7 +7,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 25.96,
+   "length_m": 21.61,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -28,11 +28,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -47,7 +49,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 360.60386207895834,
-   "length_m": 12.17,
+   "length_m": 17.419999999999998,
    "method": "E",
    "section_mm2": 300.0,
    "iz_a": 429.0,
@@ -68,11 +70,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 400,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -87,7 +91,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 20.310000000000002,
+   "length_m": 25.560000000000002,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -108,11 +112,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -127,7 +133,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 18.25,
+   "length_m": 23.5,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -148,11 +154,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -167,7 +175,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 18.52,
+   "length_m": 23.77,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -188,11 +196,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -207,7 +217,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 120.20128735965278,
-   "length_m": 32.25,
+   "length_m": 37.5,
    "method": "E",
    "section_mm2": 95.0,
    "iz_a": 207.0,
@@ -228,11 +238,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 125,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -247,7 +259,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 5.09,
+   "length_m": 10.34,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -268,11 +280,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -287,7 +301,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 240.40257471930556,
-   "length_m": 26.45,
+   "length_m": 31.7,
    "method": "E",
    "section_mm2": 150.0,
    "iz_a": 277.0,
@@ -308,11 +322,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 250,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -327,7 +343,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 360.60386207895834,
-   "length_m": 6.69,
+   "length_m": 11.94,
    "method": "E",
    "section_mm2": 300.0,
    "iz_a": 429.0,
@@ -348,11 +364,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 400,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -367,7 +385,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 360.60386207895834,
-   "length_m": 10.149999999999999,
+   "length_m": 15.399999999999999,
    "method": "E",
    "section_mm2": 300.0,
    "iz_a": 429.0,
@@ -388,11 +406,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 400,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,
@@ -407,7 +427,7 @@
    "kind": "power",
    "phases": 3,
    "ib_a": 52.24564133322016,
-   "length_m": 41.07,
+   "length_m": 37.75,
    "method": "E",
    "section_mm2": 50.0,
    "iz_a": 133.0,
@@ -428,11 +448,13 @@
    "x_ohm_km": 0.08,
    "protection_in_a": 63,
    "drop_limit_pct": 1,
+   "upstream_drop_pct": 0.0,
    "overload": {
     "ib_le_in": true,
     "in_le_iz": true,
     "i2_le_limit": true
    },
+   "fed_from": "",
    "factors": {
     "class": 1.0,
     "temperature": 1.0,

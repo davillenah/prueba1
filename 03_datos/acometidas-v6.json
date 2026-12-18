@@ -16,7 +16,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 25.96,
+   "largo_m": 21.61,
    "proteccion_a": 250
   },
   {
@@ -34,7 +34,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 12.17,
+   "largo_m": 17.419999999999998,
    "proteccion_a": 400
   },
   {
@@ -52,7 +52,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 20.310000000000002,
+   "largo_m": 25.560000000000002,
    "proteccion_a": 250
   },
   {
@@ -70,7 +70,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 18.25,
+   "largo_m": 23.5,
    "proteccion_a": 250
   },
   {
@@ -88,7 +88,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 18.52,
+   "largo_m": 23.77,
    "proteccion_a": 250
   },
   {
@@ -106,7 +106,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 32.25,
+   "largo_m": 37.5,
    "proteccion_a": 125
   },
   {
@@ -124,7 +124,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 5.09,
+   "largo_m": 10.34,
    "proteccion_a": 250
   },
   {
@@ -142,7 +142,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 26.45,
+   "largo_m": 31.7,
    "proteccion_a": 250
   },
   {
@@ -160,7 +160,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 6.69,
+   "largo_m": 11.94,
    "proteccion_a": 400
   },
   {
@@ -178,7 +178,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 10.149999999999999,
+   "largo_m": 15.399999999999999,
    "proteccion_a": 400
   },
   {
@@ -196,7 +196,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 41.07,
+   "largo_m": 37.75,
    "proteccion_a": 63
   }
  ]

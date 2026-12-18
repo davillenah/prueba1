@@ -1,0 +1,295 @@
+{
+ "fecha": "2026-12-15",
+ "pregunta": "Cómo canalizar unidades interiores y exteriores de HVAC ubicadas en plataformas aéreas, con preferencia por debajo de la plataforma",
+ "metodo": "2 agentes Haiku de búsqueda web; nada verificado contra el texto completo de una norma o manual",
+ "hallazgos": [
+  {
+   "area": "interiores",
+   "tema": "Separación potencia / comunicación Daikin VRV IV",
+   "hallazgo": "Cables de potencia y de transmisión separados al menos 25 mm; pueden cruzarse pero no correr en paralelo.",
+   "fuente": "https://www.manualslib.com/manual/2025892/Daikin-Vrv-Iv.html?page=104 (fragmento)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Bornera de transmisión",
+   "hallazgo": "Nunca conectar la alimentación a la bornera de transmisión: puede dañar todo el sistema.",
+   "fuente": "https://www.manualslib.com/manual/2025892/Daikin-Vrv-Iv.html?page=110 (fragmento)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Protección de la alimentación Daikin",
+   "hallazgo": "El ejemplo de cableado muestra interruptor principal y diferencial; se indica diferencial de alta velocidad de 300 mA.",
+   "fuente": "manualslib Daikin VRV IV p.104 y p.110 (fragmentos)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Entrada de cables a la unidad",
+   "hallazgo": "La alimentación puede entrar por el frente y el lado izquierdo; los cables deben permitir cerrar la tapa de la caja de control.",
+   "fuente": "manualslib Daikin VRV IV p.110; manual FXDQ-A daikin.eu (fragmentos)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Circuito propio",
+   "hallazgo": "Cada unidad lleva circuito de alimentación propio (modelo FXHQ, no FXVQ). Mantener unidad y cables a 1 m de TV/radio (modelo FHQ).",
+   "fuente": "manuales Daikin FXHQ-MVE y FHQ-C (fragmentos)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Manual exacto FXVQ500NY16",
+   "hallazgo": "No se encontró; secciones, seccionador y separaciones deben tomarse del documento Daikin del modelo exacto.",
+   "fuente": "búsqueda en bibliotecas Daikin",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "interiores",
+   "tema": "Seccionador local junto a la unidad interior",
+   "hallazgo": "Ningún texto Daikin dice si es obligatorio. IEC 60364-5-53 y HD 60364-4-46 tratan el corte para mantenimiento mecánico; IEC 62626-1 cubre interruptores de mantenimiento para cargas con motor.",
+   "fuente": "iteh.ai HD 60364-4-46 e IEC 62626-1 (fragmentos)",
+   "estado": "no confirmado"
+  },
+  {
+   "area": "interiores",
+   "tema": "Vibración",
+   "hallazgo": "IEC 60364-5-52 tiene los apartados 522.7 (vibración, AH) y 522.8 (esfuerzos mecánicos, AJ); no se leyó el texto. Como comparación, NEC pide conducto flexible apto para flexión repetida en conexiones con vibración.",
+   "fuente": "índice IEC 60364-5-52; blogs NEC",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "interiores",
+   "tema": "Flexible: comparación NEC",
+   "hallazgo": "Flexible estanco sujeto a 30 cm de la caja y cada 1,4 m; largo total de flexible en el camino de falla hasta 1,8 m.",
+   "fuente": "ecmweb.com, foro mikeholt (fragmentos)",
+   "estado": "fuente secundaria, solo comparación"
+  },
+  {
+   "area": "interiores",
+   "tema": "Bandeja bajo plataforma: soportes, holguras, acceso",
+   "hallazgo": "No se encontró fuente con distancias de soportes ni holgura a la losa o rejilla. Revisar guía BEAMA o reglas locales.",
+   "fuente": "BEAMA Best Practice Guide (sin cifras)",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "interiores",
+   "tema": "Radio de curvatura, prensacables, IP en la bajada a la unidad",
+   "hallazgo": "No se encontró; hace falta dato del fabricante de cable y prensacable.",
+   "fuente": "-",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "interiores",
+   "tema": "Separación de cañerías de refrigerante y desagüe",
+   "hallazgo": "No se encontró fuente.",
+   "fuente": "-",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "ambas",
+   "tema": "Equipotencialidad de plataforma y bandeja",
+   "hallazgo": "IEC 60364-5-54 (544) trata los conductores de equipotencialidad; una fuente secundaria dice que la bandeja se vincula equipotencialmente. No confirmado en la norma.",
+   "fuente": "índice IEC 60364-5-54; blog",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Protección Daikin RXYQ",
+   "hallazgo": "Interruptor principal, fusible lento por fase y diferencial; diferencial de alta velocidad (0,1 s) de 200 mA por fugas del inversor, apto para alta frecuencia.",
+   "fuente": "manual RDXYQ-T8 daikin.nl (no se pudo leer el PDF; fragmentos)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Alimentación individual",
+   "hallazgo": "Un plano Daikin RXYQ-UD indica alimentación individual a cada unidad exterior, diferencial obligatorio, puesta a tierra y cableado por electricista matriculado.",
+   "fuente": "daikin.es RXYQ8-20UD_excondia_3D119316 y RXYQ5-18P_excondia (fragmentos)",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Interruptores y secciones RXYQ",
+   "hallazgo": "No se encontraron calibres ni secciones por modelo; leer el capítulo eléctrico del manual del modelo exacto.",
+   "fuente": "-",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Seccionador bloqueable junto a cada exterior",
+   "hallazgo": "No se encontró requisito ni calibre; Daikin solo menciona interruptor principal.",
+   "fuente": "-",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Radiación solar",
+   "hallazgo": "IEC 60364-5-52 tiene apartado 522.11 (radiación solar y UV). Práctica: factor 0,85 (Francia) o 0,8, o sumar unos 25 °C al ambiente; IEC 60287 para cálculo fino. No es texto de norma.",
+   "fuente": "índice IEC 60364-5-52; mycableengineering.com",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "AEA 90364-7-771 a la intemperie",
+   "hallazgo": "La 771 tiene un apartado para instalaciones a la intemperie y elige cables y caños por influencias externas (tabla 771.12.I). No se obtuvo el texto.",
+   "fuente": "editores-srl.com.ar; studylib índice AEA 771",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "IP y UV de caños",
+   "hallazgo": "IEC 61386-1 fija mínimo IP3X / IPX0; no exige ensayo UV. Caño estabilizado UV: dato de proveedor.",
+   "fuente": "iteh.ai IEC 61386-1",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Pasos por techo o muro cortafuego",
+   "hallazgo": "IEC 60364-5-52 527.2 trata el sellado de pasos (texto no leído). El sello cortafuego vale solo para la configuración de cables ensayada. La bandeja se dilata con calor y puede romper un sello blando. Sin requisito argentino encontrado.",
+   "fuente": "índice IEC 60364-5-52; promat.com; guía alemana",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Pararrayos",
+   "hallazgo": "Las unidades de techo deben respetar la distancia de separación al sistema captor o vincularse; regla práctica 0,5 a 1 m, cálculo en IEC 62305-3.",
+   "fuente": "OBO Bettermann; DEHN WPX044",
+   "estado": "fuente secundaria"
+  },
+  {
+   "area": "exteriores",
+   "tema": "Montante común vs caños individuales; bandeja bajo plataforma exterior; goteo",
+   "hallazgo": "No se obtuvo guía con fuente.",
+   "fuente": "-",
+   "estado": "no encontrado"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Bandejas: una sola capa de cables",
+   "hallazgo": "Bandejas: una sola capa de cables",
+   "fuente": "AEA 90364 771.12.3.9.2; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-cable-trays.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Bandejas: 20 % de reserva libre",
+   "hallazgo": "Bandejas: 20 % de reserva libre",
+   "fuente": "AEA 90364 771.12.3.9.2; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-cable-trays.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Separación entre bandejas superpuestas 0,3 m (0,2 m si se aplican factores)",
+   "hallazgo": "Separación entre bandejas superpuestas 0,3 m (0,2 m si se aplican factores)",
+   "fuente": "AEA 90364 771.12.3.9.2; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-cable-trays.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Altura mínima de bandeja: 2,2 m interior, 3,5 m exterior, 4 m donde circulan vehículos",
+   "hallazgo": "Altura mínima de bandeja: 2,2 m interior, 3,5 m exterior, 4 m donde circulan vehículos",
+   "fuente": "AEA 90364 771.12.3.9.3; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-cable-trays.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Bandeja por debajo de 2,2 m: con tapa",
+   "hallazgo": "Bandeja por debajo de 2,2 m: con tapa",
+   "fuente": "AEA 90364 771.12.3.9.3; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-cable-trays.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Canalizaciones ortogonales, sin diagonales",
+   "hallazgo": "Canalizaciones ortogonales, sin diagonales",
+   "fuente": "AEA 90364 771.12.3.1; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Máximo 3 curvas entre cajas; distancia entre curvas al menos 10 diámetros",
+   "hallazgo": "Máximo 3 curvas entre cajas; distancia entre curvas al menos 10 diámetros",
+   "fuente": "AEA 90364 771.12.3.1 / 521.8.8; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways, rules-conduit-bends.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Cajas de paso cada 12 m en horizontal y 15 m en vertical como máximo",
+   "hallazgo": "Cajas de paso cada 12 m en horizontal y 15 m en vertical como máximo",
+   "fuente": "AEA 90364 771.12.3.8.3; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Caño flexible fijado cada 1 m como máximo",
+   "hallazgo": "Caño flexible fijado cada 1 m como máximo",
+   "fuente": "AEA 90364 771.12.3.3.4 b); 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Ocupación de caños 35 % como máximo",
+   "hallazgo": "Ocupación de caños 35 % como máximo",
+   "fuente": "AEA 90364 771.12.3.13.4; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Diámetro interior mínimo de caño: 13 mm en circuitos finales (RL16), 15 mm en seccionales (RL19)",
+   "hallazgo": "Diámetro interior mínimo de caño: 13 mm en circuitos finales (RL16), 15 mm en seccionales (RL19)",
+   "fuente": "AEA 90364 771.12.3.13.4; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Un solo conductor en caño metálico: prohibido",
+   "hallazgo": "Un solo conductor en caño metálico: prohibido",
+   "fuente": "AEA 90364 771.12.3.13.4; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-raceways.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Radios de curvatura de caños: tablas 52.11 (metálico) y 52.12 (sintético)",
+   "hallazgo": "Radios de curvatura de caños: tablas 52.11 (metálico) y 52.12 (sintético)",
+   "fuente": "AEA 90364 521.8.8; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-conduit-bends.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Tableros a la intemperie: IP54 mínimo",
+   "hallazgo": "Tableros a la intemperie: IP54 mínimo",
+   "fuente": "AEA 90364 771.20.3.1; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-boards.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Cables expuestos al sol: factor 0,85 (el harness ya lo aplica con sun_exposed)",
+   "hallazgo": "Cables expuestos al sol: factor 0,85 (el harness ya lo aplica con sun_exposed)",
+   "fuente": "AEA 90364 771.16; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/771-16-method-rules.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Conductor equipotencial principal: mitad del PE mayor, mínimo 6 mm2 Cu o 16 mm2 Al",
+   "hallazgo": "Conductor equipotencial principal: mitad del PE mayor, mínimo 6 mm2 Cu o 16 mm2 Al",
+   "fuente": "AEA 90364 544.1.1; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-protective-conductors.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Equipotencialidad suplementaria entre masas, y entre masas y elementos conductores ajenos",
+   "hallazgo": "Equipotencialidad suplementaria entre masas, y entre masas y elementos conductores ajenos",
+   "fuente": "AEA 90364 544.2.1 / 544.2.2; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/rules-protective-conductors.json",
+   "estado": "dato del harness, pendiente de revisión"
+  },
+  {
+   "area": "norma (harness)",
+   "tema": "Sección mínima de aluminio 16 mm2 (771.13); la tabla 52.24 dice 10 mm2",
+   "hallazgo": "Sección mínima de aluminio 16 mm2 (771.13); la tabla 52.24 dice 10 mm2",
+   "fuente": "AEA 90364 771.13 / Tabla 52.24; 291-lv-module/knowledge/standards/aea-90364/tables (estado en el harness: pending review)/771-13-minimum-sections, rules-conductors.json",
+   "estado": "dato del harness, pendiente de revisión"
+  }
+ ],
+ "conclusion_para_el_proyecto": "Ninguna fuente contradice la bandeja bajo la plataforma con bajada en caño a cada unidad. Lo que sí sale: alimentación individual por unidad, potencia separada al menos 25 mm del bus de comunicación, diferencial apto para inversores, flexible en la conexión al equipo por vibración, vinculación equipotencial de plataforma y bandeja, y a la intemperie protección UV y corrección por sol. Faltan cifras de soportes, holguras y seccionador local: hay que leer el manual Daikin del modelo exacto y la AEA 771 directamente. El harness de baja tensión sí tiene reglas de la AEA 771 para bandejas y caños (una capa, 20 % de reserva, alturas, cajas cada 12 m, curvas, ocupación 35 %, IP54 a la intemperie, factor solar 0,85, equipotencialidad); no tiene seccionador local, separación con cables de comunicación ni soportes de bandeja."
+}

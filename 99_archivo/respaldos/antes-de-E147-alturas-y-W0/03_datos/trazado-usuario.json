@@ -1,0 +1,143 @@
+{
+  "descripcion": "Recorridos dibujados a mano por el usuario en PTA-BANDEJAS (2026-12-18, E-143). El ruteo de planta los prefiere y la troncal UI de cada plataforma se apoya en ellos. canalizaciones_v6 corrige la coordenada solo lo necesario para no pisar bandejas TM ni escaleras de acceso.",
+  "origen": "99_archivo/respaldos/antes-de-cambios-manuales-2026-12-18/PTA-BANDEJAS.usuario-0905.dxf",
+  "lineas": [
+    {
+      "id": "U1",
+      "tableros": [
+        "TS-CDM-03"
+      ],
+      "eje": "y",
+      "valor": -1754.682,
+      "desde": 6653.683,
+      "hasta": 6685.54,
+      "ancho_max_m": 0.3
+    },
+    {
+      "id": "U1b",
+      "tableros": [
+        "TS-CDM-03"
+      ],
+      "eje": "x",
+      "valor": 6685.54,
+      "desde": -1754.682,
+      "hasta": -1756.0,
+      "ancho_max_m": 0.3,
+      "nota": "curva del usuario al final de U1 que baja a la montante F/14,2"
+    },
+    {
+      "id": "U2",
+      "tableros": [
+        "TS-CDM-04",
+        "TS-CDM-06"
+      ],
+      "eje": "x",
+      "valor": 6612.919,
+      "desde": -1798.08,
+      "hasta": -1771.45,
+      "ancho_max_m": 0.3
+    },
+    {
+      "id": "U3",
+      "tableros": [
+        "TS-CDM-04",
+        "TS-CDM-06"
+      ],
+      "eje": "y",
+      "valor": -1798.08,
+      "desde": 6612.919,
+      "hasta": 6619.21,
+      "ancho_max_m": 0.6
+    },
+    {
+      "id": "U4",
+      "tableros": [
+        "TS-CDM-05"
+      ],
+      "eje": "x",
+      "valor": 6613.148,
+      "desde": -1820.21,
+      "hasta": -1814.02,
+      "ancho_max_m": 0.45
+    },
+    {
+      "id": "U5",
+      "tableros": [
+        "TS-CDM-08"
+      ],
+      "eje": "x",
+      "valor": 6613.148,
+      "desde": -1808.62,
+      "hasta": -1803.27,
+      "ancho_max_m": 0.45
+    },
+    {
+      "id": "U6",
+      "tableros": [
+        "TS-CDM-02"
+      ],
+      "eje": "x",
+      "valor": 6723.607,
+      "desde": -1840.2,
+      "hasta": -1827.354,
+      "ancho_max_m": 0.6,
+      "nota": "el usuario la dibujó hasta -1841,17; termina antes de la bandeja TM horizontal del fondo (y -1840,25)"
+    },
+    {
+      "id": "U7",
+      "tableros": [
+        "TS-CDM-02"
+      ],
+      "eje": "y",
+      "valor": -1827.354,
+      "desde": 6720.04,
+      "hasta": 6723.607,
+      "ancho_max_m": 0.6,
+      "nota": "el usuario dejó la reducción en 6721,9 y el tramo sigue al oeste hasta la montante J/9 (x 6720,04), como antes"
+    }
+  ],
+  "enchufes": {
+    "TS-CDM-04": 6619.21,
+    "TS-CDM-06": 6619.21
+  },
+  "enchufes_nota": "x del plug-in en la blindobarra dibujado por el usuario (curva que baja a la blindobarra al final de U3): las dos alimentaciones salen de ahí, van por U3 y suben por U2",
+  "pasos_angostos": [
+    {
+      "id": "PA1",
+      "linea": "U2",
+      "desde": -1798.9,
+      "hasta": -1796.5,
+      "ancho_libre_m": 0.49,
+      "solo": [
+        "UE TS-CDM-04",
+        "ALIM TS-CDM-06"
+      ],
+      "nota": "entre la bandeja TM de A/11,6 (x 6612,74) y la escalera de acceso (x 6613,33) hay 59 cm: con 5 cm de holgura a cada lado entra una bandeja de 450 como máximo. Alimentación TS-04 + TS-06 + UE TS-04 necesitan 496 mm (600): no entran. Pasan los UE de TS-CDM-04 (210 mm, la mayor parte) y la alimentación de TS-CDM-06; la alimentación de TS-CDM-04 va por otro camino."
+    }
+  ],
+  "quitados": [
+    {
+      "id": "Q1",
+      "eje": "y",
+      "valor": -1789.73,
+      "desde": 6614.2,
+      "hasta": 6619.8,
+      "nota": "horizontal 600 que el usuario borró (TS-04 hacia el este)",
+      "excepto": [
+        "ALIM TS-CDM-04"
+      ]
+    },
+    {
+      "id": "Q2",
+      "eje": "x",
+      "valor": 6619.43,
+      "desde": -1798.0,
+      "hasta": -1789.5,
+      "nota": "vertical 600 que el usuario borró (bajada a x 6619,4)",
+      "excepto": [
+        "ALIM TS-CDM-04"
+      ]
+    }
+  ],
+  "quitados_nota": "la alimentación de TS-CDM-04 no entra en el paso angosto PA1 junto con lo demás; sigue por su recorrido anterior, ahora en 300"
+}

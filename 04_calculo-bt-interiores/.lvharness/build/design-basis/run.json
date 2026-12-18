@@ -1,4 +1,6 @@
 {
- "warnings": [],
+ "warnings": [
+  "input structure $.criteria: missing 'rcd_by_kind'"
+ ],
  "blockers": []
 }

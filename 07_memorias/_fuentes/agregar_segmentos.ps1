@@ -22,12 +22,15 @@ try {
     $h = $r
     $ws.Cells($h, 4).Value2 = [string]$s.num
     $ws.Cells($h, 5).Value2 = [string]$s.titulo
+    $ws.Cells($h, 4).WrapText = $false; $ws.Cells($h, 4).ShrinkToFit = $true   # E-148: códigos CDM-01 más largos que la columna D
     $r++
     $k = 1
     foreach ($it in $s.items) {
       $ws.Rows($itemSrc).Copy($ws.Rows($r)) | Out-Null
       $ws.Cells($r, 3).Value2 = $k
-      $ws.Cells($r, 4).Formula = "=`$D`$$h&`".`"&`$C$r"
+      if ([string]$s.num -match '^CDM-') { $ws.Cells($r, 4).Formula = "=RIGHT(`$D`$$h,2)&`".`"&`$C$r" }   # E-148: 04.13 entra en la columna D
+      else { $ws.Cells($r, 4).Formula = "=`$D`$$h&`".`"&`$C$r" }
+      $ws.Cells($r, 4).WrapText = $false; $ws.Cells($r, 4).ShrinkToFit = $true
       $ws.Cells($r, 5).Value2 = [string]$it.desc
       $ws.Cells($r, 14).Value2 = [string]$it.un
       $ws.Cells($r, 15).Value2 = [double]$it.cant

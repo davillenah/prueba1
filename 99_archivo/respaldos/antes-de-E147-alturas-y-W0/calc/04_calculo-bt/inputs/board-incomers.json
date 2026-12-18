@@ -1,0 +1,334 @@
+{
+ "incomers": [
+  {
+   "circuit": "TS-CDM-01",
+   "section_type": "sectional",
+   "length_m": 26.0,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 12.45,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 13.51,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-02",
+   "section_type": "sectional",
+   "length_m": 12.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 12.17,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 400,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-03",
+   "section_type": "sectional",
+   "length_m": 20.3,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.96,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 17.35,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-04",
+   "section_type": "sectional",
+   "length_m": 18.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 15.91,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.34,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-05",
+   "section_type": "sectional",
+   "length_m": 18.5,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 9.59,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 8.93,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-06",
+   "section_type": "sectional",
+   "length_m": 32.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.94,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 12.12,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 14.85,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.34,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 125,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-07",
+   "section_type": "sectional",
+   "length_m": 5.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.09,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-08",
+   "section_type": "sectional",
+   "length_m": 26.4,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 13.09,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 13.36,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 250,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-09",
+   "section_type": "sectional",
+   "length_m": 6.7,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 6.69,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 400,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-10",
+   "section_type": "sectional",
+   "length_m": 10.2,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 5.84,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.31,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 400,
+   "protection_type": "mccb"
+  },
+  {
+   "circuit": "TS-CDM-11",
+   "section_type": "sectional",
+   "length_m": 41.1,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 12.42,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 24.3,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 4.35,
+     "circuits": 1,
+     "ambient_c": 40
+    }
+   ],
+   "fed_together": 1,
+   "protection_in_a": 63,
+   "protection_type": "mccb"
+  }
+ ]
+}

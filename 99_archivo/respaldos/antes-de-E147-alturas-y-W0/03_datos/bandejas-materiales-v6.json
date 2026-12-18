@@ -1,0 +1,185 @@
+{
+ "nota": "E-137: piezas de bandeja escalera de toda la red (planta y terraza), contadas de los bloques insertados (03_datos/bloques-bandeja, códigos propios). Rectos y tapas en metros y en tramos de 3 m (sin reserva de compra). Solapes: tramos más cortos que lo que ocupan las piezas de sus extremos; ahí el recorrido necesita más lugar.",
+ "piezas": [
+  {
+   "codigo": "BN-ESC-300x65",
+   "descripcion": "Tramo recto bandeja escalera 300x65",
+   "unidad": "m",
+   "cantidad": 185.1,
+   "tramos_3m": 62
+  },
+  {
+   "codigo": "BN-ESC-300x90",
+   "descripcion": "Tramo recto bandeja escalera 300x90",
+   "unidad": "m",
+   "cantidad": 54.7,
+   "tramos_3m": 19
+  },
+  {
+   "codigo": "BN-ESC-450x65",
+   "descripcion": "Tramo recto bandeja escalera 450x65",
+   "unidad": "m",
+   "cantidad": 75.8,
+   "tramos_3m": 26
+  },
+  {
+   "codigo": "BN-ESC-450x90",
+   "descripcion": "Tramo recto bandeja escalera 450x90",
+   "unidad": "m",
+   "cantidad": 21.7,
+   "tramos_3m": 8
+  },
+  {
+   "codigo": "BN-ESC-600x90",
+   "descripcion": "Tramo recto bandeja escalera 600x90",
+   "unidad": "m",
+   "cantidad": 11.1,
+   "tramos_3m": 4
+  },
+  {
+   "codigo": "BN-ESC-C90-300x65",
+   "descripcion": "Curva plana 90° 300x65",
+   "unidad": "u",
+   "cantidad": 17
+  },
+  {
+   "codigo": "BN-ESC-C90-300x90",
+   "descripcion": "Curva plana 90° 300x90",
+   "unidad": "u",
+   "cantidad": 2
+  },
+  {
+   "codigo": "BN-ESC-C90-450x65",
+   "descripcion": "Curva plana 90° 450x65",
+   "unidad": "u",
+   "cantidad": 11
+  },
+  {
+   "codigo": "BN-ESC-C90-450x90",
+   "descripcion": "Curva plana 90° 450x90",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-C90-600x90",
+   "descripcion": "Curva plana 90° 600x90",
+   "unidad": "u",
+   "cantidad": 2
+  },
+  {
+   "codigo": "BN-ESC-RC-450x65-R300",
+   "descripcion": "Reducción central 450x65 a 300",
+   "unidad": "u",
+   "cantidad": 2
+  },
+  {
+   "codigo": "BN-ESC-RC-450x90-R300",
+   "descripcion": "Reducción central 450x90 a 300",
+   "unidad": "u",
+   "cantidad": 11
+  },
+  {
+   "codigo": "BN-ESC-RC-600x90-R300",
+   "descripcion": "Reducción central 600x90 a 300",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-RC-600x90-R450",
+   "descripcion": "Reducción central 600x90 a 450",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-T-300x65",
+   "descripcion": "Unión T 300x65",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-T-450x65",
+   "descripcion": "Unión T 450x65",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-T-450x90",
+   "descripcion": "Unión T 450x90",
+   "unidad": "u",
+   "cantidad": 6
+  },
+  {
+   "codigo": "BN-ESC-TP-300",
+   "descripcion": "Tapa de tramo recto 300",
+   "unidad": "m",
+   "cantidad": 81.2,
+   "tramos_3m": 28
+  },
+  {
+   "codigo": "BN-ESC-TP-450",
+   "descripcion": "Tapa de tramo recto 450",
+   "unidad": "m",
+   "cantidad": 51.9,
+   "tramos_3m": 18
+  },
+  {
+   "codigo": "BN-ESC-TP-C90-300",
+   "descripcion": "Tapa de curva plana 90° 300",
+   "unidad": "u",
+   "cantidad": 13
+  },
+  {
+   "codigo": "BN-ESC-TP-C90-450",
+   "descripcion": "Tapa de curva plana 90° 450",
+   "unidad": "u",
+   "cantidad": 9
+  },
+  {
+   "codigo": "BN-ESC-X-300x65",
+   "descripcion": "Unión cruz 300x65",
+   "unidad": "u",
+   "cantidad": 1
+  }
+ ],
+ "solapes": [
+  {
+   "plano": "planta",
+   "desde": [
+    6684.0,
+    -1785.582
+   ],
+   "hasta": [
+    6684.0,
+    -1785.45
+   ],
+   "ancho_mm": 600,
+   "falta_m": 0.09
+  },
+  {
+   "plano": "planta",
+   "desde": [
+    6720.542,
+    -1753.651
+   ],
+   "hasta": [
+    6721.478,
+    -1753.651
+   ],
+   "ancho_mm": 450,
+   "falta_m": 0.4
+  },
+  {
+   "plano": "planta",
+   "desde": [
+    6723.607,
+    -1834.04
+   ],
+   "hasta": [
+    6723.87,
+    -1834.04
+   ],
+   "ancho_mm": 600,
+   "falta_m": 0.04
+  }
+ ]
+}

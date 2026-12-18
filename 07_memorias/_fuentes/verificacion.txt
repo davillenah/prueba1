@@ -1,16 +1,16 @@
 
 W0:
-{'tablero': 'TS-CDM-01', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.598, 'dv_fp09': 0.638, 'ik1_min_fin_A': 3635, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-02', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.256, 'dv_fp09': 0.301, 'ik1_min_fin_A': 4736, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
-{'tablero': 'TS-CDM-03', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.468, 'dv_fp09': 0.499, 'ik1_min_fin_A': 3918, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-04', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.42, 'dv_fp09': 0.448, 'ik1_min_fin_A': 4032, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-05', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.427, 'dv_fp09': 0.455, 'ik1_min_fin_A': 4017, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-06', 's': 95, 'iz': 207, 'in': 125, 'ib': 120.2, 'ok_sobrecarga': True, 'dv_fp1': 0.725, 'dv_fp09': 0.714, 'ik1_min_fin_A': 2455, 'pe': 50.0, 'pe_min': 31.2, 'kS2': 79744900}
-{'tablero': 'TS-CDM-07', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.117, 'dv_fp09': 0.125, 'ik1_min_fin_A': 4952, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-08', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.609, 'dv_fp09': 0.65, 'ik1_min_fin_A': 3612, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
-{'tablero': 'TS-CDM-09', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.141, 'dv_fp09': 0.165, 'ik1_min_fin_A': 5026, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
-{'tablero': 'TS-CDM-10', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.214, 'dv_fp09': 0.251, 'ik1_min_fin_A': 4839, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
-{'tablero': 'TS-CDM-11', 's': 50, 'iz': 133, 'in': 63, 'ib': 52.2, 'ok_sobrecarga': True, 'dv_fp1': 0.803, 'dv_fp09': 0.757, 'ik1_min_fin_A': 1374, 'pe': 25.0, 'pe_min': 16.4, 'kS2': 22090000}
+{'tablero': 'TS-CDM-01', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.498, 'dv_fp09': 0.531, 'ik1_min_fin_A': 3849, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-02', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.367, 'dv_fp09': 0.43, 'ik1_min_fin_A': 4487, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
+{'tablero': 'TS-CDM-03', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.589, 'dv_fp09': 0.628, 'ik1_min_fin_A': 3654, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-04', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.541, 'dv_fp09': 0.577, 'ik1_min_fin_A': 3753, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-05', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.548, 'dv_fp09': 0.584, 'ik1_min_fin_A': 3740, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-06', 's': 95, 'iz': 207, 'in': 125, 'ib': 120.2, 'ok_sobrecarga': True, 'dv_fp1': 0.843, 'dv_fp09': 0.83, 'ik1_min_fin_A': 2253, 'pe': 50.0, 'pe_min': 31.2, 'kS2': 79744900}
+{'tablero': 'TS-CDM-07', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.238, 'dv_fp09': 0.254, 'ik1_min_fin_A': 4540, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-08', 's': 185, 'iz': 316, 'in': 250, 'ib': 240.4, 'ok_sobrecarga': True, 'dv_fp1': 0.73, 'dv_fp09': 0.778, 'ik1_min_fin_A': 3386, 'pe': 95.0, 'pe_min': 60.8, 'kS2': 302412100}
+{'tablero': 'TS-CDM-09', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.252, 'dv_fp09': 0.295, 'ik1_min_fin_A': 4748, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
+{'tablero': 'TS-CDM-10', 's': 300, 'iz': 429, 'in': 400, 'ib': 360.6, 'ok_sobrecarga': True, 'dv_fp1': 0.325, 'dv_fp09': 0.38, 'ik1_min_fin_A': 4580, 'pe': 150.0, 'pe_min': 98.6, 'kS2': 795240000}
+{'tablero': 'TS-CDM-11', 's': 50, 'iz': 133, 'in': 63, 'ib': 52.2, 'ok_sobrecarga': True, 'dv_fp1': 0.738, 'dv_fp09': 0.696, 'ik1_min_fin_A': 1463, 'pe': 25.0, 'pe_min': 16.4, 'kS2': 22090000}
 
-Peor caída de circuito (FP 0,9): {'circuito': '04-W06', 'ib': 31, 'in': 40, 'iz': 42.2, 'iz_escalera': 45.7, 's': 25, 'pe': 16, 'dv_fp1': 0.766, 'dv_fp09': 0.708}
-Menor margen Iz/In: {'circuito': '02-W01', 'ib': 31, 'in': 40, 'iz': 41.6, 'iz_escalera': 45.1, 's': 25, 'pe': 16, 'dv_fp1': 0.572, 'dv_fp09': 0.529}
+Peor caída de circuito (FP 0,9): {'circuito': '04-W06', 'ib': 31, 'in': 40, 'iz': 42.2, 'iz_escalera': 45.7, 's': 25, 'pe': 16, 'dv_fp1': 0.75, 'dv_fp09': 0.693}
+Menor margen Iz/In: {'circuito': '02-W01', 'ib': 31, 'in': 40, 'iz': 41.6, 'iz_escalera': 45.1, 's': 25, 'pe': 16, 'dv_fp1': 0.556, 'dv_fp09': 0.514}
