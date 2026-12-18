@@ -1738,3 +1738,22 @@ Para mejorar el harness:
     - Código de documento E-PL-001 propuesto: a confirmar, igual que los demás códigos en amarillo del pliego 4.1.
     - La leyenda de A0-01 (heredada del maestro) sigue diciendo "Bandeja portacables perforada 150x50 mm (NPT +2,95)" (ver E-147).
   Regenerar cuando cambien los planos: correr unificar_planos.py y exportar a DWG. Sin commit.
+
+[2026-12-18] E-150 | Pliego base del cliente (01_entrada/...PET-001_HVAC_CDM.docx): copia con la parte eléctrica (pedido del usuario)
+  Pedido: analizar el proyecto (sin 03_Pliego) y agregar lo eléctrico al pliego base nuevo, en una COPIA; solo 2.1 y la parte
+  eléctrica del punto 4; lo no eléctrico no se toca.
+  Comparación base nueva vs base de E-143 (99_archivo/respaldos/antes-de-PET-electrico): solo cambia lo no eléctrico (plataformas
+  existentes 9-11, pluma de izaje, fotos de plataformas, texto HVAC de 4.3). La parte eléctrica era idéntica.
+  Salida: 08_pliego/107-XXXX-SOXXXXXX-PET-001_HVAC_CDM.docx (+ .pdf exportado con Word, 96 páginas). Original sin cambios (abierto solo
+  lectura). Script: 08_pliego/_fuentes/edit_pet_electrico.py (rehace E-143/E-144 con los datos vigentes de E-147); figuras nuevas
+  renderizadas del entregable E-PL-001 (planta y terraza recortadas sin la leyenda vieja; unifilar TS-CDM-02 hoja 1).
+  Contenido: 2.1 (11 viñetas eléctricas nuevas); 4.1 árbol: E-MC/E-SP 001-011, E-LC-001, E-DU-002 (amarillo, códigos a confirmar);
+  4.2 una viñeta; 4.3 figura planta + figura cubierta + 2 párrafos con alturas (+4,20/+4,50/+4,65/+7,06/+9,00); 4.4.1 y 4.4.3 normas;
+  4.6.3 tabla de 11 tableros (kVA, Ib, MCCB, fusibles plug-in, W0, blindobarra), cabecera, Ik 6 kA/36 kA, selectividad pendiente,
+  seccionadores y diferenciales (92: 69 B + 23 A), bandejas (montantes, subida W0, carriles, RS32 40 %, 25 mm), conductores
+  (secciones, caída máx. W0 0,84 % / acumulada 1,38 %), PAT (Cu desnudo 16), nomenclatura; 4.7.3/4.7.4 ensayos; 4.13.1 documentos.
+  Control: diff de texto original vs copia: solo 6 párrafos eléctricos reemplazados (2 epígrafes, LOTO, montante, terraza, Cu PVC);
+  el resto son agregados. Sin títulos nuevos: la numeración y el índice no cambian. Páginas 6, 22, 28-30, 51-52, 54, 56, 66 vistas.
+  Pendientes para el usuario: 4.6.1 dice RXYQ24TY1 y el proyecto RXYQ24THY1 (texto HVAC, no se tocó); el árbol 4.1 trae
+  E-PL-001-HVAC_Instalacion_Electrica y el entregable se llama E-PL-001_HVAC_CDM_Planos_Electricos (no se tocó); la leyenda del
+  A0-01 sigue con "perforada 150x50 NPT +2,95" (E-147); 03_Pliego no se tocó.
