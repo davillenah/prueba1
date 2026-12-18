@@ -1491,3 +1491,148 @@ Para mejorar el harness:
     - Planta: 129 piezas (antes 148), 4 T, 11 curvas, 13 reducciones. Siguen pendientes 5 piezas sobre perforadas existentes
       (CPS en 6621,78 / -1803,04 y J/12,2 TS-CDM-11) y 1 solape T/C90 en J/14,2.
     - Cadena: caída máx 0,85 %, sin cambio de secciones, PE 95 Cu 113,2 m. Unifilar 0 líneas en símbolos. DWG ida y vuelta OK.
+
+[2026-12-18] E-143 - PET-001: contenido eléctrico agregado en 4.1, 4.3 y 4.6.3 (pedido del usuario)
+  Respaldo previo: 99_archivo/respaldos/antes-de-PET-electrico/107-XXXX-SOXXXXXX-PET-001_HVAC_CDM.2026-12-18.docx (SHA-256 igual al original).
+  Edición a nivel XML del docx (script y figuras en .../antes-de-PET-electrico/fuentes/); el resto del documento sin cambios.
+  4.1: 6 líneas nuevas en el árbol documental (memoria BT, listado de cables, planta eléctrica de cubierta, unifilares 01-11),
+       resaltadas en amarillo porque los códigos son propuestos y hay que confirmarlos.
+  4.3: figura de planta eléctrica insertada (render nuevo de BASE-PLANTA + PTA-BLINDOBARRA + PTA-TABLEROS + PTA-BANDEJAS) + párrafo descriptivo.
+  4.6.3 Tableros: tabla de los 11 tableros (plataforma, equipos, Ib, MCCB, W0, blindobarra), cabecera tipo, aviso de carga existente
+       en blindobarras; figura del unifilar TS-CDM-02 hoja 1. Protecciones: seccionador a pie de máquina en TODAS las unidades,
+       diferenciales tipo B 300 mA (UE) / tipo A 30 mA (UI), cortocircuito sin dato (36 kA / 6 kA). Bandejas: 11 montantes,
+       terraza escalera con tapa, mín. 300 mm, carriles separados, no sobre perforadas existentes, 25 mm potencia/transmisión.
+       Conductores: Al PVC para UE, Cu PVC para UI, PE Cu unipolar, mín. 4 mm², secciones de referencia, caída máx. 0,8 %.
+  Verificado: XML válido, exportado a PDF con Word (88 páginas), páginas 27 y 45-47 revisadas en imagen; 49-50 verificadas por texto.
+  Pendiente: 4.6.1 escribe RXYQ24TY1 y el proyecto RXYQ24THY1; 4.7 sin prueba de diferenciales ni valor de PAT;
+       la memoria de cálculo BT (02_Memorias) todavía no existe como documento.
+
+[2026-12-18] E-143 - Cambios manuales del usuario en PTA-BANDEJAS pasados a código (trazado del usuario)
+  El usuario editó PTA-BANDEJAS a mano. Su idea: "pasar la mayoria de bandejas por debajo de las unidades, y por debajo de la
+  plataforma, sin chocar con la escalera ni con las bandejas de TM", "completa las bandejas, alinealas".
+  Comparé su archivo con la copia previa: 99_archivo/respaldos/antes-de-cambios-manuales-2026-12-18/. Su versión quedó
+  guardada como PTA-BANDEJAS.usuario-0905.dxf. El usuario además insertó BASE-PLANTA como xref y dejó 209 líneas sueltas
+  (una pieza explotada) en 6685,9 / -1756.
+  Cambios leídos:
+    TS-03 (E/14,2): una sola recta horizontal desde el plug-in, entre la TM y la escalera, bajo las unidades y el tablero,
+      hasta la montante F/14,2. Antes rodeaba la plataforma por arriba. Faltaba un tramo entre 6683,22 y 6683,67.
+    TS-04/06 (A/11,6 y A/12,4): una vertical bajo las unidades, al lado de la TM, y una horizontal de 600 por debajo de la
+      plataforma hasta el plug-in en x 6619,21; las dos alimentaciones salen de ahí. Se quitó el recorrido por x 6619,4.
+      Hueco de 0,58 m en la horizontal; piezas desalineadas (6612,91 / 6612,93).
+    TS-05 y TS-08 (A/10): troncal UI corrida a x 6613,15, al lado de la TM.
+    TS-02 (J/8,7): la UI de 300 se unió a la compartida de 600 y se corrió 26 cm al oeste; dos rectas encimadas.
+  Código (canalizaciones_v6):
+    - 03_datos/trazado-usuario.json guarda las líneas del usuario (U1..U7, U1b) y el x de su plug-in para TS-04/06.
+    - Cada línea se corre lo mínimo para no pisar TM ni escaleras (franja y curvas donde se juntan dos líneas):
+      U2 +17,5 cm: la vertical pisaba 9 cm la escalera de A/12,4.
+      U3 -38 cm: la curva de 600 al pie pisaba la escalera de A/11,6.
+      U6: termina en -1840,2; pisaba la TM horizontal del fondo de J/8,7.
+      U1 +7 cm y U1b +5 cm: la bajada a la montante F/14,2.
+    - El ruteo las usa como líneas de primer rango y cobra 0,10 por metro sobre ellas, así ganan a un camino más corto.
+      Sobre ellas no cobra el recargo de bandeja existente (ya se verificaron).
+    - La troncal UI de cada tablero se apoya en su línea y queda dentro de su largo. Alimentación, UE y UI comparten la
+      misma bandeja.
+    - El plug-in de TS-04 y TS-06 queda donde lo dibujó el usuario.
+    - Los huecos y desalineaciones se resuelven solos: el dibujo sale de la red, con piezas del harness.
+  Lección: los cambios manuales se leen comparando con la copia guardada. Pasan a datos del proyecto (son decisiones de este
+  proyecto) y se corrigen solo lo justo para cumplir las reglas (TM, escaleras). Lo que se corrigió se le informa al usuario.
+  Respaldos: canalizaciones_v6.antes-E143.py.
+
+[2026-12-18] E-144 - Multileaders: 30 grados, cada uno de su lado y textos en columna (pedido del usuario)
+  Usuario: "con el mismo angulo de inclinacion digamos a 30 grados, y siempre los que estan hacia la izquierda los ponemos a
+  la izquierda y los que estan a la derecha los ponemos a la derecha y el texto de los multileader que estan a la izquierda
+  los alineamos a la derecha y ... a la derecha los alineamos a la izquierda ... que todos los textos se vean como en una
+  sola linea recta".
+  declutter_xref: ANGLE 45 -> 30. Un rótulo nunca cambia de lado. Los rótulos de un mismo lado cercanos (6 m en x, 12 m en y)
+  forman un grupo con una columna: todos sus apoyos en la misma vertical. La columna va lo más cerca posible de los
+  objetos señalados, siempre que todos los rótulos del grupo queden libres; la subida de cada línea sale del ángulo.
+  multileader_v6: texto alineado a la derecha si el rótulo está a la izquierda, a la izquierda si está a la derecha.
+  Respaldos: declutter_xref.antes-E144.py, multileader_v6.antes-E144.py.
+
+[2026-12-18] E-143 (resultado) Trazado del usuario en PTA-BANDEJAS pasado a código (03_datos/trazado-usuario.json).
+  - U2 corrida +17,5 cm y U3 -38 cm (búsqueda conjunta de la esquina) para no pisar TM A/11,6 ni la escalera.
+  - U6 recortada a y -1840,2 (lo dibujado llegaba a TM *U114). U7 se extiende hasta la montante J/9 (x 6720,04).
+  - PA1 paso angosto de 59 cm: solo UE TS-04 y ALIM TS-06; la ALIM TS-04 sigue por su ruta anterior (excepción en Q1/Q2), porque una 600 no entra.
+  - grid(): una línea exacta (usuario o montante) no absorbe la línea propia de un tablero vecino (BOARD_VALS); XTOL de cruce 0,05.
+  - Cadena completa OK: caída máx 0,77 %, unifilares 0 líneas en símbolos, ida y vuelta DWG OK, sin "samet".
+  - Verificador: 136 piezas; 6 sobre existentes. Abiertas: T TS-01 sobre escalera (falso positivo de caja), T-450 en CPS 6621,78/-1803,27 (9 cm), piezas TS-11 sobre *U82/*U110 en J/12,2.
+[2026-12-18] E-144 (resultado) Multileader a 30°. El usuario pidió "una para la izquierda y una para la derecha, de forma que no se crucen".
+  - El lado sale de la posición del destino en su zona (mediana de destinos a < 20 m): izquierda o derecha.
+  - Una columna por lado y zona; los destinos más altos suben y los más bajos bajan (abanico): líneas paralelas, sin cruces.
+  - Una etiqueta sin lugar en su columna pasa a la siguiente hacia afuera (2,5 m, hasta 2), paralela.
+  - Texto: los de la izquierda alineados a la derecha, los de la derecha a la izquierda.
+  - Resultado: 14 columnas en planta, 10 etiquetas sin lugar libre ideal (quedan en su columna).
+
+[2026-12-18] E-144 | Memorias MC y SP de los 11 tableros, verificación independiente de cálculos, plug-in con fusibles y neutro en cables
+  Pedido del usuario: 11 memorias de cálculo (MC) y 11 síntesis de proyecto (SP) desde 00_plantillas/e_mc_8.md y e_sp_2.md, con nombre del
+  proyecto; verificar todos los cálculos y corregir el unifilar si hace falta; no tocar el harness; anotar todo aquí.
+  Hecho:
+    - 07_memorias/107-XXXX-SOXXXXXX-E-MC-0NN-TS-CDM-NN_Memoria_Calculo.md y ...-E-SP-0NN-TS-CDM-NN_Sintesis_Proyecto.md (NN = 01..11).
+      Generador: 07_memorias/_fuentes/generar_mc_sp.py (lee 03_datos, resultados del harness y unifilares; no recalcula).
+    - Verificación independiente: 07_memorias/_fuentes/verificar_calculos.py -> verificacion.json / verificacion.txt. Recalcula sin el
+      código del harness, con las tablas AEA 771.16.III y 771.16.IV (leídas de 291-lv-module/knowledge/standards, sin modificarlas):
+      In = calibre siguiente a 1,25 x MCA, Iz por tramo (bandeja método E, caño B2, sol 0,85), Ib <= In <= Iz, caída con FP 1,0 y 0,9,
+      PE por tabla 54.2 con equivalencia Al/Cu (k 76/94/143), I2t de MCB a 6 kA, W0 (Iz, caída, PE, Ik1 mín. al final) y coincidencia
+      con los unifilares. Resultado en los 115 circuitos: sin diferencias con el cálculo ni con el unifilar (Iz, In, caída, PE y secciones).
+      Menor margen: 02-W01 Iz 41,6 A con In 40 A. Peor caída acumulada: 1,27 % (TS-CDM-08). W0: caída máx. 0,80 % (TS-CDM-11).
+  Errores encontrados y corregidos:
+    1) W0 sin protección contra cortocircuito en su origen: el plug-in tenía solo LBS 4P (como el tablero modelo del cliente, ver
+       la línea 76 de este log) y la protección de la blindobarra (>= 400 A) no asegura el disparo con el Ik1 mín. al final del cable (1,37 kA en
+       TS-CDM-11 con 50 mm²). Corrección: plug-in = seccionador bajo carga con fusibles NH gG (LBS-F 4P), calibre = MCCB
+       (NH00 63/125 A, NH1 250 A, NH2 400 A). Sobrecarga del W0: MCCB del tablero en el extremo, sin derivaciones (AEA 771 / IEC
+       60364-4-43 433.2.2). Ik1 mín. / In fusible >= 11,8 en todos; tiempo admisible del cable (k 94) >= 11,7 s; el gG funde < 5 s.
+       Se usó el símbolo lv_fuse_disconnector_nh00 de la biblioteca (copia de proyecto "-CDM-BB" sin el texto fijo "NH00").
+       DUDA para el usuario: se aparta del tablero modelo del cliente (LBS sin fusibles); confirmar con Ford o con el fabricante de la
+       blindobarra (un plug-in con MCCB también sería válido).
+    2) Designación de cable sin neutro: el generador escribía "3xS" cuando el neutro era igual a la fase. El cálculo considera neutro en
+       todos los trifásicos y los equipos Daikin Y1 son 3N~. Corregido a "4xS": 44 circuitos UI FXVQ500NY16 3x4 -> 4x4 y 3 UE RXYQ8TY1
+       (TS-CDM-11) 3x16 -> 4x16. Sin cambio de sección, Iz ni caída.
+    3) Error propio (E-143): la tabla del pliego 4.6.3 decía TS-CDM-06 W0 3x70/35 + PE 35; el dato vigente es 3x95/50 + PE 50.
+  Archivos modificados (proyecto, no harness): mejoras-harness/unifilar_compacto_v6.py y listado_cables_v6.py; 02_planos/UNIFILAR-
+  TS-CDM-01..11 .dxf/.dwg regenerados (antes se comprobó que el generador original reproducía los DXF vigentes sin diferencias);
+  06_listados/listado-de-cables.xlsx (solo cambian 4x4, 4x16 y la protección de los W0). Controles: 0 textos encimados en los 11
+  unifilares; DWG exportados con Open CAD Studio y reabiertos: mismos textos, bloques, atributos y hojas.
+  Pliego: PENDIENTE de reemplazo. Word (WINWORD.EXE) lo tiene abierto y bloqueado. La versión corregida (texto 4.3 plug-in con fusibles,
+  tabla TS-CDM-06, viñeta del plug-in, 4x16 y 4x4 en Conductores, figura del unifilar TS-CDM-02 nueva) está en
+  99_archivo/respaldos/antes-de-E144-plugin-fusible-y-neutro/fuentes/107-XXXX-SOXXXXXX-PET-001_HVAC_CDM.corregido-E144.docx
+  (script edit_pet_e144.py). Copiarla sobre 03_Pliego al cerrar Word. Respaldo de todo lo anterior en la misma carpeta.
+  Dudas abiertas: nivel de cortocircuito real (se adoptó 6 kA en el plug-in); selectividad no demostrada; el harness usa el factor de
+  bandeja perforada (771.16.IV ítem 4) aunque las bandejas son escalera (ítem 5): es conservador, ver mejora 1 de la sesión E-115.
+  Numeración: el árbol 4.1 del pliego tiene una sola E-MC-001 (propuesta E-143); ahora hay E-MC-001..011 y E-SP-001..011: actualizar el árbol.
+  Para mejorar el harness: 1) single-line-diagram/feeder-sizing deberían verificar la protección contra cortocircuito del alimentador en
+  su origen (plug-in o derivación sin protección); 2) la designación de cable debe escribir 4xS cuando el neutro es igual a la fase.
+  [2026-12-18, cont.] El usuario confirma el plug-in seccionable con fusibles (la DUDA del punto 1 queda cerrada). Word se cerró y el
+  pliego se reemplazó por la versión corregida, agregando en 4.1 las 22 líneas E-MC-001..011 y E-SP-001..011 (en amarillo, códigos a
+  confirmar) en lugar de la única E-MC-001-HVAC_Memoria_Calculo_BT. Pliego antes: d71b448c...4ba6 (respaldo en antes-de-E144-...);
+  después: 18a30b0e...87ee. Verificado: XML válido, texto con solo los cambios previstos, exportado por Word a PDF (88 páginas),
+  páginas 21 (árbol) y 46 (figura unifilar con LBS-F 4P) revisadas en imagen; 27, 45 y 50 por texto. Unifilares y listado ya regenerados
+  (arriba). Siguiente paso pedido por el usuario: planilla de cotización.
+
+[2026-12-18] E-145 | Planilla de cotización: segmentos eléctricos nuevos 6A a 6D
+  Pedido del usuario: armar la cotización sobre la planilla existente
+  04_Planillas_de_Cotizaciones/107-XXXX-SOXXXXXX-PC-001-REQ-00000_HVAC-CDM.xlsx, con segmentos nuevos y sin modificar nada existente.
+  Hecho: 71 filas insertadas con Excel entre la sección 6 (instalación eléctrica, filas 78-98, que quedó como estaba) y la sección 7
+  (Generales, que pasa de la fila 100 a la 171). 63 ítems con formato, fórmulas y columnas copiados de las filas existentes
+  (Q = O x P, S = O x R, T = Q + S) y precios unitarios vacíos para el oferente:
+    6A Tableros TS-CDM y alimentación desde blindobarra (19): plug-in seccionable con fusibles 4P (1x63 NH00, 1x125 NH00, 6x250 NH1,
+       3x400 NH2), los 11 tableros con su contenido según unifilar y los LBS a pie de máquina (66x40 A 4P y 3x25 A 4P exteriores,
+       44x25 A 4P y 2x25 A 2P interiores).
+    6B Conductores (15): cantidades de 06_listados/listado-de-cables.xlsx, "Cantidades" (largo calculado + 10 %), con PE.
+    6C Canalizaciones (26): piezas de bandeja escalera de la hoja "Bandejas" (E-137), 11 montantes, Cu desnudo 16 mm² de continuidad
+       (438 m), soportes (gl) y caño RS32 para las 46 bajadas a interiores (141 m; 4x4 + PE 4 ocupa 36 %, límite del proyecto 40 %).
+    6D Verificaciones y ensayos (3): relevamiento de las blindobarras y del cortocircuito, selectividad, ensayos con protocolos.
+  Excel amplió solo los rangos que contienen las filas nuevas: totales U194 =SUM(Q16:Q184) y U195 =+SUM(S16:S184) (antes U123/U124
+  hasta la fila 113) y área de impresión A1:Z201. Verificado: las 1070 filas originales quedan con los mismos valores y fórmulas
+  (comparación celda a celda, con el desplazamiento de filas), sin pérdida de celdas combinadas; logo y customXml presentes;
+  exportado a PDF y revisado en imagen. Respaldo: 99_archivo/respaldos/antes-de-E145-cotizacion/. Fuentes: 07_memorias/_fuentes/
+  items_cotizacion.py (-> items_cotizacion.json) y agregar_segmentos.ps1.
+  DUDA para el usuario: la sección 6 original (bandeja perforada, cables Cu 4x10/4x6/4x4/4x2,5/2x2,5, caños RS19, Cu desnudo) no
+  coincide con la ingeniería actual y se suma a los totales junto con 6A-6D. No se tocó por pedido del usuario: decidir si se deja
+  sin cantidad, se pasa a "ITEM SIN SUMAR" o se borra, para no cotizar dos veces.
+  Supuestos: cantidades netas de ingeniería + 10 % en cables y caño; bandejas en tramos de 3 m sin reserva; altura de montante
+  NPT +2,95 a +7,06 (ver la línea 398 de este log), a verificar in situ.
+  [2026-12-18, cierre de sesión] Estado: el usuario revisa pliego, unifilares, memorias MC/SP y planilla de cotización.
+  Pendientes abiertos de E-143 a E-145: (1) sección 6 original de la cotización (¿sin cantidad, a "ITEM SIN SUMAR" o borrar?);
+  (2) nivel de cortocircuito real y selectividad; (3) códigos de documento en amarillo del árbol 4.1; (4) RXYQ24TY1 vs RXYQ24THY1 en
+  pliego 4.6.1; (5) ensayo de diferenciales y valor de puesta a tierra en pliego 4.7; (6) fuentes .md de 03_Pliego desactualizadas
+  respecto del .docx; (7) las MC/SP están en .md, falta definir si se emiten en .docx/.pdf con rótulo Ford. Sin commit.

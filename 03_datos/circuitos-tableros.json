@@ -571,7 +571,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 14.9,
+   "largo_m": 14.8,
    "diferencial": {
     "id": "02-ID11",
     "polos": 4,
@@ -623,7 +623,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 12.3,
+   "largo_m": 12.2,
    "diferencial": {
     "id": "02-ID12",
     "polos": 4,
@@ -649,7 +649,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 36.9,
+   "largo_m": 29.5,
    "diferencial": {
     "id": "03-ID01",
     "polos": 4,
@@ -674,7 +674,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 38.2,
+   "largo_m": 30.8,
    "diferencial": {
     "id": "03-ID02",
     "polos": 4,
@@ -699,7 +699,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 39.6,
+   "largo_m": 32.2,
    "diferencial": {
     "id": "03-ID03",
     "polos": 4,
@@ -724,7 +724,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 39.2,
+   "largo_m": 31.8,
    "diferencial": {
     "id": "03-ID04",
     "polos": 4,
@@ -749,7 +749,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 40.5,
+   "largo_m": 33.1,
    "diferencial": {
     "id": "03-ID05",
     "polos": 4,
@@ -774,7 +774,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 41.8,
+   "largo_m": 34.4,
    "diferencial": {
     "id": "03-ID06",
     "polos": 4,
@@ -799,7 +799,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 6.1,
+   "largo_m": 6.0,
    "diferencial": {
     "id": "03-ID07",
     "polos": 4,
@@ -877,7 +877,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 11.2,
+   "largo_m": 11.1,
    "diferencial": {
     "id": "03-ID08",
     "polos": 4,
@@ -903,7 +903,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 29.3,
+   "largo_m": 31.0,
    "diferencial": {
     "id": "04-ID01",
     "polos": 4,
@@ -928,7 +928,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 30.6,
+   "largo_m": 32.3,
    "diferencial": {
     "id": "04-ID02",
     "polos": 4,
@@ -953,7 +953,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 31.9,
+   "largo_m": 33.6,
    "diferencial": {
     "id": "04-ID03",
     "polos": 4,
@@ -978,7 +978,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 33.3,
+   "largo_m": 35.0,
    "diferencial": {
     "id": "04-ID04",
     "polos": 4,
@@ -1003,7 +1003,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 34.6,
+   "largo_m": 36.3,
    "diferencial": {
     "id": "04-ID05",
     "polos": 4,
@@ -1028,7 +1028,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 35.9,
+   "largo_m": 37.6,
    "diferencial": {
     "id": "04-ID06",
     "polos": 4,
@@ -1053,7 +1053,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 11.2,
+   "largo_m": 11.3,
    "diferencial": {
     "id": "04-ID07",
     "polos": 4,
@@ -1079,7 +1079,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 9.6,
+   "largo_m": 9.7,
    "diferencial": {
     "id": "04-ID07",
     "polos": 4,
@@ -1105,7 +1105,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 7.6,
+   "largo_m": 7.7,
    "diferencial": {
     "id": "04-ID08",
     "polos": 4,
@@ -1131,7 +1131,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 6.1,
+   "largo_m": 6.2,
    "diferencial": {
     "id": "04-ID08",
     "polos": 4,
@@ -1359,7 +1359,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 7.9,
+   "largo_m": 8.0,
    "diferencial": {
     "id": "05-ID08",
     "polos": 4,
@@ -1411,7 +1411,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 22.3,
+   "largo_m": 22.4,
    "diferencial": {
     "id": "06-ID01",
     "polos": 4,
@@ -1436,7 +1436,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 23.6,
+   "largo_m": 23.7,
    "diferencial": {
     "id": "06-ID02",
     "polos": 4,
@@ -1461,7 +1461,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 24.9,
+   "largo_m": 25.0,
    "diferencial": {
     "id": "06-ID03",
     "polos": 4,
@@ -1486,7 +1486,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 11.4,
+   "largo_m": 11.5,
    "diferencial": {
     "id": "06-ID04",
     "polos": 4,
@@ -1792,7 +1792,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 25.3,
+   "largo_m": 25.1,
    "diferencial": {
     "id": "08-ID01",
     "polos": 4,
@@ -1817,7 +1817,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 26.7,
+   "largo_m": 26.5,
    "diferencial": {
     "id": "08-ID02",
     "polos": 4,
@@ -1842,7 +1842,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 28.0,
+   "largo_m": 27.8,
    "diferencial": {
     "id": "08-ID03",
     "polos": 4,
@@ -1867,7 +1867,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 29.3,
+   "largo_m": 29.1,
    "diferencial": {
     "id": "08-ID04",
     "polos": 4,
@@ -1892,7 +1892,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 30.7,
+   "largo_m": 30.5,
    "diferencial": {
     "id": "08-ID05",
     "polos": 4,
@@ -1917,7 +1917,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 32.0,
+   "largo_m": 31.8,
    "diferencial": {
     "id": "08-ID06",
     "polos": 4,
@@ -1942,7 +1942,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 5.7,
+   "largo_m": 5.6,
    "diferencial": {
     "id": "08-ID07",
     "polos": 4,
@@ -2020,7 +2020,7 @@
    "seccionador": true,
    "lbs_a": 25,
    "lbs_polos": 4,
-   "largo_m": 10.8,
+   "largo_m": 10.7,
    "diferencial": {
     "id": "08-ID08",
     "polos": 4,
@@ -2046,7 +2046,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 21.7,
+   "largo_m": 27.0,
    "diferencial": {
     "id": "09-ID01",
     "polos": 4,
@@ -2071,7 +2071,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 20.4,
+   "largo_m": 25.7,
    "diferencial": {
     "id": "09-ID02",
     "polos": 4,
@@ -2096,7 +2096,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 19.1,
+   "largo_m": 24.4,
    "diferencial": {
     "id": "09-ID03",
     "polos": 4,
@@ -2121,7 +2121,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 17.7,
+   "largo_m": 23.0,
    "diferencial": {
     "id": "09-ID04",
     "polos": 4,
@@ -2146,7 +2146,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 16.4,
+   "largo_m": 21.7,
    "diferencial": {
     "id": "09-ID05",
     "polos": 4,
@@ -2171,7 +2171,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 15.1,
+   "largo_m": 20.4,
    "diferencial": {
     "id": "09-ID06",
     "polos": 4,
@@ -2196,7 +2196,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 18.8,
+   "largo_m": 24.1,
    "diferencial": {
     "id": "09-ID07",
     "polos": 4,
@@ -2221,7 +2221,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 17.5,
+   "largo_m": 22.8,
    "diferencial": {
     "id": "09-ID08",
     "polos": 4,
@@ -2246,7 +2246,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 16.2,
+   "largo_m": 21.5,
    "diferencial": {
     "id": "09-ID09",
     "polos": 4,
@@ -2427,7 +2427,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 17.1,
+   "largo_m": 17.3,
    "diferencial": {
     "id": "10-ID01",
     "polos": 4,
@@ -2452,7 +2452,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 15.8,
+   "largo_m": 16.0,
    "diferencial": {
     "id": "10-ID02",
     "polos": 4,
@@ -2477,7 +2477,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 14.5,
+   "largo_m": 14.7,
    "diferencial": {
     "id": "10-ID03",
     "polos": 4,
@@ -2502,7 +2502,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 18.6,
+   "largo_m": 18.8,
    "diferencial": {
     "id": "10-ID04",
     "polos": 4,
@@ -2527,7 +2527,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 17.3,
+   "largo_m": 17.5,
    "diferencial": {
     "id": "10-ID05",
     "polos": 4,
@@ -2552,7 +2552,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 15.9,
+   "largo_m": 16.1,
    "diferencial": {
     "id": "10-ID06",
     "polos": 4,
@@ -2577,7 +2577,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 14.6,
+   "largo_m": 14.8,
    "diferencial": {
     "id": "10-ID07",
     "polos": 4,
@@ -2602,7 +2602,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 13.3,
+   "largo_m": 13.5,
    "diferencial": {
     "id": "10-ID08",
     "polos": 4,
@@ -2627,7 +2627,7 @@
    "seccionador": true,
    "lbs_a": 40,
    "lbs_polos": 4,
-   "largo_m": 11.9,
+   "largo_m": 12.1,
    "diferencial": {
     "id": "10-ID09",
     "polos": 4,

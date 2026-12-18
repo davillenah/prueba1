@@ -53,7 +53,8 @@ def cable_txt(r, f, v):
     """E-116: cores x section, then material and insulation, as the harness cable list (cores x S mm2 material insulation);
     the PE is a separate copper single core. Two lines: cores/sections, then material + insulation."""
     s, n, pe = f"{f['section_mm2']:g}", f"{f['neutral_mm2']:g}", f"{f['pe_mm2']:g}"
-    core = (f"3x{s}" + (f"/{n}" if n != s else "") if f["phases"] == 3 else f"2x{s}")
+    # E-144: three-phase circuits carry a neutral (Daikin Y1 = 3N~): "4xS" when the neutral equals the phase, "3xS/N" when reduced
+    core = ((f"3x{s}/{n}" if n != s else f"4x{s}") if f["phases"] == 3 else f"2x{s}")
     par = f"{f['parallel']}x" if f.get("parallel", 1) > 1 else ""
     return [f"{par}{core} + PE {pe}", f"{MAT[f['material']]} {f['insulation']} / PE Cu"]
 
@@ -102,6 +103,12 @@ def build(bid):
             blk = d.blocks.get(bn); tag = next(e for e in blk.query("ATTDEF") if e.dxf.tag == "TAG")
             for e in [e for e in blk if e.dxftype() == "TEXT" and abs(e.dxf.insert.x - tag.dxf.insert.x) < 0.05 and abs(e.dxf.insert.y + 6.0) < 0.05]:
                 blk.delete_entity(e)
+    # E-144: plug-in = load-break switch with NH gG fuses (short-circuit protection of W0 at its origin). Project copy of the
+    # rescaled NH fuse-disconnector without the fixed "NH00" text: the fuse size goes in the rating attribute.
+    src, dst = d.blocks.get(BLK("lv_fuse_disconnector_nh00") + "-CDM"), d.blocks.new(BLK("lv_fuse_disconnector_nh00") + "-CDM-BB")
+    for e in src:
+        if not (e.dxftype() == "TEXT" and e.dxf.text.strip().upper() == "NH00"):
+            dst.add_entity(e.copy())
     imp = Importer(FORD_A3, d)   # client title block (00_plantillas/Ford-RotuloA3-Standard-Rev3.dwg)
     imp.import_block(FORD_BLOCK)
     imp.import_tables("*")
@@ -124,9 +131,9 @@ def build(bid):
     def box(x1, y1, x2, y2, lay="U-LIMITE"):
         ms.add_lwpolyline([(x1, y1), (x2, y1), (x2, y2), (x1, y2)], close=True, dxfattribs={"layer": lay})
 
-    def sym(name, x, y, values=None):
+    def sym(name, x, y, values=None, suffix=""):
         """Harness block at scale 1, top port at (x, y); returns the y of the bottom port."""
-        bn = BLK(name) + ("-CDM" if name in FIX else "")
+        bn = BLK(name) + ("-CDM" if name in FIX else "") + suffix
         ref = ms.add_blockref(bn, (x, y))
         given = {k.upper(): v for k, v in (values or {}).items()}
         ref.add_auto_attribs({t.dxf.tag: given.get(t.dxf.tag, "") for t in d.blocks.get(bn).query("ATTDEF")})
@@ -169,7 +176,7 @@ def build(bid):
             # ---- incomer from the busway (top band)
             x0 = ox + 175
             box(ox + 26, 265, ox + 405, 286.8)
-            for i, s in enumerate(["ALIMENTACIÓN DIRECTAMENTE DESDE LA", "BLINDOBARRA POR MEDIO DE PLUG-IN", "SECCIONABLE BAJO CARGA"]):
+            for i, s in enumerate(["ALIMENTACIÓN DIRECTAMENTE DESDE LA", "BLINDOBARRA POR MEDIO DE PLUG-IN", "SECCIONABLE BAJO CARGA CON FUSIBLES NH gG"]):
                 T(s, ox + 29, 281.5 - i * 3.6)
             L([(x0 - 30, 285.8), (x0 + 60, 285.8)], "U-BARRA", 1.2)
             T(f"BLINDOBARRA {BB[bid]}", x0 + 64, 282.5); T(f"{LIM} A", x0 + 64, 279, h=1.8)   # E-120
@@ -178,7 +185,9 @@ def build(bid):
             if bid in inc:
                 I = inc[bid]
                 L([(x0, 285.8), (x0, 284)])
-                yb = sym("lv_switch_disconnector", x0, 284, {"tag": "LBS 4P", "rated_current": f"{I['protection_in_a']} A", "voltage": "380 V"})
+                nh = "NH00" if I["protection_in_a"] <= 160 else ("NH1" if I["protection_in_a"] <= 250 else "NH2")   # E-144
+                yb = sym("lv_fuse_disconnector_nh00", x0, 284, {"tag": "LBS-F 4P", "rated_current": f"{nh} gG {I['protection_in_a']} A",
+                                                               "breaking_capacity": "120 kA", "voltage": "380 V"}, suffix="-BB")
                 L([(x0, yb), (x0, 261)])
                 A = aco[bid]
                 cab = (f"3x{A['cable_catalogo']}" if "/" in A["cable_catalogo"] else f"4x{A['cable_catalogo']}") if A["paralelo"] == 1 else f"{A['paralelo']}x(3x{A['seccion_mm2']:g}/{A['neutro_mm2']:g})"

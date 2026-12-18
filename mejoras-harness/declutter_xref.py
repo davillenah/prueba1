@@ -17,7 +17,10 @@ MOVABLE = sys.argv[2].split(",")
 OBST = [f for f in sys.argv[3].split(",") if f]
 ANNO = "291-E-ANNO-IDEN"
 GAP, CELL, NEAR = 0.3, 2.0, 10.0
-ANGLE, ROW, MIN_RISE = 45.0, 0.5, 0.75   # E-136: leader inclination (degrees), row pitch of the landings, least rise
+ANGLE, ROW, MIN_RISE = 30.0, 0.5, 0.75   # E-136/E-144: leader inclination (degrees, user: 30), row pitch, least rise
+COL_LINK_X, COL_LINK_Y = 10.0, 20.0   # E-144: labels of one side this close share one column of texts
+COL_OFFS = [1.0 + 1.0 * k for k in range(12)]
+COL_STEP, COL_EXTRA, COL_PEN = 2.5, 2, 1.5   # a label that finds no room on its group column takes the next column out   # distance of the column from the outermost target of its group (m)
 
 
 def hit(a, b, gap=GAP):
@@ -217,63 +220,92 @@ def place(g, side, dy, run):
 
 placed, segs, moved, report = [], [], 0, []
 fixed = obs_text + own_text_boxes
-for g in groups:
-    (ax, ay), (ex, ey) = g["pts"][0], g["pts"][-2]
-    side0 = 1 if g["pts"][-1][0] >= ex else -1
-    dy0, run0 = ey - ay, abs(ex - ax) or 1.2
-    # E-136 (user): every leader at the same inclination (ANGLE from the horizontal, to the right or to the left) and the
-    # landings on rows ROW apart, so the texts line up. The run follows from the rise: run = |dy| / tan(ANGLE).
-    cands = []
-    row0 = round(ay / ROW)
-    for j in range(1, 80):
-        for sign in (1, -1):
-            dy = (row0 + sign * j) * ROW - ay
-            if abs(dy) < MIN_RISE: continue
-            for s_ in (side0, -side0):
-                cands.append((s_, dy, abs(dy) / math.tan(math.radians(ANGLE))))
-    cost = lambda c: abs(c[1]) + (1.0 if c[0] != side0 else 0)
-    cands.sort(key=cost)
-    best = None
-    for level in (3, 2, 1.5, 1, 0):   # 1.5 (E-111): still off fills and lines, longer leaders that may cross
-        for side, dy, run in cands:
-            if level >= 3 and cost((side, dy, run)) > NEAR:
-                break   # free of the base lines only when that place is near; else accept base lines
-            boxes, mv, newpts = place(g, side, dy, run)
-            others = fixed + placed
-            if any(hit(b, o) for b in boxes for o in others):
-                continue
-            if level >= 1.5 and (any(hit(b, o, 0.1) for b in boxes for o in obs_soft) or not lines_free(boxes, hard_lines)):
-                continue
-            if level >= 1.5 and any(hit(b, o, 0.05) and not (o[0] <= ax <= o[2] and o[1] <= ay <= o[3]) for b in boxes for o in own_circles):
-                continue
-            if level >= 3 and not lines_free(boxes, base_lines):
-                continue
-            lines = list(zip(newpts[:-1], newpts[1:]))
-            if level >= 1 and any(seg_hits_box(p, q, o) for p, q in lines for o in others
-                                   if not (o[0] - 0.3 <= ax <= o[2] + 0.3 and o[1] - 0.3 <= ay <= o[3] + 0.3)):
-                continue
-            if any(seg_hits_box(p, q, [o[0], o[1] + 0.25 * (o[3] - o[1]), o[2], o[3]], pad=0.0) for p, q in lines[:-1] for o in boxes):
-                continue
-            if level >= 1.5 and math.dist(newpts[0], newpts[1]) > (10.0 if level >= 3 else 12.0 if level >= 2 else 30.0):
-                continue
-            if level >= 2 and any(segs_cross(p, q, c, d) for p, q in lines for c, d in segs):
-                continue
-            best = (level, boxes, mv, newpts, lines)
-            break
-        if best:
-            break
-    txt = g["texts"][0].dxf.text if g["texts"] else "?"
-    if best is None:   # no free place: the nearest one at the same angle all the same, reported
-        boxes, mv, newpts = place(g, *cands[0]); best = (None, boxes, mv, newpts, list(zip(newpts[:-1], newpts[1:])))
-    level, boxes, (mx, my), newpts, lines = best
-    report.append((level, txt))
-    if any(math.dist(p, q) > 1e-6 for p, q in zip(newpts, g["pts"])) or len(newpts) != len(g["pts"]):
+TAN = math.tan(math.radians(ANGLE))
+
+
+def check(g, side, dy, run, pl_, sg_):
+    """The best level (3 strict .. 0) at which label g fits with this leader, or None."""
+    (ax, ay) = g["pts"][0]
+    boxes, mv, newpts = place(g, side, dy, run)
+    others = fixed + pl_
+    if any(hit(b, o) for b in boxes for o in others): return None
+    lines = list(zip(newpts[:-1], newpts[1:]))
+    if any(seg_hits_box(p, q, [o[0], o[1] + 0.25 * (o[3] - o[1]), o[2], o[3]], pad=0.0) for p, q in lines[:-1] for o in boxes): return None
+    for level in (3, 2, 1.5, 1, 0):
+        if level >= 1.5 and (any(hit(b, o, 0.1) for b in boxes for o in obs_soft) or not lines_free(boxes, hard_lines)): continue
+        if level >= 1.5 and any(hit(b, o, 0.05) and not (o[0] <= ax <= o[2] and o[1] <= ay <= o[3]) for b in boxes for o in own_circles): continue
+        if level >= 3 and not lines_free(boxes, base_lines): continue
+        if level >= 1 and any(seg_hits_box(p, q, o) for p, q in lines for o in others
+                               if not (o[0] - 0.3 <= ax <= o[2] + 0.3 and o[1] - 0.3 <= ay <= o[3] + 0.3)): continue
+        if level >= 2 and any(segs_cross(p, q, c, d) for p, q in lines for c, d in sg_): continue
+        return level
+    return 0
+
+
+# E-144 (user): "deberian estar para evitar cruzarse siempre con el mismo angulo de inclinacion digamos a 30 grados, y
+# siempre los que estan hacia la izquierda los ponemos a la izquierda y los que estan a la derecha los ponemos a la
+# derecha ... de esta forma alineamos que todos los textos se vean como en una sola linea recta". Every leader leaves its
+# target at 30 degrees, up or down, toward the side its label already is on (never flipped). The labels of one side that
+# are near each other form a group with one column: all their landings on the same vertical line, so the texts line up
+# (on the left side the texts end on the column, right aligned; on the right side they start on it, left aligned). The
+# column goes as near the targets as lets every label of the group sit free; the rise of each leader follows from it.
+import statistics
+SIDE_NEAR = 20.0   # E-144: the targets within this distance make the zone whose middle splits left from right
+for g in groups:   # a target left of the middle of its zone gets its label on the left, else on the right
+    ax_, ay_ = g["pts"][0]
+    mid = statistics.median(h["pts"][0][0] for h in groups if abs(h["pts"][0][0] - ax_) < SIDE_NEAR and abs(h["pts"][0][1] - ay_) < SIDE_NEAR)
+    g["side"] = -1 if ax_ < mid - 1e-6 else 1 if ax_ > mid + 1e-6 else (1 if g["pts"][-1][0] >= g["pts"][-2][0] else -1)
+clusters = []
+for g in sorted(groups, key=lambda g: (g["side"], g["pts"][0][0])):
+    for c in clusters:
+        if c[0]["side"] == g["side"] and any(abs(h["pts"][0][0] - g["pts"][0][0]) < COL_LINK_X and abs(h["pts"][0][1] - g["pts"][0][1]) < COL_LINK_Y for h in c):
+            c.append(g); break
+    else:
+        clusters.append([g])
+merged = True
+while merged:   # single linkage
+    merged = False
+    for i in range(len(clusters)):
+        for j in range(i + 1, len(clusters)):
+            a_, b_ = clusters[i], clusters[j]
+            if a_[0]["side"] == b_[0]["side"] and any(abs(h["pts"][0][0] - k["pts"][0][0]) < COL_LINK_X and abs(h["pts"][0][1] - k["pts"][0][1]) < COL_LINK_Y for h in a_ for k in b_):
+                a_ += b_; del clusters[j]; merged = True; break
+        if merged: break
+cols = []
+for c in clusters:
+    # E-144 (user): "una para la izquierda y una para la derecha, de forma que no se crucen". One column per side and zone.
+    # In it the labels whose targets are higher go up and the lower ones go down (a fan): leaders of one direction are
+    # parallel and the two directions open away from each other, so no leader crosses another of its column.
+    side = c[0]["side"]; edge = (max if side > 0 else min)(g["pts"][0][0] for g in c)
+    order = sorted(c, key=lambda g: -g["pts"][0][1]); best = None
+    for off in COL_OFFS:
+        X = edge + side * off
+        for k in range(len(order) + 1):   # the first k (highest targets) go up, the rest down
+            pl_, sg_, picks, score = list(placed), list(segs), [], 0.0
+            for i, g in enumerate(order):
+                ax, ay = g["pts"][0]; sg = 1 if i < k else -1; opt = None
+                for ci in range(COL_EXTRA + 1):   # a label with no room on the column moves out to the next one, parallel
+                    run = abs(X + side * COL_STEP * ci - ax); dy = run * TAN * sg
+                    lv = check(g, side, dy, run, pl_, sg_)
+                    v_ = ((3 - lv) if lv is not None else 10) + COL_PEN * ci
+                    if opt is None or v_ < opt[0]: opt = (v_, dy, run, lv)
+                    if lv is not None and lv >= 2: break
+                v_, dy, run, lv = opt
+                picks.append((g, dy, run, lv)); score += v_
+                boxes, mv, newpts = place(g, side, dy, run); pl_ += boxes; sg_ += list(zip(newpts[:-1], newpts[1:]))
+                if best is not None and score >= best[0]: break
+            score += 0.05 * off
+            if len(picks) == len(order) and (best is None or score < best[0]): best = (score, X, picks)
+        if best and best[0] < 0.05 * off + 1e-9: break
+    cols.append((side, best[1], len(c)))
+    for g, dy, run, lv in best[2]:
+        boxes, (mx, my), newpts = place(g, side, dy, run)
+        report.append((lv, g["texts"][0].dxf.text if g["texts"] else "?"))
         moved += 1
         g["pl"].set_points(newpts, format="xy")
-        for t in g["texts"]:
-            t.translate(mx, my, 0)
-    placed += boxes
-    segs += lines
+        for t in g["texts"]: t.translate(mx, my, 0)
+        placed += boxes; segs += list(zip(newpts[:-1], newpts[1:]))
+print("columnas de textos:", len(cols), "| etiquetas por columna", sorted(n for *_, n in cols))
 for f in MOVABLE:
     docs[f].saveas(f"{P}/{f}.dxf")
 from collections import Counter

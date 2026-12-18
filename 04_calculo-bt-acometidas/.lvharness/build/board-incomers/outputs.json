@@ -6,7 +6,7 @@
   "id": "board-incomers",
   "version": "1.0.0"
  },
- "revision": "e2d890e851d7ff00057465a70d57fa605ce0af2f5a41dfd11b3a0d0d71fe046f",
+ "revision": "0b4690d1dd7d798c38de4632933c8d43aea433135e3ad996eba0344caab1cfb9",
  "outputs": [
   {
    "name": "incomers.sections",
@@ -44,7 +44,7 @@
     {
      "circuit": "TS-CDM-03",
      "ib_a": 240.40257471930556,
-     "length_m": 18.39,
+     "length_m": 20.310000000000002,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -59,7 +59,7 @@
     {
      "circuit": "TS-CDM-04",
      "ib_a": 240.40257471930556,
-     "length_m": 18.47,
+     "length_m": 18.25,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -89,16 +89,16 @@
     {
      "circuit": "TS-CDM-06",
      "ib_a": 120.20128735965278,
-     "length_m": 30.589999999999996,
+     "length_m": 32.25,
      "method": "E",
-     "section_mm2": 70.0,
-     "pe_mm2": 35.0,
-     "neutral_mm2": 35.0,
-     "iz_a": 170.0,
+     "section_mm2": 95.0,
+     "pe_mm2": 50.0,
+     "neutral_mm2": 50.0,
+     "iz_a": 207.0,
      "material": "aluminium",
      "insulation": "XLPE",
      "parallel": 1,
-     "r_ohm_km": 0.5679703,
+     "r_ohm_km": 0.410272,
      "x_ohm_km": 0.08
     },
     {
@@ -119,7 +119,7 @@
     {
      "circuit": "TS-CDM-08",
      "ib_a": 240.40257471930556,
-     "length_m": 26.68,
+     "length_m": 26.45,
      "method": "E",
      "section_mm2": 150.0,
      "pe_mm2": 95.0,
@@ -134,7 +134,7 @@
     {
      "circuit": "TS-CDM-09",
      "ib_a": 360.60386207895834,
-     "length_m": 6.56,
+     "length_m": 6.69,
      "method": "E",
      "section_mm2": 300.0,
      "pe_mm2": 150.0,
@@ -149,7 +149,7 @@
     {
      "circuit": "TS-CDM-10",
      "ib_a": 360.60386207895834,
-     "length_m": 9.92,
+     "length_m": 10.149999999999999,
      "method": "E",
      "section_mm2": 300.0,
      "pe_mm2": 150.0,

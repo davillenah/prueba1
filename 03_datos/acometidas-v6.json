@@ -52,7 +52,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 18.39,
+   "largo_m": 20.310000000000002,
    "proteccion_a": 250
   },
   {
@@ -70,7 +70,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 18.47,
+   "largo_m": 18.25,
    "proteccion_a": 250
   },
   {
@@ -95,18 +95,18 @@
    "tablero": "TS-CDM-06",
    "conformacion": "tetrapolar",
    "paralelo": 1,
-   "cable_catalogo": "70/35",
-   "fase_instalada_mm2": 70.0,
-   "neutro_instalado_mm2": 35.0,
-   "seccion_mm2": 70.0,
-   "neutro_mm2": 35.0,
-   "pe_mm2": 35.0,
+   "cable_catalogo": "95/50",
+   "fase_instalada_mm2": 95.0,
+   "neutro_instalado_mm2": 50.0,
+   "seccion_mm2": 95.0,
+   "neutro_mm2": 50.0,
+   "pe_mm2": 50.0,
    "ib_a": 120.2,
-   "iz_a": 170.0,
+   "iz_a": 207.0,
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 30.589999999999996,
+   "largo_m": 32.25,
    "proteccion_a": 125
   },
   {
@@ -142,7 +142,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 26.68,
+   "largo_m": 26.45,
    "proteccion_a": 250
   },
   {
@@ -160,7 +160,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 6.56,
+   "largo_m": 6.69,
    "proteccion_a": 400
   },
   {
@@ -178,7 +178,7 @@
    "metodo": "E",
    "material": "aluminium",
    "aislacion": "XLPE",
-   "largo_m": 9.92,
+   "largo_m": 10.149999999999999,
    "proteccion_a": 400
   },
   {

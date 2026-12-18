@@ -55,7 +55,8 @@ for f in FILES:
         content = "\\A1;{" + FONT + "\\C256;" + "\\P".join(parts) + "}"
         right = pts[-1][0] > pts[-2][0]   # text on the right of the landing: the leader joins its left side
         ml = ms.add_multileader_mtext("Standard", dxfattribs={"layer": ANNO})
-        ml.set_content(content, char_height=CH, alignment=mleader.TextAlignment.left)
+        # E-144 (user): labels on the left are right aligned (they end on the column), labels on the right left aligned
+        ml.set_content(content, char_height=CH, alignment=mleader.TextAlignment.left if right else mleader.TextAlignment.right)
         ml.set_connection_properties(landing_gap=GAP, dogleg_length=DOGLEG)
         ml.set_connection_types(left=ATT, right=ATT)
         ml.set_arrow_properties(name=ARROWS.none, size=0.18)

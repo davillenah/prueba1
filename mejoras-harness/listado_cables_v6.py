@@ -27,7 +27,7 @@ g = lambda v: f"{v:g}"
 
 def cable(f):
     s, n = g(f["section_mm2"]), g(f["neutral_mm2"])
-    core = f"3x{s}" + (f"/{n}" if n != s else "") if f["phases"] == 3 else f"2x{s}"
+    core = (f"3x{s}/{n}" if n != s else f"4x{s}") if f["phases"] == 3 else f"2x{s}"   # E-144: 3N~ loads carry a neutral
     return core, f"{MAT[f['material']]} {f['insulation']}", f"1x{g(f['pe_mm2'])} Cu"
 
 
@@ -49,7 +49,7 @@ for bid in sorted(tab):
     bc = [r_ for r_ in rows if r_["tablero"] == bid]
     feeders.append(dict(id=f"{bid}-W0", desde=f"Blindobarra {BB[bid]} (plug-in)", hasta=f"{bid} (plataforma {tab[bid]['plataforma']})",
                         carga=f"{len(bc)} circuitos HVAC", p_kw=round(sum(pw[r_['circuito']] for r_ in bc) / 1000, 1), fases="RST", ib=round(a["ib_a"], 1),
-                        prot=f"MCCB {a['proteccion_a']} A", dif="", cable=core, ais="Al XLPE", pe=f"1x{g(a['pe_mm2'])} Cu",
+                        prot=f"Plug-in LBS-F gG {a['proteccion_a']} A + MCCB {a['proteccion_a']} A", dif="", cable=core, ais="Al XLPE", pe=f"1x{g(a['pe_mm2'])} Cu",
                         largo=round(a["largo_m"], 1), ruta=f"bandeja escalera {a['largo_m']:.1f} m", iz=round(a["iz_a"], 1), du=round(du, 2)))
 for r_ in rows:
     f = fe[r_["circuito"]]; core, ais, pe = cable(f); dif = r_.get("diferencial") or {}

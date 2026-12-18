@@ -5,36 +5,36 @@
    "codigo": "BN-ESC-300x65",
    "descripcion": "Tramo recto bandeja escalera 300x65",
    "unidad": "m",
-   "cantidad": 208.5,
-   "tramos_3m": 70
+   "cantidad": 185.1,
+   "tramos_3m": 62
   },
   {
    "codigo": "BN-ESC-300x90",
    "descripcion": "Tramo recto bandeja escalera 300x90",
    "unidad": "m",
-   "cantidad": 45.7,
-   "tramos_3m": 16
+   "cantidad": 54.7,
+   "tramos_3m": 19
   },
   {
    "codigo": "BN-ESC-450x65",
    "descripcion": "Tramo recto bandeja escalera 450x65",
    "unidad": "m",
-   "cantidad": 63.7,
-   "tramos_3m": 22
+   "cantidad": 75.8,
+   "tramos_3m": 26
   },
   {
    "codigo": "BN-ESC-450x90",
    "descripcion": "Tramo recto bandeja escalera 450x90",
    "unidad": "m",
-   "cantidad": 20.3,
-   "tramos_3m": 7
+   "cantidad": 21.7,
+   "tramos_3m": 8
   },
   {
    "codigo": "BN-ESC-600x90",
    "descripcion": "Tramo recto bandeja escalera 600x90",
    "unidad": "m",
-   "cantidad": 21.6,
-   "tramos_3m": 8
+   "cantidad": 11.1,
+   "tramos_3m": 4
   },
   {
    "codigo": "BN-ESC-C90-300x65",
@@ -43,40 +43,46 @@
    "cantidad": 17
   },
   {
+   "codigo": "BN-ESC-C90-300x90",
+   "descripcion": "Curva plana 90° 300x90",
+   "unidad": "u",
+   "cantidad": 2
+  },
+  {
    "codigo": "BN-ESC-C90-450x65",
    "descripcion": "Curva plana 90° 450x65",
    "unidad": "u",
-   "cantidad": 10
+   "cantidad": 11
   },
   {
    "codigo": "BN-ESC-C90-450x90",
    "descripcion": "Curva plana 90° 450x90",
    "unidad": "u",
-   "cantidad": 3
+   "cantidad": 1
   },
   {
    "codigo": "BN-ESC-C90-600x90",
    "descripcion": "Curva plana 90° 600x90",
    "unidad": "u",
-   "cantidad": 3
+   "cantidad": 2
   },
   {
    "codigo": "BN-ESC-RC-450x65-R300",
    "descripcion": "Reducción central 450x65 a 300",
    "unidad": "u",
-   "cantidad": 1
+   "cantidad": 2
   },
   {
    "codigo": "BN-ESC-RC-450x90-R300",
    "descripcion": "Reducción central 450x90 a 300",
    "unidad": "u",
-   "cantidad": 9
+   "cantidad": 11
   },
   {
    "codigo": "BN-ESC-RC-600x90-R300",
    "descripcion": "Reducción central 600x90 a 300",
    "unidad": "u",
-   "cantidad": 2
+   "cantidad": 1
   },
   {
    "codigo": "BN-ESC-RC-600x90-R450",
@@ -85,10 +91,22 @@
    "cantidad": 1
   },
   {
+   "codigo": "BN-ESC-T-300x65",
+   "descripcion": "Unión T 300x65",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
+   "codigo": "BN-ESC-T-450x65",
+   "descripcion": "Unión T 450x65",
+   "unidad": "u",
+   "cantidad": 1
+  },
+  {
    "codigo": "BN-ESC-T-450x90",
    "descripcion": "Unión T 450x90",
    "unidad": "u",
-   "cantidad": 4
+   "cantidad": 6
   },
   {
    "codigo": "BN-ESC-TP-300",
@@ -127,6 +145,19 @@
   {
    "plano": "planta",
    "desde": [
+    6684.0,
+    -1785.582
+   ],
+   "hasta": [
+    6684.0,
+    -1785.45
+   ],
+   "ancho_mm": 600,
+   "falta_m": 0.09
+  },
+  {
+   "plano": "planta",
+   "desde": [
     6720.542,
     -1753.651
    ],
@@ -136,6 +167,19 @@
    ],
    "ancho_mm": 450,
    "falta_m": 0.4
+  },
+  {
+   "plano": "planta",
+   "desde": [
+    6723.607,
+    -1834.04
+   ],
+   "hasta": [
+    6723.87,
+    -1834.04
+   ],
+   "ancho_mm": 600,
+   "falta_m": 0.04
   }
  ]
 }

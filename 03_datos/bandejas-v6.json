@@ -4,6 +4,216 @@
   {
    "id": "BR-01",
    "desde": [
+    6613.094,
+    -1798.46
+   ],
+   "hasta": [
+    6613.094,
+    -1789.726
+   ],
+   "largo_m": 8.73,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-450x65",
+   "ancho_mm": 450,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 333,
+   "ocupacion_pct": 22.8,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-06",
+     "cables": 2,
+     "ancho_mm": 50,
+     "detalle": [
+      "Al XLPE 95/50 + PE 50 Cu"
+     ]
+    },
+    {
+     "recorrido": "Circuitos UE TS-CDM-04",
+     "cables": 12,
+     "ancho_mm": 210,
+     "detalle": [
+      "6 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-02",
+   "desde": [
+    6613.094,
+    -1798.46
+   ],
+   "hasta": [
+    6619.21,
+    -1798.46
+   ],
+   "largo_m": 6.12,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-450x65",
+   "ancho_mm": 450,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 333,
+   "ocupacion_pct": 22.8,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-06",
+     "cables": 2,
+     "ancho_mm": 50,
+     "detalle": [
+      "Al XLPE 95/50 + PE 50 Cu"
+     ]
+    },
+    {
+     "recorrido": "Circuitos UE TS-CDM-04",
+     "cables": 12,
+     "ancho_mm": 210,
+     "detalle": [
+      "6 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-03",
+   "desde": [
+    6613.094,
+    -1789.726
+   ],
+   "hasta": [
+    6613.094,
+    -1777.608
+   ],
+   "largo_m": 12.12,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 50,
+   "ocupacion_pct": 8.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-06",
+     "cables": 2,
+     "ancho_mm": 50,
+     "detalle": [
+      "Al XLPE 95/50 + PE 50 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-04",
+   "desde": [
+    6613.094,
+    -1789.726
+   ],
+   "hasta": [
+    6614.031,
+    -1789.726
+   ],
+   "largo_m": 0.94,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 210,
+   "ocupacion_pct": 25.9,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Circuitos UE TS-CDM-04",
+     "cables": 12,
+     "ancho_mm": 210,
+     "detalle": [
+      "6 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-05",
+   "desde": [
+    6613.094,
+    -1777.608
+   ],
+   "hasta": [
+    6613.094,
+    -1770.981
+   ],
+   "largo_m": 6.63,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 105,
+   "ocupacion_pct": 12.9,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Circuitos UE TS-CDM-06",
+     "cables": 6,
+     "ancho_mm": 105,
+     "detalle": [
+      "3 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-06",
+   "desde": [
+    6613.094,
+    -1777.608
+   ],
+   "hasta": [
+    6614.031,
+    -1777.608
+   ],
+   "largo_m": 0.94,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x65",
+   "ancho_mm": 300,
+   "alto_mm": 65,
+   "alto_util_mm": 44,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 228,
+   "ocupacion_pct": 21.3,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-06",
+     "cables": 2,
+     "ancho_mm": 50,
+     "detalle": [
+      "Al XLPE 95/50 + PE 50 Cu"
+     ]
+    },
+    {
+     "recorrido": "Circuitos UE TS-CDM-06",
+     "cables": 6,
+     "ancho_mm": 105,
+     "detalle": [
+      "3 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-07",
+   "desde": [
     6613.184,
     -1882.426
    ],
@@ -33,7 +243,7 @@
    ]
   },
   {
-   "id": "BR-02",
+   "id": "BR-08",
    "desde": [
     6613.184,
     -1870.92
@@ -72,7 +282,7 @@
    ]
   },
   {
-   "id": "BR-03",
+   "id": "BR-09",
    "desde": [
     6613.184,
     -1870.92
@@ -111,7 +321,7 @@
    ]
   },
   {
-   "id": "BR-04",
+   "id": "BR-10",
    "desde": [
     6613.184,
     -1866.12
@@ -142,38 +352,7 @@
    ]
   },
   {
-   "id": "BR-05",
-   "desde": [
-    6613.184,
-    -1770.981
-   ],
-   "hasta": [
-    6614.031,
-    -1770.981
-   ],
-   "largo_m": 0.85,
-   "tipo": "escalera",
-   "codigo": "BN-ESC-300x65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 105,
-   "ocupacion_pct": 12.9,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Circuitos UE TS-CDM-06",
-     "cables": 6,
-     "ancho_mm": 105,
-     "detalle": [
-      "3 x aluminio 25/16 + PE 16 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-06",
+   "id": "BR-11",
    "desde": [
     6614.031,
     -1820.428
@@ -212,55 +391,24 @@
    ]
   },
   {
-   "id": "BR-07",
+   "id": "BR-12",
    "desde": [
     6614.031,
     -1789.726
    ],
    "hasta": [
-    6614.031,
-    -1777.608
+    6619.21,
+    -1789.726
    ],
-   "largo_m": 12.12,
+   "largo_m": 5.18,
    "tipo": "escalera",
-   "codigo": "BN-ESC-300x65",
+   "codigo": "BN-ESC-300x90",
    "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 44,
-   "ocupacion_pct": 6.5,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Alimentación TS-CDM-06",
-     "cables": 2,
-     "ancho_mm": 44,
-     "detalle": [
-      "Al XLPE 70/35 + PE 35 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-08",
-   "desde": [
-    6614.031,
-    -1789.726
-   ],
-   "hasta": [
-    6619.433,
-    -1789.726
-   ],
-   "largo_m": 5.4,
-   "tipo": "escalera",
-   "codigo": "BN-ESC-600x90",
-   "ancho_mm": 600,
    "alto_mm": 90,
    "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 482,
-   "ocupacion_pct": 14.9,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
    "limite_pct": 40,
    "carriles": [
     {
@@ -270,65 +418,18 @@
      "detalle": [
       "Al XLPE 185/95 + PE 95 Cu"
      ]
-    },
-    {
-     "recorrido": "Alimentación TS-CDM-06",
-     "cables": 2,
-     "ancho_mm": 44,
-     "detalle": [
-      "Al XLPE 70/35 + PE 35 Cu"
-     ]
-    },
-    {
-     "recorrido": "Circuitos UE TS-CDM-04",
-     "cables": 12,
-     "ancho_mm": 210,
-     "detalle": [
-      "6 x aluminio 25/16 + PE 16 Cu"
-     ]
     }
    ]
   },
   {
-   "id": "BR-09",
-   "desde": [
-    6614.031,
-    -1777.608
-   ],
-   "hasta": [
-    6614.031,
-    -1770.981
-   ],
-   "largo_m": 6.63,
-   "tipo": "escalera",
-   "codigo": "BN-ESC-300x65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
-   "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 105,
-   "ocupacion_pct": 12.9,
-   "limite_pct": 40,
-   "carriles": [
-    {
-     "recorrido": "Circuitos UE TS-CDM-06",
-     "cables": 6,
-     "ancho_mm": 105,
-     "detalle": [
-      "3 x aluminio 25/16 + PE 16 Cu"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "BR-10",
+   "id": "BR-13",
    "desde": [
     6614.38,
-    -1803.045
+    -1803.27
    ],
    "hasta": [
     6622.0,
-    -1803.045
+    -1803.27
    ],
    "largo_m": 7.62,
    "tipo": "escalera",
@@ -360,13 +461,13 @@
    ]
   },
   {
-   "id": "BR-11",
+   "id": "BR-14",
    "desde": [
-    6619.433,
+    6619.21,
     -1800.646
    ],
    "hasta": [
-    6619.433,
+    6619.21,
     -1798.797
    ],
    "largo_m": 1.85,
@@ -391,24 +492,24 @@
    ]
   },
   {
-   "id": "BR-12",
+   "id": "BR-15",
    "desde": [
-    6619.433,
+    6619.21,
     -1798.797
    ],
    "hasta": [
-    6619.433,
-    -1789.726
+    6619.21,
+    -1798.46
    ],
-   "largo_m": 9.07,
+   "largo_m": 0.34,
    "tipo": "escalera",
    "codigo": "BN-ESC-600x90",
    "ancho_mm": 600,
    "alto_mm": 90,
    "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 482,
-   "ocupacion_pct": 14.9,
+   "ancho_necesario_mm": 496,
+   "ocupacion_pct": 15.5,
    "limite_pct": 40,
    "carriles": [
     {
@@ -422,9 +523,9 @@
     {
      "recorrido": "Alimentación TS-CDM-06",
      "cables": 2,
-     "ancho_mm": 44,
+     "ancho_mm": 50,
      "detalle": [
-      "Al XLPE 70/35 + PE 35 Cu"
+      "Al XLPE 95/50 + PE 50 Cu"
      ]
     },
     {
@@ -438,7 +539,38 @@
    ]
   },
   {
-   "id": "BR-13",
+   "id": "BR-16",
+   "desde": [
+    6619.21,
+    -1798.46
+   ],
+   "hasta": [
+    6619.21,
+    -1789.726
+   ],
+   "largo_m": 8.73,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-04",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-17",
    "desde": [
     6621.617,
     -1827.354
@@ -469,7 +601,7 @@
    ]
   },
   {
-   "id": "BR-14",
+   "id": "BR-18",
    "desde": [
     6621.617,
     -1820.428
@@ -500,7 +632,7 @@
    ]
   },
   {
-   "id": "BR-15",
+   "id": "BR-19",
    "desde": [
     6622.0,
     -1818.1
@@ -531,16 +663,16 @@
    ]
   },
   {
-   "id": "BR-16",
+   "id": "BR-20",
    "desde": [
     6622.0,
     -1806.743
    ],
    "hasta": [
     6622.0,
-    -1803.045
+    -1803.27
    ],
-   "largo_m": 3.7,
+   "largo_m": 3.47,
    "tipo": "escalera",
    "codigo": "BN-ESC-450x90",
    "ancho_mm": 450,
@@ -570,16 +702,16 @@
    ]
   },
   {
-   "id": "BR-17",
+   "id": "BR-21",
    "desde": [
     6622.0,
-    -1803.045
+    -1803.27
    ],
    "hasta": [
     6622.0,
     -1800.646
    ],
-   "largo_m": 2.4,
+   "largo_m": 2.62,
    "tipo": "escalera",
    "codigo": "BN-ESC-300x65",
    "ancho_mm": 300,
@@ -601,14 +733,45 @@
    ]
   },
   {
-   "id": "BR-18",
+   "id": "BR-22",
    "desde": [
+    6653.683,
+    -1754.612
+   ],
+   "hasta": [
     6653.683,
     -1753.651
    ],
+   "largo_m": 0.96,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-300x90",
+   "ancho_mm": 300,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 66,
+   "ocupacion_pct": 9.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-03",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-23",
+   "desde": [
+    6653.683,
+    -1754.612
+   ],
    "hasta": [
     6668.073,
-    -1753.651
+    -1754.612
    ],
    "largo_m": 14.39,
    "tipo": "escalera",
@@ -632,26 +795,34 @@
    ]
   },
   {
-   "id": "BR-19",
+   "id": "BR-24",
    "desde": [
+    6668.073,
+    -1754.612
+   ],
+   "hasta": [
     6668.073,
     -1753.651
    ],
-   "hasta": [
-    6668.073,
-    -1750.034
-   ],
-   "largo_m": 3.62,
+   "largo_m": 0.96,
    "tipo": "escalera",
-   "codigo": "BN-ESC-300x65",
-   "ancho_mm": 300,
-   "alto_mm": 65,
-   "alto_util_mm": 44,
+   "codigo": "BN-ESC-450x90",
+   "ancho_mm": 450,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 210,
-   "ocupacion_pct": 25.9,
+   "ancho_necesario_mm": 373,
+   "ocupacion_pct": 17.1,
    "limite_pct": 40,
    "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-03",
+     "cables": 2,
+     "ancho_mm": 66,
+     "detalle": [
+      "Al XLPE 185/95 + PE 95 Cu"
+     ]
+    },
     {
      "recorrido": "Circuitos UE TS-CDM-03",
      "cables": 12,
@@ -663,16 +834,16 @@
    ]
   },
   {
-   "id": "BR-20",
+   "id": "BR-25",
    "desde": [
     6668.073,
-    -1750.034
+    -1754.612
    ],
    "hasta": [
-    6685.762,
-    -1750.034
+    6685.59,
+    -1754.612
    ],
-   "largo_m": 17.69,
+   "largo_m": 17.52,
    "tipo": "escalera",
    "codigo": "BN-ESC-300x65",
    "ancho_mm": 300,
@@ -694,24 +865,24 @@
    ]
   },
   {
-   "id": "BR-21",
+   "id": "BR-26",
    "desde": [
     6684.0,
     -1788.138
    ],
    "hasta": [
     6684.0,
-    -1785.582
+    -1785.45
    ],
-   "largo_m": 2.56,
+   "largo_m": 2.69,
    "tipo": "escalera",
-   "codigo": "BN-ESC-300x90",
-   "ancho_mm": 300,
+   "codigo": "BN-ESC-600x90",
+   "ancho_mm": 600,
    "alto_mm": 90,
    "alto_util_mm": 70,
    "consultar_disponibilidad": false,
-   "ancho_necesario_mm": 81,
-   "ocupacion_pct": 14.3,
+   "ancho_necesario_mm": 515,
+   "ocupacion_pct": 19.4,
    "limite_pct": 40,
    "carriles": [
     {
@@ -721,11 +892,19 @@
      "detalle": [
       "Al XLPE 300/150 + PE 150 Cu"
      ]
+    },
+    {
+     "recorrido": "Circuitos UE TS-CDM-09",
+     "cables": 18,
+     "ancho_mm": 315,
+     "detalle": [
+      "9 x aluminio 25/16 + PE 16 Cu"
+     ]
     }
    ]
   },
   {
-   "id": "BR-22",
+   "id": "BR-27",
    "desde": [
     6684.0,
     -1785.582
@@ -756,16 +935,16 @@
    ]
   },
   {
-   "id": "BR-23",
+   "id": "BR-28",
    "desde": [
-    6685.762,
+    6685.59,
     -1756.002
    ],
    "hasta": [
-    6685.762,
-    -1750.034
+    6685.59,
+    -1754.612
    ],
-   "largo_m": 5.97,
+   "largo_m": 1.39,
    "tipo": "escalera",
    "codigo": "BN-ESC-300x65",
    "ancho_mm": 300,
@@ -787,16 +966,16 @@
    ]
   },
   {
-   "id": "BR-24",
+   "id": "BR-29",
    "desde": [
     6700.391,
-    -1803.045
+    -1803.27
    ],
    "hasta": [
     6700.391,
     -1801.11
    ],
-   "largo_m": 1.94,
+   "largo_m": 2.16,
    "tipo": "escalera",
    "codigo": "BN-ESC-600x90",
    "ancho_mm": 600,
@@ -826,14 +1005,14 @@
    ]
   },
   {
-   "id": "BR-25",
+   "id": "BR-30",
    "desde": [
     6700.391,
-    -1803.045
+    -1803.27
    ],
    "hasta": [
     6702.068,
-    -1803.045
+    -1803.27
    ],
    "largo_m": 1.68,
    "tipo": "escalera",
@@ -865,7 +1044,7 @@
    ]
   },
   {
-   "id": "BR-26",
+   "id": "BR-31",
    "desde": [
     6700.391,
     -1801.11
@@ -896,7 +1075,7 @@
    ]
   },
   {
-   "id": "BR-27",
+   "id": "BR-32",
    "desde": [
     6718.284,
     -1780.303
@@ -935,7 +1114,7 @@
    ]
   },
   {
-   "id": "BR-28",
+   "id": "BR-33",
    "desde": [
     6720.039,
     -1831.105
@@ -966,7 +1145,7 @@
    ]
   },
   {
-   "id": "BR-29",
+   "id": "BR-34",
    "desde": [
     6720.039,
     -1827.354
@@ -997,7 +1176,7 @@
    ]
   },
   {
-   "id": "BR-30",
+   "id": "BR-35",
    "desde": [
     6720.542,
     -1785.582
@@ -1028,7 +1207,7 @@
    ]
   },
   {
-   "id": "BR-31",
+   "id": "BR-36",
    "desde": [
     6720.542,
     -1782.332
@@ -1067,7 +1246,7 @@
    ]
   },
   {
-   "id": "BR-32",
+   "id": "BR-37",
    "desde": [
     6720.542,
     -1780.303
@@ -1098,7 +1277,7 @@
    ]
   },
   {
-   "id": "BR-33",
+   "id": "BR-38",
    "desde": [
     6720.542,
     -1756.002
@@ -1137,7 +1316,7 @@
    ]
   },
   {
-   "id": "BR-34",
+   "id": "BR-39",
    "desde": [
     6720.542,
     -1753.651
@@ -1168,7 +1347,7 @@
    ]
   },
   {
-   "id": "BR-35",
+   "id": "BR-40",
    "desde": [
     6721.478,
     -1754.739
@@ -1207,16 +1386,16 @@
    ]
   },
   {
-   "id": "BR-36",
+   "id": "BR-41",
    "desde": [
     6722.386,
     -1827.354
    ],
    "hasta": [
-    6723.87,
+    6723.607,
     -1827.354
    ],
-   "largo_m": 1.48,
+   "largo_m": 1.22,
    "tipo": "escalera",
    "codigo": "BN-ESC-600x90",
    "ancho_mm": 600,
@@ -1246,16 +1425,55 @@
    ]
   },
   {
-   "id": "BR-37",
+   "id": "BR-42",
    "desde": [
-    6723.87,
+    6723.607,
+    -1834.04
+   ],
+   "hasta": [
+    6723.607,
+    -1827.354
+   ],
+   "largo_m": 6.69,
+   "tipo": "escalera",
+   "codigo": "BN-ESC-600x90",
+   "ancho_mm": 600,
+   "alto_mm": 90,
+   "alto_util_mm": 70,
+   "consultar_disponibilidad": false,
+   "ancho_necesario_mm": 515,
+   "ocupacion_pct": 19.4,
+   "limite_pct": 40,
+   "carriles": [
+    {
+     "recorrido": "Alimentación TS-CDM-02",
+     "cables": 2,
+     "ancho_mm": 81,
+     "detalle": [
+      "Al XLPE 300/150 + PE 150 Cu"
+     ]
+    },
+    {
+     "recorrido": "Circuitos UE TS-CDM-02",
+     "cables": 18,
+     "ancho_mm": 315,
+     "detalle": [
+      "9 x aluminio 25/16 + PE 16 Cu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BR-43",
+   "desde": [
+    6723.607,
     -1834.04
    ],
    "hasta": [
     6723.87,
-    -1827.354
+    -1834.04
    ],
-   "largo_m": 6.69,
+   "largo_m": 0.26,
    "tipo": "escalera",
    "codigo": "BN-ESC-600x90",
    "ancho_mm": 600,

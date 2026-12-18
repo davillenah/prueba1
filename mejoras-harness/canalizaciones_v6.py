@@ -470,6 +470,7 @@ for bid, b in boards.items():
 # la t". When the riser of the board stands on the platform, off the indoor trunk line by less than UI_JOIN, the indoor trunk
 # moves onto the riser line: one straight carries feeder, outdoor and indoor circuits, and the board joins it with one tee.
 UI_JOIN = 1.0
+JOINED_LINES = []
 # E-142 (user): "verifica que no choque con la bandeja de tm ni con la escalera". Obstacles of the floor: the existing TM
 # trays and the access ladders of the platforms (BASE-PLANTA blocks named ladder / escalera). The shared line is put where
 # it keeps the most clearance from them (the riser moves with it, by a few centimetres, while it stays clear of the TM riser).
@@ -495,9 +496,103 @@ def band_clear(v, horiz, lo, hi, half):
     return g
 
 
+# E-143 (user): "la idea es pasar la mayoria de bandejas por debajo de las unidades, y por debajo de la plataforma, sin
+# chocar con la escalera ni con las bandejas de TM". The user drew those routes by hand in PTA-BANDEJAS; they are kept as
+# data (03_datos/trazado-usuario.json). Each line is moved only as much as needed to keep EX_GAP from the TM trays and the
+# access ladders (its band and the corner fittings where two of them meet). The floor router prefers them (cheaper per
+# metre) and the indoor trunk of each of their boards lies on them, so feeder, outdoor and indoor circuits share one tray.
+_UD = json.load(open(DAT + "trazado-usuario.json", encoding="utf-8")) if os.path.exists(DAT + "trazado-usuario.json") else {}
+USER_LINES, USER_PLUG = _UD.get("lineas", []), _UD.get("enchufes", {})
+FIT_ARM = 0.445   # from the edge of the tray to the end of a fitting arm
+
+
+def _box_gap(r):
+    """Smallest gap between box r and the floor obstacles it is near (negative when it lies on one)."""
+    g = 9.0
+    for q in FLOOR_OBST:
+        dx_ = max(q[0] - r[2], r[0] - q[2]); dy_ = max(q[1] - r[3], r[1] - q[3])
+        if dx_ < 0 and dy_ < 0: g = min(g, max(dx_, dy_))
+        elif dx_ < 0 or dy_ < 0: g = min(g, max(dx_, dy_))
+    return g
+
+
+def _corner_box(ln, other, at_end):
+    """The box of the elbow where line `ln` meets line `other` (one along x, the other along y)."""
+    h = max(ln["ancho_max_m"], other["ancho_max_m"]) / 2
+    cx, cy = (other["valor"], ln["valor"]) if ln["eje"] == "y" else (ln["valor"], other["valor"])
+    sx = 1 if (ln["hasta"] if ln["eje"] == "y" else other["hasta"]) > cx + 1e-6 and ln["eje"] == "y" and not at_end else None
+    # arms: along each line, toward its far end
+    ax = 1 if ((ln if ln["eje"] == "y" else other)["desde"] + (ln if ln["eje"] == "y" else other)["hasta"]) / 2 > cx else -1
+    ay = 1 if ((ln if ln["eje"] == "x" else other)["desde"] + (ln if ln["eje"] == "x" else other)["hasta"]) / 2 > cy else -1
+    xs = (cx - h, cx + h + FIT_ARM) if ax > 0 else (cx - h - FIT_ARM, cx + h)
+    ys = (cy - h, cy + h + FIT_ARM) if ay > 0 else (cy - h - FIT_ARM, cy + h)
+    return (xs[0], ys[0], xs[1], ys[1])
+
+
+def _meets(l1, l2):
+    if l1["eje"] == l2["eje"]: return False
+    h_, v_ = (l1, l2) if l1["eje"] == "y" else (l2, l1)
+    return min(h_["desde"], h_["hasta"]) - 0.05 <= v_["valor"] <= max(h_["desde"], h_["hasta"]) + 0.05 and \
+        min(v_["desde"], v_["hasta"]) - 0.05 <= h_["valor"] <= max(v_["desde"], v_["hasta"]) + 0.05
+
+
+def _line_ok(ln, v):
+    lo, hi = sorted((ln["desde"], ln["hasta"]))
+    return band_clear(v, ln["eje"] == "y", lo, hi, ln["ancho_max_m"] / 2) >= EX_GAP - 1e-6
+
+
+for ln in USER_LINES:   # the band of each line clear of TM trays and ladders, by the smallest move
+    v0 = ln["valor"]; ln["valor_usuario"] = v0
+    ok = [v0 + k * 0.005 for k in sorted(range(-120, 121), key=abs) if _line_ok(ln, v0 + k * 0.005)]
+    ln["valor"] = round(ok[0], 3) if ok else v0
+for _ in range(4):   # the elbows where two lines meet clear as well: both lines may move, the smallest total move wins
+    moved = False
+    for l1 in USER_LINES:
+        for l2 in USER_LINES:
+            if l1 is l2 or not _meets(l1, l2) or _box_gap(_corner_box(l1, l2, False)) >= EX_GAP - 1e-6: continue
+            v1, v2 = l1["valor"], l2["valor"]; best = None
+            steps = sorted(range(-60, 61), key=abs)
+            ok1 = [k for k in steps if _line_ok(l1, v1 + k * 0.01)]; ok2 = [k for k in steps if _line_ok(l2, v2 + k * 0.01)]
+            for k1 in ok1:
+                if best and abs(k1) >= best[0]: break
+                l1["valor"] = v1 + k1 * 0.01
+                for k2 in ok2:
+                    if best and abs(k1) + abs(k2) >= best[0]: break
+                    l2["valor"] = v2 + k2 * 0.01
+                    if _box_gap(_corner_box(l1, l2, False)) >= EX_GAP - 1e-6:
+                        best = (abs(k1) + abs(k2), k1, k2); break
+            l1["valor"], l2["valor"] = v1, v2
+            if best:
+                l1["valor"], l2["valor"] = round(v1 + best[1] * 0.01, 3), round(v2 + best[2] * 0.01, 3); moved = True
+    if not moved: break
+for ln in USER_LINES:
+    if abs(ln["valor"] - ln["valor_usuario"]) > 1e-3:
+        print(f"trazado del usuario {ln['id']} ({', '.join(ln['tableros'])}): corrido {(ln['valor'] - ln['valor_usuario']) * 100:+.1f} cm "
+              f"para no pisar bandejas TM ni escaleras ({ln['eje']} = {ln['valor']:.3f})")
+for l1 in USER_LINES:   # lines that meet end on each other exactly (no gaps between pieces)
+    for l2 in USER_LINES:
+        if l1 is not l2 and _meets(l1, l2):
+            i_ = min(("desde", "hasta"), key=lambda k: abs(l1[k] - l2["valor"]))
+            l1[i_] = l2["valor"]
+
+
+def user_line_of(bid, horiz):
+    """The hand-drawn line of a board along the trunk axis, if any."""
+    for ln in USER_LINES:
+        if bid in ln["tableros"] and (ln["eje"] == "y") == horiz: return ln
+    return None
+
+
 for bid, (horiz, a, c, k_, bq, (x0, y0, x1, y1), us) in list(UI_GEO.items()):
     e_ = conns["UE " + bid]["end"]; ev = e_[1] if horiz else e_[0]; tv = a[1] if horiz else a[0]
-    if abs(ev - tv) < UI_JOIN and ((y0 if horiz else x0) + W / 2 <= ev <= (y1 if horiz else x1) - W / 2):
+    ul = user_line_of(bid, horiz)
+    if ul:   # E-143: the indoor trunk lies on the hand-drawn line, along the units
+        v = ul["valor"]
+        lo_, hi_ = sorted((ul["desde"], ul["hasta"]))   # the trunk stays within the drawn line (the far units get a longer drop)
+        cl_ = lambda t: min(max(t, lo_), hi_)
+        a, c, k_ = ((cl_(a[0]), v), (cl_(c[0]), v), (k_[0], v)) if horiz else ((v, cl_(a[1])), (v, cl_(c[1])), (v, k_[1]))
+        print(f"{bid}: troncal UI sobre el trazado del usuario {ul['id']} ({'y' if horiz else 'x'} = {v:.3f})")
+    elif abs(ev - tv) < UI_JOIN and ((y0 if horiz else x0) + W / 2 <= ev <= (y1 if horiz else x1) - W / 2):
         bus_ = next(b_["y_proyecto_m"] for b_ in json.load(open(DAT + "blindobarras-cliente.json", encoding="utf-8"))["blindobarras"] if bid in b_["tableros"]); kb = bq[0] if horiz else bq[1]; er = e_[0] if horiz else e_[1]
         span_sh = (min(er, kb, a[0] if horiz else a[1]), max(er, kb, c[0] if horiz else c[1]))
         tee_ = SHARED_HALF + 0.445 + RED_M   # the tee arm and the reducer below the board are still the wide tray
@@ -515,7 +610,7 @@ for bid, (horiz, a, c, k_, bq, (x0, y0, x1, y1), us) in list(UI_GEO.items()):
         if v != ev:
             conns["UE " + bid]["end"] = (e_[0], v) if horiz else (v, e_[1])
             print(f"{bid}: montante corrida {abs(v - ev) * 100:.1f} cm para dejar paso libre (holgura {score(v) * 100:.0f} cm)")
-        a, c, k_ = ((a[0], v), (c[0], v), (k_[0], v)) if horiz else ((v, a[1]), (v, c[1]), (v, k_[1]))
+        a, c, k_ = ((a[0], v), (c[0], v), (k_[0], v)) if horiz else ((v, a[1]), (v, c[1]), (v, k_[1])); JOINED_LINES.append(v)
         print(f"{bid}: troncal UI sobre la línea de la montante ({'y' if horiz else 'x'} = {v:.3f}), holgura a TM y escaleras {score(v) * 100:.0f} cm")
     UI_LINES[bid] = [s_ for s_ in ((bq, k_), (k_, a), (k_, c)) if math.dist(*s_) > 1e-3]
     uw = UIW.get(bid, (300, 65)); r = res[bid]
@@ -526,6 +621,8 @@ for bid, (horiz, a, c, k_, bq, (x0, y0, x1, y1), us) in list(UI_GEO.items()):
         s_ = (p[0], a[1] - W / 2 if p[1] < a[1] else a[1] + W / 2) if horiz else (a[0] - W / 2 if p[0] < a[0] else a[0] + W / 2, p[1])
         cm.add_lwpolyline([s_, p], dxfattribs={"layer": L_CNDT}); r["bajadas"].append({"unidad": u["id"], "desde": [round(v, 3) for v in s_], "hasta": list(p), "largo_m": round(math.dist(s_, p), 2)})
 UIP = {p for ls in UI_LINES.values() for s_ in ls for p in s_}
+EXACT_LINES = {round(ln["valor"], 3) for ln in USER_LINES} | {round(v, 3) for v in JOINED_LINES}   # E-143
+BOARD_VALS = {round(v, 3) for b_ in boards.values() for v in (b_["x_m"], b_["y_m"])}
 GRID_MIN = 0.30   # E-115: grid lines closer than this become one (no trays 10 cm apart); the line kept is the one that matters most
 
 
@@ -542,7 +639,24 @@ def grid(levels):
     for v in vals[1:]:
         if v - groups[-1][0] < GRID_MIN: groups[-1].append(v)
         else: groups.append([v])
-    lines = [min(g, key=lambda v: (levels[v], v)) for g in groups]
+    # E-143: the exact lines (hand-drawn lines, trunks placed for clearance) never merge with each other: a group holding
+    # several of them splits, and every other value joins the nearest exact line of its group
+    split = []
+    for g in groups:
+        ex_ = sorted(v for v in g if v in EXACT_LINES)
+        if ex_:   # a board next to an exact line keeps its own line too (its stub, its trays where it is)
+            ex_ = sorted(set(ex_) | {v for v in g if v in BOARD_VALS and min(abs(v - e) for e in ex_) > 0.10})
+        if len(ex_) < 2: split.append(g); continue
+        parts = {e: [e] for e in ex_}
+        for v in g:
+            if v not in parts: parts[min(ex_, key=lambda e: abs(e - v))].append(v)
+        split += [parts[e] for e in ex_]
+    groups = split
+    lines = []
+    for g in groups:
+        rep = next((v for v in g if v in EXACT_LINES), None)
+        if rep is None and any(abs(v - e) <= GRID_MIN for v in g for e in EXACT_LINES): rep = next((v for v in g if v in BOARD_VALS), None)
+        lines.append(rep if rep is not None else min(g, key=lambda v: (levels[v], v)))
     idx = {v: k for k, g in enumerate(groups) for v in g}
     for v in slide: idx[v] = min(range(len(lines)), key=lambda k: abs(lines[k] - v))
     return lines, idx
@@ -553,6 +667,10 @@ for d_, vals, pr in ((lx, [v for x0, x1, _ in RUNS for v in (round(x0, 3), round
                      (lx, [c["end"][0] for c in conns.values() if c["end"]], 1), (ly, [c["end"][1] for c in conns.values() if c["end"]], 1),
                      (lx, [c["start"][0] for c in conns.values()] + [p[0] for p in UIP], 0), (ly, [c["start"][1] for c in conns.values()] + [p[1] for p in UIP], 0)):
     for v in vals: d_[v] = min(d_.get(v, 9), pr)
+for v in USER_PLUG.values(): lx[round(v, 3)] = 0   # E-143: the plug-in the user drew
+for ln in USER_LINES:   # E-143: the hand-drawn lines are grid lines of the first rank, and so are their ends
+    (ly if ln["eje"] == "y" else lx)[round(ln["valor"], 3)] = 0
+    for t in (ln["desde"], ln["hasta"]): (lx if ln["eje"] == "y" else ly).setdefault(round(t, 3), 1)
 # E-140 (user): on the floor too, our trays never lie on the existing perforated (TM) trays of BASE-PLANTA. Grid lines are
 # added just beside each existing piece (so a tray can run along it), an edge whose tray band would lie on one is blocked,
 # and an edge that crosses a long existing straight square, from side to side, costs extra (passed at another level).
@@ -601,6 +719,8 @@ assert all(abs(RUN_OF[b][2] - BBRUN[b][2]) < 0.05 for b in boards), "assigned bu
 
 def on_busway(i, j, bid):
     x0, x1, y = RUN_OF[bid]
+    if bid in USER_PLUG:   # E-143: the plug-in where the user drew it
+        return j == YI[round(y, 3)] and abs(XS[i] - USER_PLUG[bid]) < GRID_MIN
     return j == YI[round(y, 3)] and x0 - 2e-3 <= XS[i] <= x1 + 2e-3
 
 
@@ -619,6 +739,44 @@ def bend_on_existing(n, u, v, w=0.45):
     return _BEND_CACHE[k]
 
 
+NARROW, REMOVED = _UD.get("pasos_angostos", []), _UD.get("quitados", [])
+
+
+def narrow_blocked(cid, n, m):
+    """E-143: an edge inside a narrow pass of a hand-drawn line is closed to the circuits that do not fit there."""
+    a_, b_ = (XS[n[0]], YS[n[1]]), (XS[m[0]], YS[m[1]])
+    if abs(a_[1] - b_[1]) < 1e-9 and any(abs(a_[1] - r_[2]) < 1e-3 for r_ in RUNS) and not on_user_line(n, m): return True   # E-143: no tray rides on a busway (unless the user drew it)
+    for q in REMOVED:   # a stretch the user deleted is not used again
+        if cid in q.get("excepto", []): continue
+        lo, hi = sorted((q["desde"], q["hasta"]))
+        if q["eje"] == "y" and abs(a_[1] - b_[1]) < 1e-9 and abs(a_[1] - q["valor"]) < GRID_MIN and min(a_[0], b_[0]) < hi and max(a_[0], b_[0]) > lo: return True
+        if q["eje"] == "x" and abs(a_[0] - b_[0]) < 1e-9 and abs(a_[0] - q["valor"]) < GRID_MIN and min(a_[1], b_[1]) < hi and max(a_[1], b_[1]) > lo: return True
+    if not NARROW or cid in _NARROW_OK: return False
+    for pa in NARROW:
+        if cid in pa["solo"]: continue
+        ln = next(l for l in USER_LINES if l["id"] == pa["linea"]); lo, hi = sorted((pa["desde"], pa["hasta"]))
+        if ln["eje"] == "x" and abs(a_[0] - b_[0]) < 1e-9 and abs(a_[0] - ln["valor"]) < GRID_MIN / 2 and min(a_[1], b_[1]) < hi and max(a_[1], b_[1]) > lo: return True
+        if ln["eje"] == "y" and abs(a_[1] - b_[1]) < 1e-9 and abs(a_[1] - ln["valor"]) < GRID_MIN / 2 and min(a_[0], b_[0]) < hi and max(a_[0], b_[0]) > lo: return True
+    return False
+_NARROW_OK = set()
+
+
+USER_PREF = 0.10   # E-143: a metre along a hand-drawn line costs this much (the user drew it: it wins over a shorter way)
+
+
+def on_user_line(n, m):
+    k = (n, m) if n <= m else (m, n)
+    if k not in _UL_CACHE:
+        a_, b_ = (XS[n[0]], YS[n[1]]), (XS[m[0]], YS[m[1]]); hit = False
+        for ln in USER_LINES:
+            lo, hi = sorted((ln["desde"], ln["hasta"]))
+            if ln["eje"] == "y" and abs(a_[1] - b_[1]) < 1e-9 and abs(a_[1] - ln["valor"]) < GRID_MIN / 2 and lo - 0.05 <= min(a_[0], b_[0]) and max(a_[0], b_[0]) <= hi + 0.05: hit = True
+            if ln["eje"] == "x" and abs(a_[0] - b_[0]) < 1e-9 and abs(a_[0] - ln["valor"]) < GRID_MIN / 2 and lo - 0.05 <= min(a_[1], b_[1]) and max(a_[1], b_[1]) <= hi + 0.05: hit = True
+        _UL_CACHE[k] = hit
+    return _UL_CACHE[k]
+_UL_CACHE = {}
+
+
 def route(cid):
     c = conns[cid]; s = (XI[c["start"][0]], YI[c["start"][1]])
     goal = (lambda n: n == (XI[c["end"][0]], YI[c["end"][1]])) if c["end"] else (lambda n: on_busway(*n, c["board"]))
@@ -635,13 +793,14 @@ def route(cid):
             if not (0 <= m[0] < len(XS) and 0 <= m[1] < len(YS)): continue
             e = tuple(sorted((n, m)))
             if e in BLOCK: continue
+            if narrow_blocked(cid, n, m): continue   # E-143: a narrow pass takes only the circuits that fit
             xe = EXE.get(e, 0)
             L = abs(XS[m[0]] - XS[n[0]]) + abs(YS[m[1]] - YS[n[1]])
             others = used[e] - {cid}
             turn = dr is not None and dr != (di, dj)
             if turn and bend_on_existing(n, (-dr[0], -dr[1]), (di, dj)): turn_pen = 25.0   # E-140: the bend itself would lie on an existing tray
             else: turn_pen = 0.0
-            nd = d + L * (SHARE if others else 1.0) + (BEND if turn else 0.0) + (FIT_PEN if turn and L < FIT_MIN else 0.0) + (PL_CROSS if xe == 1 else 8.0 if xe == 3 else 0.0) + turn_pen
+            nd = d + L * (SHARE if others else 1.0) * (USER_PREF if on_user_line(n, m) else 1.0) + (BEND if turn else 0.0) + (FIT_PEN if turn and L < FIT_MIN else 0.0) + (0.0 if on_user_line(n, m) else PL_CROSS if xe == 1 else 8.0 if xe == 3 else 0.0) + turn_pen   # E-143: the user's lines are already checked
             if nd < best.get((m, (di, dj)), 9e9) - 1e-9:
                 best[(m, (di, dj))] = nd; prev[(m, (di, dj))] = (n, dr); heapq.heappush(pq, (nd, m, (di, dj)))
     raise RuntimeError(f"no route for {cid}")
@@ -651,6 +810,10 @@ paths = {}
 CLEAR = 0.60   # E-115: feeders and outdoor circuits keep off the indoor trunks: no edge parallel to a trunk closer than this
 UI_SEGS = [s_ for ls in UI_LINES.values() for s_ in ls]
 BOARD_C = [snap((round(b["x_m"], 3), round(b["y_m"], 3))) for b in boards.values()]
+
+
+XTOL = 0.05   # E-143: an edge stopping this short of a trunk still counts as crossing it (was 0.2: with exact lines 9 cm apart
+              # it closed the board stubs that end on a trunk just past another line)
 
 
 def near_trunk(a, b):
@@ -663,13 +826,13 @@ def near_trunk(a, b):
         # joins it with a tee and shares it, that is no crossing)
         if abs(a[1] - b[1]) < 1e-9 and abs(p_[0] - q_[0]) < 1e-9:   # horizontal edge, vertical trunk
             X, Y = p_[0], a[1]
-            if min(a[0], b[0]) - 0.2 < X < max(a[0], b[0]) + 0.2 and min(p_[1], q_[1]) - 0.2 < Y < max(p_[1], q_[1]) + 0.2 and \
+            if min(a[0], b[0]) - XTOL < X < max(a[0], b[0]) + XTOL and min(p_[1], q_[1]) - 0.2 < Y < max(p_[1], q_[1]) + 0.2 and \
                not any(math.dist((X, Y), bc) < 0.05 for bc in BOARD_C) and \
                not (min(math.dist((X, Y), a), math.dist((X, Y), b)) < 1e-6 and min(p_[0], q_[0]) - 1e-6 <= X <= max(p_[0], q_[0]) + 1e-6
                     and min(p_[1], q_[1]) - 1e-6 <= Y <= max(p_[1], q_[1]) + 1e-6): return True
         if abs(a[0] - b[0]) < 1e-9 and abs(p_[1] - q_[1]) < 1e-9:   # vertical edge, horizontal trunk
             X, Y = a[0], p_[1]
-            if min(a[1], b[1]) - 0.2 < Y < max(a[1], b[1]) + 0.2 and min(p_[0], q_[0]) - 0.2 < X < max(p_[0], q_[0]) + 0.2 and \
+            if min(a[1], b[1]) - XTOL < Y < max(a[1], b[1]) + XTOL and min(p_[0], q_[0]) - 0.2 < X < max(p_[0], q_[0]) + 0.2 and \
                not any(math.dist((X, Y), bc) < 0.05 for bc in BOARD_C) and \
                not (min(math.dist((X, Y), a), math.dist((X, Y), b)) < 1e-6 and min(p_[0], q_[0]) - 1e-6 <= X <= max(p_[0], q_[0]) + 1e-6
                     and min(p_[1], q_[1]) - 1e-6 <= Y <= max(p_[1], q_[1]) + 1e-6): return True
@@ -699,6 +862,10 @@ for it in range(6):
         for e in zip(p, p[1:]): used[tuple(sorted(e))].add(cid)
     if not changed: break
 print("red de bandejas: pasadas", it + 1)
+for cid in [c_ for c_ in paths if os.environ.get("DEBUG_ROUTE") and os.environ["DEBUG_ROUTE"] in c_]:   # debug aid
+    pts_ = [(XS[i], YS[j]) for i, j in paths[cid]]; keep_ = [pts_[0]] + [q for k, q in enumerate(pts_[1:-1], 1)
+              if (pts_[k - 1][0] == q[0]) != (q[0] == pts_[k + 1][0])] + [pts_[-1]]
+    print("DEBUG", cid, [(round(x, 2), round(y, 2)) for x, y in keep_])
 used = {e: s for e, s in used.items() if s}
 P = lambda n: (XS[n[0]], YS[n[1]])
 # merge collinear edges that carry the same connections into straight tray runs

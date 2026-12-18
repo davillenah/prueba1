@@ -138,13 +138,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 2.22,
+     "length_m": 2.49,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 5.8,
+     "length_m": 5.5,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -168,13 +168,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 4.09,
+     "length_m": 4.36,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 5.8,
+     "length_m": 5.5,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -198,13 +198,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 7.09,
+     "length_m": 7.36,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 5.8,
+     "length_m": 5.5,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -213,7 +213,7 @@
   {
    "circuit": "02-W13",
    "section_type": "specific_use",
-   "length_m": 14.9,
+   "length_m": 14.8,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -228,13 +228,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 9.06,
+     "length_m": 9.33,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 5.8,
+     "length_m": 5.5,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -258,13 +258,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 9.53,
+     "length_m": 9.8,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 4.8,
+     "length_m": 4.5,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -273,7 +273,7 @@
   {
    "circuit": "02-W15",
    "section_type": "specific_use",
-   "length_m": 12.3,
+   "length_m": 12.2,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -288,13 +288,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 9.68,
+     "length_m": 9.94,
      "circuits": 6,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.6,
+     "length_m": 2.3,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -303,7 +303,7 @@
   {
    "circuit": "03-W07",
    "section_type": "specific_use",
-   "length_m": 6.1,
+   "length_m": 6.0,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -318,13 +318,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 3.06,
+     "length_m": 4.02,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -348,13 +348,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 4.63,
+     "length_m": 5.59,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -378,13 +378,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 6.61,
+     "length_m": 7.57,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -393,7 +393,7 @@
   {
    "circuit": "03-W10",
    "section_type": "specific_use",
-   "length_m": 11.2,
+   "length_m": 11.1,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -408,13 +408,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 8.17,
+     "length_m": 9.13,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -423,7 +423,7 @@
   {
    "circuit": "04-W07",
    "section_type": "specific_use",
-   "length_m": 11.2,
+   "length_m": 11.3,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -438,13 +438,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 8.47,
+     "length_m": 9.26,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.7,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -453,7 +453,7 @@
   {
    "circuit": "04-W08",
    "section_type": "specific_use",
-   "length_m": 9.6,
+   "length_m": 9.7,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -468,13 +468,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 6.9,
+     "length_m": 7.69,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.7,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -483,7 +483,7 @@
   {
    "circuit": "04-W09",
    "section_type": "specific_use",
-   "length_m": 7.6,
+   "length_m": 7.7,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -498,13 +498,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 4.94,
+     "length_m": 5.73,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.7,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -513,7 +513,7 @@
   {
    "circuit": "04-W10",
    "section_type": "specific_use",
-   "length_m": 6.1,
+   "length_m": 6.2,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -528,13 +528,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 3.37,
+     "length_m": 4.16,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.7,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -558,13 +558,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 8.48,
+     "length_m": 9.42,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.1,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -588,13 +588,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 6.91,
+     "length_m": 7.85,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.1,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -603,7 +603,7 @@
   {
    "circuit": "05-W09",
    "section_type": "specific_use",
-   "length_m": 7.9,
+   "length_m": 8.0,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -618,13 +618,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 4.94,
+     "length_m": 5.88,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.1,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -648,13 +648,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 3.38,
+     "length_m": 4.32,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.0,
+     "length_m": 2.1,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -663,7 +663,7 @@
   {
    "circuit": "06-W04",
    "section_type": "specific_use",
-   "length_m": 11.4,
+   "length_m": 11.5,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -678,13 +678,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 8.53,
+     "length_m": 9.46,
      "circuits": 2,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.9,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -708,13 +708,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 3.59,
+     "length_m": 4.52,
      "circuits": 2,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 2.9,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -843,7 +843,7 @@
   {
    "circuit": "08-W07",
    "section_type": "specific_use",
-   "length_m": 5.7,
+   "length_m": 5.6,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -858,13 +858,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 2.55,
+     "length_m": 3.64,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.1,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -888,13 +888,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 4.11,
+     "length_m": 5.2,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.1,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -918,13 +918,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 6.08,
+     "length_m": 7.17,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.1,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -933,7 +933,7 @@
   {
    "circuit": "08-W10",
    "section_type": "specific_use",
-   "length_m": 10.8,
+   "length_m": 10.7,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -948,13 +948,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 7.65,
+     "length_m": 8.74,
      "circuits": 4,
      "ambient_c": 40
     },
     {
      "kind": "conduit_air",
-     "length_m": 3.1,
+     "length_m": 2.0,
      "circuits": 1,
      "ambient_c": 40
     }

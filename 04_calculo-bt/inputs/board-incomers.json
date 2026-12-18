@@ -57,7 +57,7 @@
   {
    "circuit": "TS-CDM-03",
    "section_type": "sectional",
-   "length_m": 18.4,
+   "length_m": 20.3,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -69,7 +69,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 18.39,
+     "length_m": 2.96,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 17.35,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -81,7 +87,7 @@
   {
    "circuit": "TS-CDM-04",
    "section_type": "sectional",
-   "length_m": 18.5,
+   "length_m": 18.2,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -93,7 +99,13 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 18.47,
+     "length_m": 15.91,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.34,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -135,7 +147,7 @@
   {
    "circuit": "TS-CDM-06",
    "section_type": "sectional",
-   "length_m": 30.6,
+   "length_m": 32.2,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -147,13 +159,25 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 14.12,
+     "length_m": 2.94,
      "circuits": 1,
      "ambient_c": 40
     },
     {
      "kind": "tray_perforated",
-     "length_m": 16.47,
+     "length_m": 12.12,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 14.85,
+     "circuits": 1,
+     "ambient_c": 40
+    },
+    {
+     "kind": "tray_perforated",
+     "length_m": 2.34,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -189,7 +213,7 @@
   {
    "circuit": "TS-CDM-08",
    "section_type": "sectional",
-   "length_m": 26.7,
+   "length_m": 26.4,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -201,7 +225,7 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 13.32,
+     "length_m": 13.09,
      "circuits": 1,
      "ambient_c": 40
     },
@@ -219,7 +243,7 @@
   {
    "circuit": "TS-CDM-09",
    "section_type": "sectional",
-   "length_m": 6.6,
+   "length_m": 6.7,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -231,7 +255,7 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 6.56,
+     "length_m": 6.69,
      "circuits": 1,
      "ambient_c": 40
     }
@@ -243,7 +267,7 @@
   {
    "circuit": "TS-CDM-10",
    "section_type": "sectional",
-   "length_m": 9.9,
+   "length_m": 10.2,
    "method": "E",
    "grouped_circuits": 1,
    "parallel": 1,
@@ -255,7 +279,7 @@
    "route": [
     {
      "kind": "tray_perforated",
-     "length_m": 5.61,
+     "length_m": 5.84,
      "circuits": 1,
      "ambient_c": 40
     },
