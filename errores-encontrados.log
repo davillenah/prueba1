@@ -1853,3 +1853,17 @@ Para mejorar el harness:
   referencias y tablero revisados en imagen. DWG exportados: PTA-TABLEROS, XREF_Master, UNIFILAR-TS-CDM-01..11.
   08_pliego: la otra sesión (E-154) ya lista E-DU-001..011, uno por tablero; coincide.
   Respaldo: 99_archivo/respaldos/antes-de-E156-leyendas-tablero-numeracion-DU/. Sin commit.
+
+[2026-12-18] E-157 | Memorias E-MC y síntesis E-SP exportadas a .docx con la plantilla del usuario (pedido del usuario)
+  Plantilla: 07_memorias/plantilla.docx (no se modifica). Script: 07_memorias/_fuentes/exportar_docx.py (pandoc con la plantilla
+  como documento de referencia + ajuste por documento). Salida: los 22 .docx junto a cada .md en 07_memorias.
+  Cambios respecto de la plantilla (venía de la memoria FV de la containera):
+  - Portada y encabezado: "MEMORIA DE CÁLCULO" o "SÍNTESIS DE PROYECTO" + "TABLERO TS-CDM-xx".
+  - Obra: "XXXX – HVAC para la planta de CDM" (como la portada del PET-001); lugar y S.O. sin cambio; REQ queda en blanco
+    como en la plantilla.
+  - Code: 107-XXXX-SOXXXXXX-E-MC-0xx / E-SP-0xx (antes XXXX-XXX-SOXXXXXX-FV-MC-02); fecha de publicación Diciembre 2026;
+    revisión 00 EPL con fecha 18/12/2026 (antes 04/12/2026).
+  - Página 1 = portada, índice en la página 2; tablas con la grilla de la plantilla, encabezado gris y letra 9 pt, ancho de
+    columna según contenido.
+  Verificado: los 22 archivos con código, tablero y fecha correctos; MC-001 (23 pág.) y SP-002 (7 pág.) revisados en imagen
+  (PDF por Word). Para regenerar tras cambiar los .md: py 07_memorias/_fuentes/exportar_docx.py. Sin commit.
