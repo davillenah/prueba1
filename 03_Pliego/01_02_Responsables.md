@@ -1,0 +1,5 @@
+- **Redactó**: Ing. Daniel A. Villena H. – Energy Sapiens Argentina S.A.
+- **Colaboró**: Técn. Eric Martínez – Energy Sapiens Argentina S.A.
+- **Revisó y Aprobó**: Ing. Mariano Corradini – Ford Land
+- **Email:** mcorrand@ford.com
+- **Contacto:** +54 9 11-5630-1796
