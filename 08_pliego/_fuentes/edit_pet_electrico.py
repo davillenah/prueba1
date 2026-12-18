@@ -169,14 +169,14 @@ after(k,
                 "TS-CDM-11, uno por plataforma, ubicados sobre las plataformas metálicas suspendidas.")
       + LIKE(k, "Provisión, tendido y conexionado de los alimentadores de los tableros (W0), de aluminio con aislamiento "
                 "XLPE y conductor de protección de cobre, desde cada plug-in hasta su tablero.")
-      + LIKE(k, "Provisión, tendido y conexionado de los ciento quince (115) circuitos de alimentación de las unidades: "
+      + LIKE(k, "Provisión, tendido y conexionado de los ciento quince (115) circuitos de alimentación de las unidades, que son "
                 "sesenta y nueve (69) módulos exteriores VRV y cuarenta y seis (46) unidades interiores, incluidas las "
                 "de las cortinas de aire.")
       + LIKE(k, "Provisión e instalación de un seccionador bajo carga a pie de máquina, bloqueable en posición abierta "
                 "(LOTO), por cada módulo exterior y por cada unidad interior.")
-      + LIKE(k, "Provisión y montaje de la red de bandejas portacables tipo escalera: tramos bajo las plataformas, once "
-                "(11) montantes a cubierta, once (11) subidas a las blindobarras y distribución en cubierta con tapa, "
-                "más los caños de las bajadas a las unidades interiores.")
+      + LIKE(k, "Provisión y montaje de la red de bandejas portacables tipo escalera, que comprende los tramos bajo las "
+                "plataformas, once (11) montantes a cubierta, once (11) subidas a las blindobarras y la distribución en "
+                "cubierta con tapa, además de los caños de las bajadas a las unidades interiores.")
       + LIKE(k, "Conductores de protección de cada circuito y conductor de cobre desnudo de continuidad a lo largo de "
                 "toda la red de bandejas, con su vinculación al sistema de puesta a tierra existente.")
       + LIKE(k, "Estudio de cortocircuito, coordinación y selectividad de protecciones, y cálculo de energía incidente "
@@ -195,8 +195,14 @@ after(k, "".join(TREE(f"│ │ 107-XXXX-SOXXXXXX-E-{c}-0{n:02d}-TS-CDM-{n:02d}_
                  for c, t in (("MC", "Memoria_Calculo"), ("SP", "Sintesis_Proyecto")) for n in range(1, 12))
       + TREE("│ │ 107-XXXX-SOXXXXXX-E-LC-001-HVAC_Listado_de_Cables.xlsx"))
 k = find("│ │ 107-XXXX-SOXXXXXX-DU-001-TS-CDM.pdf", exact=True)
-after(k, TREE("│ │ 107-XXXX-SOXXXXXX-E-DU-002-TS-CDM-01_a_TS-CDM-11.dwg")
-      + TREE("│ │ 107-XXXX-SOXXXXXX-E-DU-002-TS-CDM-01_a_TS-CDM-11.pdf"))
+# un documento por unifilar, como los entregables de 02_planos/entregable (E-DU-001 = TS-CDM-01 ... E-DU-011 = TS-CDM-11);
+# las entradas genéricas DU-001-TS-CDM y E-DU-001_TS-HVAC (dwg y pdf) quedan reemplazadas por estos once documentos
+replace(find("│ │ 107-XXXX-SOXXXXXX-DU-001-TS-CDM.dwg", exact=True), "")
+replace(find("│ │ 107-XXXX-SOXXXXXX-E-DU-001_TS-HVAC_Sistema_Climatizacion.dwg", exact=True), "")
+replace(find("│ │ 107-XXXX-SOXXXXXX-E-DU-001_TS-HVAC_Sistema_Climatizacion.pdf", exact=True), "")
+replace(k, "")
+after(k, "".join(TREE(f"│ │ 107-XXXX-SOXXXXXX-E-DU-{n:03d}-TS-CDM-{n:02d}_Diagrama_Unifilar.{ext}")
+                 for n in range(1, 12) for ext in ("dwg", "pdf")))
 
 # =====================================================================================
 # 4.2 OBJETIVO DE LOS TRABAJOS
@@ -218,19 +224,19 @@ k_cap = find("Propuesta de planta eléctrica: distribución general de canalizac
 assert k_cap == k_img + 1
 replace(k_cap, paras[k_cap].group(0).replace(HL, "").replace(
     "Propuesta de planta eléctrica: distribución general de canalizaciones.",
-    "Propuesta de planta eléctrica: tableros, blindobarras y bandejas bajo las plataformas."))
+    "Propuesta de planta eléctrica con tableros, blindobarras y bandejas bajo las plataformas."))
 after(k_cap,
       IMAGE("rIdPetE2", 1978439502, "Cubierta electrica", png_terraza, 5900000)
-      + CAPTION("Propuesta de planta eléctrica de cubierta: montantes y bandejas hacia las unidades exteriores.")
+      + CAPTION("Propuesta de planta eléctrica de cubierta con montantes y bandejas hacia las unidades exteriores.")
       + P("La ingeniería base prevé alimentar los sistemas HVAC desde once (11) tableros seccionales TS-CDM, uno por "
-          "plataforma, ubicados sobre las plataformas metálicas suspendidas (NPT +4,50; tableros y unidades interiores "
-          "a NPT +4,65). Cada tablero se alimenta desde una blindobarra existente de 400 A (a NPT +9,00 aproximadamente) "
+          "plataforma, ubicados sobre las plataformas metálicas suspendidas (NPT +4,50), con los tableros y las "
+          "unidades interiores a NPT +4,65. Cada tablero se alimenta desde una blindobarra existente de 400 A (a NPT +9,00 aproximadamente) "
           "mediante un plug-in seccionable bajo carga con fusibles NH gG y un alimentador de aluminio XLPE que baja por "
           "una subida vertical de bandeja hasta el nivel de las bandejas.")
       + P("La distribución hacia las unidades interiores se desarrolla en bandejas portacables tipo escalera colgadas "
           "por debajo de las plataformas (NPT +4,20), con bajada en caño a cada punto de alimentación. El ascenso a "
           "cubierta se realiza mediante una montante de bandeja escalera por tablero, ubicada junto a la montante "
-          "termomecánica de su sistema; en cubierta (NPT +7,06) la distribución hacia las unidades exteriores continúa "
+          "termomecánica de su sistema. En cubierta (NPT +7,06), la distribución hacia las unidades exteriores continúa "
           "en bandeja escalera con tapa, con un tramo bajo cada fila de unidades."))
 
 # =====================================================================================
@@ -277,36 +283,37 @@ tabla = [
     ("Total", "", "23 sistemas (69 módulos)", "46 unidades", "1.774,6", "", "", "", "", ""),
 ]
 after(k,
-      P("La ingeniería base adopta para todos los tableros las siguientes características: tensión 3 x 380/220 V, "
-        "50 Hz, sistema trifásico con neutro y conductor de protección (3F+N+PE), esquema de conexión a tierra TN-S, "
-        "construcción según IEC 61439-2, montaje sobre la plataforma a NPT +4,65. Las cargas, el punto de alimentación "
+      P("La ingeniería base adopta para todos los tableros una tensión de 3 x 380/220 V y 50 Hz, un sistema trifásico "
+        "con neutro y conductor de protección (3F+N+PE), el esquema de conexión a tierra TN-S y la construcción según "
+        "IEC 61439-2, con montaje sobre la plataforma a NPT +4,65. Las cargas, el punto de alimentación "
         "y la cabecera de cada tablero se indican en la siguiente tabla. Las corrientes de diseño (Ib) surgen de las "
         "corrientes MCA de los diagramas de cableado del fabricante, con simultaneidad 1,0 y factor de potencia 1,0 "
         "(equipos inverter).")
       + TABLE(["Tablero", "Plataforma", "Unidades exteriores", "Unidades interiores", "Potencia (kVA)", "Ib (A)",
                "Interruptor general", "Fusibles plug-in", "Alimentador W0 (mm²)", "Blindobarra de origen"],
               tabla, [1000, 800, 1150, 1250, 700, 650, 780, 950, 1450, 1190], left_cols=())
-      + P("(1) TS-CDM-11 alimenta dos unidades interiores monofásicas en fases distintas: 52,2 A es el promedio "
-          "trifásico; la fase más cargada lleva 54,2 A. Alimentadores W0: aluminio con aislamiento XLPE 0,6/1,1 kV, "
-          "tetrapolar con neutro reducido, más conductor de protección de cobre unipolar.")
+      + P("(1) TS-CDM-11 alimenta dos unidades interiores monofásicas conectadas en fases distintas, por lo que 52,2 A "
+          "corresponde al promedio trifásico y la fase más cargada lleva 54,2 A. Los alimentadores W0 son de aluminio "
+          "con aislamiento XLPE 0,6/1,1 kV, tetrapolares con neutro reducido, con conductor de protección de cobre "
+          "unipolar.")
       + P("La cabecera de cada tablero prevista en la ingeniería base comprende, como mínimo:")
       + LIKE(k, "Plug-in a blindobarra con seccionador bajo carga tetrapolar con fusibles NH gG (LBS-F 4P), de calibre "
-                "igual al del interruptor general: protege contra cortocircuito el alimentador W0 desde su origen; la "
-                "protección contra sobrecarga del W0 la brinda el interruptor general del tablero, ubicado en su "
-                "extremo y sin derivaciones intermedias.")
+                "igual al del interruptor general. Los fusibles protegen contra cortocircuito el alimentador W0 desde su "
+                "origen, y el interruptor general del tablero, ubicado en el extremo del W0 y sin derivaciones "
+                "intermedias, lo protege contra sobrecarga.")
       + LIKE(k, "Interruptor automático general tetrapolar de caja moldeada (MCCB) con protección contra sobrecarga y "
                 "cortocircuito, de poder de corte no inferior a 36 kA.")
       + LIKE(k, "Barras de potencia de corriente nominal igual a la del interruptor general, con barras independientes "
-                "de neutro y de tierra; corriente de corta duración admisible (Icw) a declarar por el fabricante, no "
-                "inferior al cortocircuito en barras.")
+                "de neutro y de tierra y una corriente de corta duración admisible (Icw), a declarar por el fabricante, "
+                "no inferior al cortocircuito en barras.")
       + LIKE(k, "Protector contra sobretensiones transitorias (SPD) de 20 kA, protegido por seccionador fusible NH00 de "
                 "63 A y 40 kA.")
       + LIKE(k, "Medidor de energía y variables eléctricas tipo PM5000 o equivalente, con transformadores de intensidad.")
       + LIKE(k, "Señalización de presencia de fase (pilotos R, S, T) protegida con fusibles de 2 A.")
       + LIKE(k, "Un interruptor automático por circuito de salida y los interruptores diferenciales indicados en el "
                 "apartado Protecciones y Seccionamiento.")
-      + P("La asignación de tableros a blindobarras de la ingeniería base considera exclusivamente la carga HVAC: "
-          "ninguna blindobarra supera 360,6 A de carga HVAC (TS-CDM-04 y TS-CDM-06 comparten la blindobarra "
+      + P("La asignación de tableros a blindobarras de la ingeniería base considera exclusivamente la carga HVAC, con "
+          "la cual ninguna blindobarra supera 360,6 A de carga HVAC (TS-CDM-04 y TS-CDM-06 comparten la blindobarra "
           "L1 A C5 400 A/E11, y TS-CDM-07 y TS-CDM-11 la blindobarra L1 A C8 400 E/J14). Antes de ejecutar las "
           "conexiones, el Contratista deberá relevar la carga existente de cada blindobarra y verificar que la suma "
           "con la nueva carga no supere su corriente nominal. De no cumplirse, deberá proponer una reasignación para "
@@ -321,7 +328,7 @@ k_cap = find("Propuesta de diagrama unifilar orientativo para los Tableros TS-CD
 assert k_cap == k_img + 1
 replace(k_cap, paras[k_cap].group(0).replace(HL, "").replace(
     "Propuesta de diagrama unifilar orientativo para los Tableros TS-CDM.",
-    "Propuesta de diagrama unifilar orientativo para los Tableros TS-CDM (ejemplo: TS-CDM-02, hoja 1 de 2)."))
+    "Propuesta de diagrama unifilar orientativo para los Tableros TS-CDM, con el ejemplo de TS-CDM-02 (hoja 1 de 2)."))
 
 # =====================================================================================
 # 4.6.3 PROTECCIONES Y SECCIONAMIENTO
@@ -337,29 +344,34 @@ replace(k, P(
 k_b = find("Capacidad de aislamiento seguro para tareas de operación y")
 after(k,
       P("La ingeniería base prevé un circuito y un seccionador por cada módulo exterior y por cada unidad interior. El "
-        "interruptor automático de cada circuito es de curva C, 6 kA, con calibre inmediato superior a 1,25 veces la "
-        "corriente MCA del equipo; el seccionador tiene corriente nominal no inferior a la del interruptor:")
-      + LIKE(k_b, "Módulos exteriores RXYQ16TY1 / RXYQ18TY1 (66 módulos, 31,0 A): interruptor 4P C40, seccionador 40 A 4P.")
-      + LIKE(k_b, "Módulos exteriores RXYQ8TY1 de la cortina de aire (3 módulos, 16,1 A): interruptor 4P C25, "
-                  "seccionador 25 A 4P.")
-      + LIKE(k_b, "Unidades interiores FXVQ500NY16 (44 unidades, 13,6 A): interruptor 4P C20, seccionador 25 A 4P.")
-      + LIKE(k_b, "Unidades interiores FXMQ250PVM monofásicas (2 unidades, 5,9 A): interruptor 2P C10, seccionador 25 A 2P."))
+        "interruptor automático de cada circuito es de curva C y 6 kA, con calibre inmediato superior a 1,25 veces la "
+        "corriente MCA del equipo, y el seccionador tiene una corriente nominal no inferior a la del interruptor. Los "
+        "valores adoptados son los siguientes:")
+      + LIKE(k_b, "Módulos exteriores RXYQ16TY1 y RXYQ18TY1 (66 módulos de 31,0 A), con interruptor 4P C40 y "
+                  "seccionador de 40 A 4P.")
+      + LIKE(k_b, "Módulos exteriores RXYQ8TY1 de la cortina de aire (3 módulos de 16,1 A), con interruptor 4P C25 y "
+                  "seccionador de 25 A 4P.")
+      + LIKE(k_b, "Unidades interiores FXVQ500NY16 (44 unidades de 13,6 A), con interruptor 4P C20 y seccionador de "
+                  "25 A 4P.")
+      + LIKE(k_b, "Unidades interiores monofásicas FXMQ250PVM (2 unidades de 5,9 A), con interruptor 2P C10 y "
+                  "seccionador de 25 A 2P."))
 
 k = find("Los dispositivos diferenciales, cuando resulten aplicables")
 after(k,
       P("La ingeniería base adopta el siguiente criterio de protección diferencial, que el Contratista deberá respetar "
-        "o mejorar con aprobación de la Dirección de Obra (92 diferenciales en total: 69 tipo B y 23 tipo A):")
-      + LIKE(k_b, "un interruptor diferencial tetrapolar tipo B, 300 mA, por módulo, de calibre no inferior al del "
-                  "interruptor automático del circuito, apto para las corrientes de fuga de alta frecuencia de los "
-                  "compresores inverter. No se admitirán diferenciales de 30 mA en estos circuitos.",
-                  bold_prefix="Unidades exteriores VRV: ")
-      + LIKE(k_b, "interruptor diferencial tipo A, 30 mA, uno cada dos circuitos como máximo, de calibre no inferior a "
-                  "la suma de los interruptores automáticos aguas abajo.", bold_prefix="Unidades interiores: ")
+        "o mejorar con aprobación de la Dirección de Obra, con un total de 92 diferenciales (69 de tipo B y 23 de "
+        "tipo A):")
+      + LIKE(k_b, "En las unidades exteriores VRV, un interruptor diferencial tetrapolar tipo B de 300 mA por módulo, de "
+                  "calibre no inferior al del interruptor automático del circuito y apto para las corrientes de fuga de "
+                  "alta frecuencia de los compresores inverter. No se admitirán diferenciales de 30 mA en estos "
+                  "circuitos.")
+      + LIKE(k_b, "En las unidades interiores, un interruptor diferencial tipo A de 30 mA cada dos circuitos como "
+                  "máximo, de calibre no inferior a la suma de los interruptores automáticos aguas abajo.")
       + P("La documentación de licitación no informa el nivel de cortocircuito disponible en las blindobarras. La "
           "ingeniería base adopta 6 kA en barras de cada tablero, un poder de corte de 36 kA para el interruptor "
           "general y de 6 kA para los interruptores de los circuitos de salida. El Contratista deberá obtener o medir "
-          "la corriente de cortocircuito presunta en cada punto de conexión antes de la provisión de la aparamenta; si "
-          "supera 6 kA en barras, deberá emplear interruptores de mayor poder de corte o una combinación (filiación) "
+          "la corriente de cortocircuito presunta en cada punto de conexión antes de la provisión de la aparamenta. Si "
+          "la corriente supera 6 kA en barras, deberá emplear interruptores de mayor poder de corte o una combinación (filiación) "
           "certificada por el fabricante.")
       + P("La selectividad entre los fusibles del plug-in, el interruptor general y los interruptores de los circuitos "
           "no está demostrada en la ingeniería base, porque depende del nivel de cortocircuito real y del fabricante de "
@@ -388,21 +400,21 @@ k_b2 = find("Accesibilidad para operación y mantenimiento.", exact=True)
 after(k_t,
       P("La ingeniería base adopta además los siguientes criterios, que forman parte de los requisitos mínimos:")
       + LIKE(k_b2, "Bandeja tipo escalera en toda la red, de 300, 450 y 600 mm de ancho y 65 o 90 mm de ala según la "
-                   "ocupación; ancho mínimo 300 mm. Bajo las plataformas, las bandejas van colgadas a NPT +4,20, por "
+                   "ocupación, con un ancho mínimo de 300 mm. Bajo las plataformas, las bandejas van colgadas a NPT +4,20, por "
                    "encima de los 4 m libres requeridos donde circulan autoelevadores (AEA 90364-7-771, 771.12).")
       + LIKE(k_b2, "Una red de bandejas compartida por cada tablero para el alimentador W0 y los circuitos de las "
                    "unidades exteriores e interiores, con curvas, uniones T y reducciones normalizadas del mismo "
-                   "sistema; no se admitirán cortes improvisados ni empalmes sin accesorio.")
+                   "sistema. No se admitirán cortes improvisados ni empalmes sin accesorio.")
       + LIKE(k_b2, "Cuando una bandeja transporte circuitos de distintos recorridos o tableros, cada recorrido se tenderá "
                    "en un carril propio, separado del vecino más de dos diámetros del cable mayor. Las secciones de la "
                    "ingeniería base se calcularon con esta condición (AEA 90364-7-771, tabla 771.16.IV) y no son "
                    "válidas si los circuitos se agrupan.")
-      + LIKE(k_b2, "Las bandejas nuevas no deberán montarse sobre las bandejas portacables perforadas existentes; se "
+      + LIKE(k_b2, "Las bandejas nuevas no deberán montarse sobre las bandejas portacables perforadas existentes. Se "
                    "instalarán a su costado y, donde deban cruzarlas, lo harán a otro nivel y en ángulo recto.")
       + LIKE(k_b2, "Las bajadas desde la bandeja hasta cada unidad interior se ejecutarán en caño metálico de 32 mm (RS32) "
                    "a la vista, con ocupación no mayor al 40 % de su sección interior.")
       + LIKE(k_b2, "Los cables de transmisión del sistema VRV se tenderán separados al menos 25 mm de los cables de "
-                   "potencia; podrán cruzarse, pero no correr en paralelo, salvo mayor exigencia del fabricante."))
+                   "potencia. Podrán cruzarse, pero no correr en paralelo, salvo mayor exigencia del fabricante."))
 
 # =====================================================================================
 # 4.6.3 CONDUCTORES Y CABLES
@@ -412,7 +424,7 @@ replace(k,
         '<w:p><w:r><w:t xml:space="preserve">Para la alimentación de las cargas finales se utilizarán conductores '
         'multipolares 0,6/1,1 kV con aislamiento de </w:t></w:r>'
         '<w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t>PVC</w:t></w:r>'
-        '<w:r><w:t xml:space="preserve">: de </w:t></w:r><w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t>aluminio</w:t></w:r>'
+        '<w:r><w:t xml:space="preserve">, de </w:t></w:r><w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t>aluminio</w:t></w:r>'
         '<w:r><w:t xml:space="preserve"> para las unidades exteriores y de </w:t></w:r>'
         '<w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t>cobre</w:t></w:r>'
         '<w:r><w:t xml:space="preserve"> para las unidades interiores. El conductor de protección (PE) será de cobre, '
@@ -423,19 +435,21 @@ k_b3 = find("Corriente de diseño.", exact=True)
 after(k_w0,
       P("Como referencia, la ingeniería base obtuvo las siguientes secciones, calculadas con temperatura ambiente de "
         "40 °C, instalación en bandeja escalera (método E) y factor 0,85 por exposición al sol en cubierta:")
-      + LIKE(k_b3, "Módulos exteriores de 31,0 A: 3x25/16 mm² Al PVC + PE 16 mm² Cu.")
-      + LIKE(k_b3, "Módulos exteriores de 16,1 A (cortina de aire, TS-CDM-11): 4x16 mm² Al PVC + PE 16 mm² Cu.")
-      + LIKE(k_b3, "Unidades interiores FXVQ500NY16: 4x4 mm² Cu PVC + PE 4 mm² Cu.")
-      + LIKE(k_b3, "Unidades interiores FXMQ250PVM (monofásicas): 2x4 mm² Cu PVC + PE 4 mm² Cu.")
-      + LIKE(k_b3, "Alimentadores de tableros: según la tabla del apartado Tableros TS-CDM.")
+      + LIKE(k_b3, "Módulos exteriores de 31,0 A, con cable 3x25/16 mm² Al PVC y PE de 16 mm² Cu.")
+      + LIKE(k_b3, "Módulos exteriores de 16,1 A de la cortina de aire (TS-CDM-11), con cable 4x16 mm² Al PVC y PE de "
+                   "16 mm² Cu.")
+      + LIKE(k_b3, "Unidades interiores FXVQ500NY16, con cable 4x4 mm² Cu PVC y PE de 4 mm² Cu.")
+      + LIKE(k_b3, "Unidades interiores monofásicas FXMQ250PVM, con cable 2x4 mm² Cu PVC y PE de 4 mm² Cu.")
+      + LIKE(k_b3, "Alimentadores de los tableros, según la tabla del apartado Tableros TS-CDM.")
       + P("Los equipos con alimentación trifásica (sufijo Y1) se alimentan en 3N~ 380-415 V, por lo que todos los "
           "circuitos trifásicos llevan neutro. La caída de tensión calculada es de 0,84 % como máximo en los "
           "alimentadores W0 y de 1,38 % como máximo acumulada desde el plug-in hasta la unidad, por debajo del límite "
-          "de 3 % del circuito terminal; estos valores no incluyen la caída en la blindobarra existente ni aguas "
+          "de 3 % del circuito terminal. Estos valores no incluyen la caída en la blindobarra existente ni aguas "
           "arriba, que el Contratista deberá considerar con los datos del relevamiento.")
       + P("Las longitudes de cálculo incluyen el recorrido por bandeja, las subidas y bajadas verticales y la reserva de "
-          "conexión en cada extremo. Las cantidades y el detalle por circuito se indican en el listado de cables y en la "
-          "planilla de cotización, y deberán verificarse en campo antes de la compra."))
+          "conexión en cada extremo. El detalle por circuito se indica en el listado de cables. El cómputo de cables, "
+          "bandejas y accesorios queda a cargo del oferente según planos y listado de cables, y deberá verificarse en "
+          "campo antes de la compra."))
 
 # =====================================================================================
 # 4.6.3 PUESTA A TIERRA Y EQUIPOTENCIALIDAD
@@ -458,9 +472,13 @@ after(k,
 k = find("La nomenclatura utilizada deberá ser consistente con la definida en la")
 after(k,
       P("La ingeniería base utiliza la siguiente nomenclatura, que deberá mantenerse en campo salvo aprobación de la "
-        "Dirección de Obra: tableros TS-CDM-NN; alimentador de cada tablero W0; circuitos NN-Wxx (por ejemplo, 02-W01); "
-        "interruptores diferenciales NN-IDxx; módulos exteriores UE-xxa/b/c y unidades interiores UI-xx; y, en cada "
-        "plug-in, el código de la blindobarra del cliente (por ejemplo, L1 A C7 400 E/J9)."))
+        "Dirección de Obra:")
+      + LIKE(k_b, "Tableros TS-CDM-NN.")
+      + LIKE(k_b, "Alimentador de cada tablero W0.")
+      + LIKE(k_b, "Circuitos NN-Wxx (por ejemplo, 02-W01).")
+      + LIKE(k_b, "Interruptores diferenciales NN-IDxx.")
+      + LIKE(k_b, "Módulos exteriores UE-xxa, UE-xxb y UE-xxc, y unidades interiores UI-xx.")
+      + LIKE(k_b, "En cada plug-in, el código de la blindobarra del cliente (por ejemplo, L1 A C7 400 E/J9)."))
 
 # =====================================================================================
 # 4.7 VERIFICACIONES Y ENSAYOS (partes eléctricas)
@@ -468,15 +486,15 @@ after(k,
 k = find("Correcta conexión de la barra de tierra de los tableros TS-CDM.")
 after(k,
       LIKE(k, "Medición de la impedancia del lazo de falla en cada tablero y en el extremo del circuito más alejado, "
-              "verificando la desconexión automática de la alimentación (IEC 60364-4-41 / AEA 90364-7-771).")
+              "verificando la desconexión automática de la alimentación (IEC 60364-4-41 y AEA 90364-7-771).")
       + LIKE(k, "Continuidad del conductor de cobre desnudo de las bandejas y su vinculación a cada tablero."))
 k = find("Resultado de aceptación.", exact=True)
 after(k,
       P("Adicionalmente, deberán ejecutarse y documentarse como mínimo los siguientes ensayos eléctricos:")
       + LIKE(k, "Resistencia de aislación con 500 V de corriente continua en todos los circuitos de potencia, con un "
                 "valor mínimo de 1 MΩ (IEC 60364-6), desconectando los equipos electrónicos que puedan dañarse.")
-      + LIKE(k, "Ensayo de cada interruptor diferencial: corriente y tiempo de disparo a IΔn; en los tipo B, también "
-                "con corriente continua lisa.")
+      + LIKE(k, "Ensayo de cada interruptor diferencial, con medición de la corriente y del tiempo de disparo a IΔn y, "
+                "en los de tipo B, también con corriente continua lisa.")
       + LIKE(k, "Verificación de la secuencia de fases en cada tablero y en cada unidad exterior.")
       + LIKE(k, "Verificación del ajuste de torque de las conexiones de potencia según el fabricante.")
       + LIKE(k, "Medición de la corriente de cortocircuito presunta en cada punto de conexión a blindobarra y "
@@ -494,8 +512,13 @@ after(k,
       + LIKE(k, "Estudio de cortocircuito, coordinación y selectividad de protecciones, con los valores relevados en "
                 "las blindobarras.")
       + LIKE(k, "Cálculo de energía incidente y etiquetas de riesgo por arco eléctrico de cada tablero.")
-      + LIKE(k, "Diagramas unifilares de los once tableros, planos de bandejas con sus piezas y alturas, y listado de "
-                "cables con origen, destino, sección y longitud de cada circuito."))
+      + LIKE(k, "Plano de la instalación eléctrica 107-XXXX-SOXXXXXX-E-PL-001, con la planta de plataformas (lámina "
+                "A0 1/2) y la cubierta (lámina A0 2/2), que muestra tableros, bandejas con sus piezas y alturas, "
+                "montantes, subidas a las blindobarras y canalizaciones.")
+      + LIKE(k, "Diagramas unifilares de los once tableros, uno por documento, desde 107-XXXX-SOXXXXXX-E-DU-001 "
+                "(TS-CDM-01) hasta 107-XXXX-SOXXXXXX-E-DU-011 (TS-CDM-11), en láminas A3.")
+      + LIKE(k, "Listado de cables 107-XXXX-SOXXXXXX-E-LC-001, con origen, destino, sección y longitud de cada "
+                "circuito."))
 
 # =====================================================================================
 # armado
@@ -511,6 +534,23 @@ for k, m in enumerate(paras):
     pos = m.end()
 out.append(doc[pos:])
 new_doc = "".join(out)
+
+# sin fondo de color en el texto (pedido del usuario): se quitan los resaltados (amarillo, verde...) y el sombreado
+# de texto y de párrafo en todo el documento; el sombreado de celdas de tabla (encabezados) se conserva
+n_hl = len(re.findall(r"<w:highlight [^>]*/>", new_doc))
+new_doc = re.sub(r"<w:highlight [^>]*/>", "", new_doc)
+n_shd = 0
+
+
+def _no_shd(m):
+    global n_shd
+    n_shd += len(re.findall(r"<w:shd [^>]*/>", m.group(0)))
+    return re.sub(r"<w:shd [^>]*/>", "", m.group(0))
+
+
+new_doc = re.sub(r"<w:rPr>.*?</w:rPr>|<w:pPr>.*?</w:pPr>", _no_shd, new_doc, flags=re.S)
+new_doc = new_doc.replace("<w:rPr></w:rPr>", "")
+print("fondos quitados: resaltados", n_hl, "| sombreados de texto o párrafo", n_shd)
 
 imgs = (("rIdPetE1", "pet_e_planta_electrica.png", png_planta),
         ("rIdPetE2", "pet_e_planta_cubierta.png", png_terraza),

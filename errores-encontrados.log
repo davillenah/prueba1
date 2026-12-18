@@ -1813,3 +1813,23 @@ Para mejorar el harness:
   "E-DU-002-TS-CDM-01_a_TS-CDM-11"; con un DWG por documento debería listar E-DU-002 a E-DU-012 (08_pliego no se tocó).
   Leyenda del A0-01 sigue con "perforada 150x50 NPT +2,95" (E-147). Códigos a confirmar.
   Respaldo: 99_archivo/respaldos/antes-de-E152-mleaders-y-entregables/. Sin commit.
+
+[2026-12-18] E-154 | Pliego 08_pliego: sin fondos de color, redacción sin ":" ni ";" sueltos, listado de planos actualizado (pedido del usuario)
+  (Nota: hay dos entradas E-152, la de la planilla sin cantidades y la de MULTILEADER/entregables de la otra sesión; E-153 queda libre.)
+  1) Fondos: se quitaron en todo el documento los resaltados (134, amarillo y verde, incluidos los que ya traía el cliente) y los
+     sombreados de texto y de párrafo (FDE9A9, p. ej. la pág. 30). Se conserva solo el gris de encabezado de las tablas.
+  2) Redacción: las frases eléctricas agregadas que usaban ":" o ";" en medio de la oración se reescribieron (viñetas de interruptores,
+     diferenciales, secciones de cable, plug-in, barras, nota (1) de la tabla, cortocircuito, bandejas, ensayos, títulos de figuras);
+     la nomenclatura pasó a lista. Los ":" quedan solo al presentar una lista.
+  3) Cantidades: 4.6.3 ahora dice que el cómputo de cables, bandejas y accesorios queda a cargo del oferente según planos y listado
+     de cables (coincide con la planilla, E-152).
+  4) Listado de documentos 4.1, 03_Planos: E-DU-002-TS-CDM-01_Diagrama_Unifilar .. E-DU-012-TS-CDM-11 (dwg y pdf), igual que los
+     entregables de 02_planos/entregable; se quitó la entrada genérica DU-001-TS-CDM (dwg y pdf) y la línea única "E-DU-002-TS-CDM-01_a_
+     TS-CDM-11". E-PL-001-HVAC_Instalacion_Electrica y E-DU-001_TS-HVAC del cliente sin cambio. En 4.13.1 se detallan E-PL-001
+     (láminas A0 1/2 planta y 2/2 cubierta), E-DU-002 a E-DU-012 (A3) y E-LC-001.
+  Control: diff de texto contra la versión anterior, solo cambian los párrafos eléctricos agregados y el árbol; 96 páginas;
+  pág. 22, 23, 30 y 72 revisadas en imagen. Original del cliente (01_entrada) sin tocar.
+  Script: 08_pliego/_fuentes/edit_pet_electrico.py. Respaldo: 99_archivo/respaldos/antes-de-E154-pliego-sin-fondos/. Sin commit.
+  E-154 (ajuste): la otra sesión renumeró los unifilares a E-DU-001 (TS-CDM-01) .. E-DU-011 (TS-CDM-11). El árbol 4.1 y 4.13.1
+  siguen esa numeración; se quitó del árbol la entrada del cliente E-DU-001_TS-HVAC_Sistema_Climatizacion (dwg y pdf), que
+  duplicaba el código E-DU-001 y era el unifilar genérico que reemplazan los once documentos. 96 páginas; pág. 23 revisada.
